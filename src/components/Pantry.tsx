@@ -85,7 +85,7 @@ export default function Pantry({ recipes, base }: Props) {
           {matches.length > 0 && (
             <div className="grid">
               {matches.map(({ r, hits }) => (
-                <RecipeCard key={r.slug} recipe={r} href={`${base}/${r.slug}/`} note={`Uses ${hits.length} of your ${items.length}: ${hits.join(', ')}`} />
+                <RecipeCard key={r.slug} level={3} recipe={r} href={`${base}/${r.slug}/`} note={`Uses ${hits.length} of your ${items.length}: ${hits.join(', ')}`} />
               ))}
             </div>
           )}

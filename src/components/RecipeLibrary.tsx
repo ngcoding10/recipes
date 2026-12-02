@@ -331,7 +331,7 @@ export default function RecipeLibrary({ recipes, base }: Props) {
       {results.length > 0 ? (
         <>
           <div className="grid" ref={gridRef}>
-            {(showAll || anyActive ? results : results.slice(0, 24)).map((r) => <RecipeCard key={r.slug} recipe={r} href={cardHref(r.slug)} />)}
+            {(showAll || anyActive ? results : results.slice(0, 24)).map((r, i) => <RecipeCard key={r.slug} recipe={r} href={cardHref(r.slug)} priority={i < 4} level={3} />)}
           </div>
           {!showAll && !anyActive && results.length > 24 && (
             <div className="library__more">

@@ -18,12 +18,12 @@ Secrets are listed by **name only**. Public Firebase web config values are in `s
 | ASCoding copy | https://ascoding11.github.io/recipes/: **not live**. The deploy workflow's `mirror-ascoding` job pushes the same build to `ASCoding11/recipes` (`gh-pages`) once the GitHub secret `ASCODING_DEPLOY_KEY` exists. The repo `ASCoding11/recipes` has not been created yet. Steps: `docs/ASCODING.md`. |
 | ASCoding card | Branch `add-the-pantry` (commit `0ad7542`) in the fork `ngcoding10/ASCoding11.github.io`. **No PR opened yet.** It adds a Productivity card, a home-page listing, `the-pantry/preview.jpg` and a redirect page. |
 
-**Build.** Astro 5 (static output) + React 19 islands, base path `/recipes`. `npm ci && npm run build` → `dist/`.
+**Build.** Astro 5 (static output) + React 19 islands, base path `/recipes`. The public address (and so `site` and `base`) is `SITE_URL` in `site.config.mjs`: the one line to change for a custom domain. `npm ci && npm run build` → `dist/`.
 CI file: `.github/workflows/deploy.yml` (Node 20). It runs on push to `main` or the live branch and has three jobs: build,
 deploy to Pages, and mirror to ASCoding (skipped while `ASCODING_DEPLOY_KEY` is missing).
 
 **Content.** 91 recipes are Markdown files in `recipes/` (frontmatter schema in `src/content.config.ts`). Images live in
-`public/images/` (800px) and `public/images/thumb/` (480px, made by `scripts/make-thumbs.mjs`).
+`public/images/` (800px JPEG originals, used for share cards and Recipe structured data, plus 800px WebP) and `public/images/thumb/` (480px and 360px WebP), all made by `node scripts/make-thumbs.mjs` (run it after adding a photo).
 
 **Static data (no backend).** These ship as files and are read in the browser:
 - `public/data/ingredients.json` (27k rated ingredients) and `public/data/synonyms.json` (14.5k translations).
@@ -49,7 +49,7 @@ dynamic `import()`.
 |---|---|---|
 | `src/config/firebase.ts` | `FIREBASE_CONFIG` (web config) and `FUNCTIONS_REGION = 'us-central1'` | build time |
 | `src/lib/firebase.ts` | `loadFirebase()`: `initializeApp`, `getAuth` + `setPersistence(browserLocalPersistence)`, `initializeFirestore(..., { localCache: persistentLocalCache() })`, `getFunctions(app, 'us-central1')` | first use on a page |
-| ″ | `onAccount(cb)`: `getRedirectResult` + `onAuthStateChanged`; shares the user across islands | every page (`HeaderAccount` in `src/layouts/Base.astro` uses `client:idle`, so **Firebase loads on every page** once configured) |
+| ″ | `onAccount(cb)`: `getRedirectResult` + `onAuthStateChanged`; shares the user across islands | every page, but Firebase is only started when this device remembers a sign-in (`pantry.signedIn` in localStorage), on the Account/Settings page, or when a pointer/focus reaches a Sign in with Google button |
 | ″ | `signInWithGoogle()`: `GoogleAuthProvider` with `prompt=select_account`, `signInWithPopup`; falls back to `signInWithRedirect` if the popup is blocked | Account page, AI buttons (`AiAccess`) |
 | ″ | `signOutNow()` | Account page |
 | ″ | `callFunction(name, data)`: `httpsCallable` with a 120 s timeout; turns error codes into readable messages | AI features when signed in |
@@ -165,7 +165,7 @@ Recipe-page tick boxes and scaled amounts are deliberately **not** stored.
 
 1. **Cloud saving is broken right now:** the rules are not deployed (see §1). `setPantry` swallows the error, while `saveRecipe` shows "Missing or insufficient permissions".
 2. The AI on an account does not work until the functions are deployed. Without them, the UI falls back to "Sign in or add your own key".
-3. Firebase loads on **every** page once configured, because the header avatar (`HeaderAccount`, `client:idle`) needs it. That is roughly 100 kB+ gzipped of auth and Firestore. Consider loading auth only, or reading a cached "signed in" flag first.
+3. Fixed: Firebase no longer loads on every page; it starts only for a remembered sign-in (`pantry.signedIn`), on the Account page, or when someone reaches a sign-in button (`src/lib/firebase.ts`).
 4. `persistentLocalCache()` uses the default single-tab manager. A second open tab may log a persistence warning and fall back to memory cache. Consider `persistentMultipleTabManager()`.
 5. The `signInWithRedirect` fallback can fail on Safari and other browsers that partition storage, because `authDomain` (`*.firebaseapp.com`) is a different site from `*.github.io`. The popup (default) works.
 6. `public/robots.txt` is served at `/recipes/robots.txt`, which crawlers ignore. The sitemap is still listed there.

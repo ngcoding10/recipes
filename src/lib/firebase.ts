@@ -1,7 +1,7 @@
 /**
  * Firebase for The Pantry: a thin wrapper around core.js, the module every app on the shared
  * backend copies unchanged (see docs/BACKEND.md). The Firebase SDK is loaded lazily, the first
- * time a page asks who is signed in, so pages stay light.
+ * time a page needs it (see the session flag below), so pages stay light.
  *
  * Everything here is optional: when `firebaseEnabled` is false the site is local-only.
  */
@@ -62,8 +62,22 @@ export function loadFirebase(): Promise<Core> {
 // ---------------------------------------------------------------------------------------------
 // Who is signed in, shared by every island on the page
 // ---------------------------------------------------------------------------------------------
+// The Firebase SDK (with App Check's reCAPTCHA and Google's sign-in iframe) is about 1 MB of
+// script and sets third-party cookies, so it is NOT loaded on page load for people who have
+// never signed in on this device. A small flag in localStorage remembers that someone signed in
+// here; only then does a page start Firebase by itself. Everyone else loads it on the first
+// interaction with a sign-in button, or on the Account page.
+const SESSION_FLAG = 'pantry.signedIn';
+function hadSession(): boolean {
+  try { return localStorage.getItem(SESSION_FLAG) === '1'; } catch { return false; }
+}
+function rememberSession(a: Account | null) {
+  try { if (a) localStorage.setItem(SESSION_FLAG, '1'); else localStorage.removeItem(SESSION_FLAG); } catch { /* ignore */ }
+}
+
 type Listener = (a: Account | null) => void;
 const listeners = new Set<Listener>();
+const loadedListeners = new Set<() => void>();
 let current: Account | null = null;
 let ready = false;
 let started = false;
@@ -71,25 +85,43 @@ let started = false;
 function start() {
   if (started || !firebaseEnabled) return;
   started = true;
-  const tell = (a: Account | null) => { current = a; ready = true; for (const l of [...listeners]) l(a); };
-  loadFirebase().then((c) => c.onUser(tell)).catch(() => tell(null));
+  const tell = (a: Account | null) => { current = a; ready = true; rememberSession(a); for (const l of [...listeners]) l(a); };
+  loadFirebase()
+    .then((c) => { for (const l of [...loadedListeners]) l(); c.onUser(tell); })
+    .catch(() => { started = false; tell(null); });
+}
+
+/** True once Firebase is loaded, so `signInWithGoogle` can open its window from a click. */
+export function firebaseLoaded(): boolean {
+  return core !== null;
 }
 
 /**
- * Subscribe to sign-in changes. Starts loading Firebase, and calls back once the state is
- * known. After the first call back, `signInWithGoogle` is ready to use from a click.
+ * Start loading Firebase now (e.g. when a pointer reaches a sign-in button) and call back once
+ * it is loaded. Returns a function that stops the call back.
  */
-export function onAccount(cb: Listener): () => void {
-  listeners.add(cb);
+export function prepareSignIn(cb?: () => void): () => void {
+  if (cb) { if (core) cb(); else loadedListeners.add(cb); }
   start();
-  if (ready || !firebaseEnabled) cb(current);
+  return () => { if (cb) loadedListeners.delete(cb); };
+}
+
+/**
+ * Subscribe to sign-in changes; calls back once the state is known. Firebase starts loading
+ * only when `eager` is set or someone signed in on this device before; otherwise the state is
+ * "signed out" straight away and nothing is downloaded.
+ */
+export function onAccount(cb: Listener, eager = false): () => void {
+  listeners.add(cb);
+  if (eager || hadSession()) start();
+  if (ready || !firebaseEnabled || !started) cb(current);
   return () => listeners.delete(cb);
 }
 
 /**
  * Google sign-in. Call it straight from the click handler with nothing awaited before it:
  * browsers only open the sign-in window in direct response to a click. That is why Firebase is
- * loaded beforehand (see `onAccount`) and this function does not load anything itself.
+ * loaded beforehand (see `prepareSignIn`) and this function does not load anything itself.
  */
 export function signInWithGoogle(): Promise<Account | null> {
   if (!core) return Promise.reject(new Error(firebaseEnabled ? 'Sign-in is still loading. Try again in a moment.' : 'Sign-in is not set up on this site yet.'));

@@ -2,6 +2,7 @@
 import '@fontsource-variable/recursive/casl.css';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
+import { ANALYTICS } from '../config/analytics';
 
 interface Props {
   title: string;
@@ -13,7 +14,7 @@ interface Props {
 const { title, description = 'A recipe library you can cook from, a new-recipe generator, and a label scanner that scores every ingredient.', image, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const site = (Astro.site?.origin ?? 'https://ngcoding10.github.io');
+const site = Astro.site!.origin; // from SITE_URL in site.config.mjs
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site).href;
 const shareImage = image ? (image.startsWith('http') ? image : new URL(image, site).href) : `${site}${base}/og.jpg`;
 const path = Astro.url.pathname.replace(/\/$/, '');
@@ -92,6 +93,28 @@ const INFO = [
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
     <link rel="sitemap" href={`${base}/sitemap.xml`} />
+    {(ANALYTICS.GA_ID || ANALYTICS.SENTRY_DSN) && (
+      <script is:inline define:vars={{ cfg: ANALYTICS }}>
+        // Analytics / error monitoring loader (settings: src/config/analytics.ts).
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        // Consent Mode v2: denied by default in the EEA, UK and Switzerland; a consent message updates it.
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+          region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+          wait_for_update: 500,
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        var add = function (src, onload) { var s = document.createElement('script'); s.async = true; s.src = src; s.crossOrigin = 'anonymous'; if (onload) s.onload = onload; document.head.appendChild(s); };
+        var later = function () {
+          if (cfg.GA_ID) { add('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.GA_ID)); gtag('js', new Date()); gtag('config', cfg.GA_ID); }
+          if (cfg.SENTRY_DSN) add('https://browser.sentry-cdn.com/' + cfg.SENTRY_VERSION + '/bundle.min.js', function () { if (window.Sentry) Sentry.init({ dsn: cfg.SENTRY_DSN }); });
+        };
+        var idle = function () { (window.requestIdleCallback || setTimeout)(later, { timeout: 3000 }); };
+        if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+      </script>
+    )}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

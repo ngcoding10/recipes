@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL } from '../config/site';
 import '../styles/tools.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Base title="Privacy — The Pantry" description="What The Pantry stores, where it is kept, and how to delete it.">
+<Base title="Privacy — The Pantry" description="What The Pantry stores, which cookies ads and analytics use, where data is kept, and how to delete it.">
   <section class="page-head container container--narrow">
     <p class="page-head__eyebrow">Privacy</p>
     <h1 class="page-head__title">What we keep, and <em>where</em>.</h1>
-    <p class="page-head__lede">Short version: this site currently shows no ads and uses no tracking or analytics. If that ever changes, this page will be updated first. Last updated: 24 November 2026.</p>
+    <p class="page-head__lede">Short version: the site is free and paid for by ads from Google AdSense, which use cookies. Your pantry stays on your device unless you sign in. Last updated: 2 December 2026.</p>
   </section>
 
   <div class="container container--narrow tools prose">
@@ -20,6 +21,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li><strong>Your theme and scoring choices.</strong></li>
       </ul>
       <p class="tools__muted">Recipe checkboxes and scaled amounts are not stored at all.</p>
+    </div>
+
+    <div class="card-surface tools__card">
+      <h2 class="section-title">Advertising and cookies</h2>
+      <ul class="tools__list">
+        <li>The Pantry uses <strong>Google AdSense</strong> to show ads. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this site and other websites.</li>
+        <li>Google's use of advertising cookies, including the <strong>DoubleClick</strong> cookie, enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</li>
+        <li>You can opt out of personalised advertising in Google's <a href="https://www.google.com/settings/ads">Ads Settings</a>, or opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</li>
+        <li>How Google uses information from sites that use its services: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</li>
+        <li><strong>EEA, UK and Switzerland:</strong> ads and analytics cookies are off by default. A consent message asks for your choice first, and the site uses Google Consent Mode to respect it. You can change your choice at any time from the message's settings link.</li>
+      </ul>
+    </div>
+
+    <div class="card-surface tools__card">
+      <h2 class="section-title">Analytics and error monitoring</h2>
+      <ul class="tools__list">
+        <li><strong>Google Analytics</strong> may be used to count visits and see which pages are used, with cookies, subject to the consent choice above. It does not receive your pantry, saved recipes or label photos.</li>
+        <li><strong>Sentry</strong> may be used to report errors in the site's code: the page address, browser type and the technical error, so bugs can be fixed.</li>
+      </ul>
     </div>
 
     <div class="card-surface tools__card">
@@ -42,12 +62,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <h2 class="section-title">Services and hosting</h2>
       <ul class="tools__list">
         <li><strong>Google Firebase</strong> (United States) provides sign-in, the Firestore database and Cloud Functions.</li>
-        <li><strong>Firebase App Check with Google reCAPTCHA Enterprise</strong> looks at device and browser signals to tell real visitors from bots.</li>
+        <li><strong>Firebase App Check with Google reCAPTCHA Enterprise</strong> looks at device and browser signals to tell real visitors from bots. It loads only when you sign in, or once you have signed in on this device.</li>
+        <li><strong>Google AdSense</strong>, <strong>Google Analytics</strong> and <strong>Sentry</strong>, as described above.</li>
         <li><strong>Anthropic</strong> receives AI requests, as described above.</li>
         <li><strong>jsDelivr</strong> serves the label reader's code.</li>
         <li><strong>GitHub Pages</strong> hosts the site. GitHub may log IP addresses, as any web host does.</li>
       </ul>
-      <p class="tools__muted">This is a personal project run by an individual developer. It is not meant for children under 13.</p>
+      <p class="tools__muted">This is a personal project run by an individual developer. It is a general-audience site and is not directed at children under 13.</p>
     </div>
 
     <div class="card-surface tools__card">
@@ -57,7 +78,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <div class="card-surface tools__card">
       <h2 class="section-title">Questions or removal requests</h2>
-      <p class="tools__muted" style="margin-top:0">Open an issue on the <a href="https://github.com/ngcoding10/recipes/issues">project's GitHub page</a>. Creators who want a recipe taken down can ask there too.</p>
+      <p class="tools__muted" style="margin-top:0">Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or see the <a href={`${base}/contact/`}>contact page</a>. Creators who want a recipe taken down can ask there too.</p>
     </div>
   </div>
 </Base>

@@ -12,7 +12,8 @@ function applyTheme(t: Theme) {
 }
 
 export function AccountCard() {
-  const { account, ready, enabled } = useAccount();
+  // The Account page is where people manage sign-in, so it checks with Firebase straight away.
+  const { account, ready, enabled } = useAccount(true);
   const { items } = usePantry();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');

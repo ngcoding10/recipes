@@ -51,7 +51,7 @@ const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
         <div class="scene__counter" aria-hidden="true"><span class="scene__counter-top"></span><span class="scene__counter-edge"></span></div>
 
         <a class="scene__card" href={`${base}/${feature.slug}/`}>
-          {feature.image && <img src={feature.image.replace('/images/', '/images/thumb/')} alt={feature.title} width="480" height="480" fetchpriority="high" />}
+          {feature.image && <img src={feature.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} alt={feature.title} width="480" height="480" fetchpriority="high" />}
           <span class="scene__card-body">
             <span class="scene__card-kicker">Tonight</span>
             <span class="scene__card-title">{feature.title}</span>

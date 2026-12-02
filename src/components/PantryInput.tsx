@@ -68,6 +68,7 @@ export default function PantryInput({ items, onChange, quick = true }: { items: 
             placeholder={items.length ? 'Add another…' : 'Type an ingredient, press Enter'}
             aria-label="Add an ingredient you have"
             value={draft}
+            maxLength={60}
             autoComplete="off"
             enterKeyHint="done"
             onChange={(e) => setDraft(e.target.value)}

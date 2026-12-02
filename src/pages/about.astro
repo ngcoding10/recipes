@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/tools.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base title="About — The Pantry" description="What The Pantry is, who makes it, where its recipes and ingredient scores come from, and how the site is paid for.">
+  <section class="page-head container container--narrow">
+    <p class="page-head__eyebrow">About</p>
+    <h1 class="page-head__title">A recipe library you can <em>cook from</em>.</h1>
+    <p class="page-head__lede">The Pantry is a small, independent site: a searchable recipe library, a tool that suggests new recipes from what you have, and a label scanner that scores every ingredient.</p>
+  </section>
+
+  <div class="container container--narrow tools prose">
+    <div class="card-surface tools__card">
+      <h2 class="section-title">Who makes it</h2>
+      <p class="tools__muted" style="margin-top:0">The Pantry is built and run by an individual developer as a personal project. It is not affiliated with any food brand, retailer or recipe creator.</p>
+    </div>
+
+    <div class="card-surface tools__card">
+      <h2 class="section-title">Where the recipes come from</h2>
+      <p class="tools__muted" style="margin-top:0">Recipes start from public cooking reels saved by the site owner. Each recipe page links to the original reel and says which parts came from the creator and which were filled in to make it cookable (quantities, temperatures, timings). Creators who want a recipe changed or removed can <a href={`${base}/contact/`}>get in touch</a>.</p>
+    </div>
+
+    <div class="card-surface tools__card">
+      <h2 class="section-title">Ingredient scores</h2>
+      <p class="tools__muted" style="margin-top:0">Scores rate the published evidence on each ingredient, not the amount in a particular food, and are not medical advice. <a href={`${base}/ingredients/`}>How the scores work</a>. Product labels come from USDA FoodData Central; ingredient names and translations include Open Food Facts data (ODbL).</p>
+    </div>
+
+    <div class="card-surface tools__card">
+      <h2 class="section-title">How the site is paid for</h2>
+      <p class="tools__muted" style="margin-top:0">The Pantry is free to use and may show ads from Google AdSense. The <a href={`${base}/privacy/`}>privacy page</a> explains what that means for cookies and your choices, and the <a href={`${base}/terms/`}>terms</a> cover the rest.</p>
+    </div>
+  </div>
+</Base>

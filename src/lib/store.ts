@@ -30,7 +30,7 @@ export function getLocalPantry(): string[] { return readLocal<string[]>(PANTRY_K
 let pushTimer: ReturnType<typeof setTimeout> | undefined;
 /** Save the pantry on this device and, when signed in, to the account (debounced). */
 export function setPantry(items: string[], uid: string | null): void {
-  const clean = [...new Set(items.map((i) => i.trim().toLowerCase()).filter(Boolean))].slice(0, 200);
+  const clean = [...new Set(items.map((i) => String(i).trim().toLowerCase().slice(0, 60)).filter(Boolean))].slice(0, 200);
   writeLocal(PANTRY_KEY, clean);
   emit(PANTRY_EVENT);
   if (!uid || !firebaseEnabled) return;

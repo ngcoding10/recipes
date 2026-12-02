@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import IngredientsPanel from '../components/IngredientsPanel.tsx';
 import { recipeIngredientNotes } from '../lib/scanner-server';
 import { toRecipeData } from '../lib/collection';
+import { recipeJsonLd } from '../lib/recipe-schema';
 import '../styles/recipe.css';
 import '../styles/tools.css';
 import '../styles/data.css';
@@ -71,10 +72,14 @@ const related = all
   .map((x) => x.r);
 
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'the original'; } };
-const thumb = (img?: string) => (img && img.endsWith('.jpg') ? img.replace('/images/', '/images/thumb/') : img);
+const thumb = (img?: string) => (img && img.endsWith('.jpg') ? img.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp') : img);
+// schema.org/Recipe for search engines. The share/structured-data image is the original JPEG.
+const pageUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const jsonLd = recipeJsonLd(entry, pageUrl, d.image && !d.image.endsWith('.svg') ? new URL(`${base}${d.image}`, Astro.site).href : undefined);
 ---
 
 <Base title={`${d.title} — The Pantry`} description={d.description ?? d.title} image={d.image && !d.image.endsWith('.svg') ? `${base}${d.image}` : undefined}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <article class="recipe">
     <div class="container recipe__inner">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -110,7 +115,9 @@ const thumb = (img?: string) => (img && img.endsWith('.jpg') ? img.replace('/ima
 
         {d.image && (
           <figure class="plate">
-            <img class="plate__img" src={`${base}${d.image}`} alt={`${d.title}, served`} width="800" height="800" fetchpriority="high" />
+            <img class="plate__img" src={`${base}${d.image.replace(/\.jpg$/, '.webp')}`}
+              srcset={d.image.endsWith('.jpg') ? `${base}${d.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} 480w, ${base}${d.image.replace(/\.jpg$/, '.webp')} 800w` : undefined}
+              sizes="(max-width: 860px) 92vw, 520px" alt={`${d.title}, served`} width="800" height="800" fetchpriority="high" decoding="async" />
             <span class="plate__board" aria-hidden="true"></span>
           </figure>
         )}

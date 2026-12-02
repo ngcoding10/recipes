@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, FEEDBACK_URL } from '../config/site';
+import '../styles/tools.css';
+---
+
+<Base title="Contact — The Pantry" description="How to reach The Pantry: questions, corrections, privacy requests and recipe takedown requests.">
+  <section class="page-head container container--narrow">
+    <p class="page-head__eyebrow">Contact</p>
+    <h1 class="page-head__title">Get in <em>touch</em>.</h1>
+    <p class="page-head__lede">Questions, corrections, privacy requests, or a recipe you made that you would like credited differently or taken down.</p>
+  </section>
+
+  <div class="container container--narrow tools prose">
+    <div class="card-surface tools__card">
+      <h2 class="section-title">Email</h2>
+      <p class="tools__muted" style="margin-top:0"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      <p class="tools__muted">For privacy requests (a copy or deletion of your data), say which Google account you signed in with. Signed-in visitors can also delete their data themselves from the Account page.</p>
+    </div>
+
+    <div class="card-surface tools__card">
+      <h2 class="section-title">Feedback and bug reports</h2>
+      <p class="tools__muted" style="margin-top:0">You can also open an issue on the <a href={FEEDBACK_URL}>project's public issue tracker</a>. Anything posted there is public.</p>
+    </div>
+  </div>
+</Base>
