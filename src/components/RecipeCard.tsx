@@ -6,6 +6,10 @@ interface Props {
   href: string;
   /** Optional line rendered under the title (e.g. "Uses 3 of your 4 ingredients"). */
   note?: string;
+  /** The first cards on screen: load their photo straight away (the page's largest image). */
+  priority?: boolean;
+  /** Heading level of the title: 2 under the page title, 3 under a section heading. */
+  level?: 2 | 3;
 }
 
 function timeLabel(r: RecipeData): string | null {
@@ -53,8 +57,9 @@ function tileStyle(id: string) {
   return { background: `linear-gradient(135deg, hsl(${h} 70% 93%), hsl(${h2} 65% 88%))` };
 }
 
-export default function RecipeCard({ recipe, href, note }: Props) {
+export default function RecipeCard({ recipe, href, note, priority = false, level = 2 }: Props) {
   const r = recipe;
+  const Title = level === 3 ? 'h3' : 'h2';
   const time = timeLabel(r);
   const cal = r.nutrition?.calories && /\d/.test(r.nutrition.calories) ? r.nutrition.calories : undefined;
   const cuisine = r.cuisine && r.cuisine.length <= 24 ? r.cuisine : undefined;
@@ -65,10 +70,10 @@ export default function RecipeCard({ recipe, href, note }: Props) {
         {r.image ? (
           r.image.endsWith('.jpg') ? (
             <img
-              src={r.image.replace('/images/', '/images/thumb/')}
-              srcSet={`${r.image.replace('/images/', '/images/thumb/')} 480w, ${r.image} 800w`}
-              sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 290px"
-              alt="" loading="lazy" decoding="async" width={480} height={480}
+              src={r.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')}
+              srcSet={`${r.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} 480w, ${r.image.replace(/\.jpg$/, '.webp')} 800w`}
+              sizes="(max-width: 560px) 46vw, (max-width: 1100px) 31vw, 290px"
+              alt="" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" width={480} height={480}
             />
           ) : <img src={r.image} alt="" loading="lazy" width={800} height={500} />
         ) : (
@@ -79,7 +84,7 @@ export default function RecipeCard({ recipe, href, note }: Props) {
       </div>
 
       <div className="card__body">
-        <h3 className="card__title">{r.title}</h3>
+        <Title className="card__title">{r.title}</Title>
         {note && <p className="card__note">{note}</p>}
         <div className="card__meta">
           {time && (

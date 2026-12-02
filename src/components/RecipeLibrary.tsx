@@ -329,7 +329,7 @@ export default function RecipeLibrary({ recipes, base }: Props) {
       {/* ---------------- Results grid / empty state ---------------- */}
       {results.length > 0 ? (
         <div className="grid" ref={gridRef}>
-          {results.map((r) => <RecipeCard key={r.slug} recipe={r} href={cardHref(r.slug)} />)}
+          {results.map((r, i) => <RecipeCard key={r.slug} recipe={r} href={cardHref(r.slug)} priority={i < 4} />)}
         </div>
       ) : (
         <div className="empty">
