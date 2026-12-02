@@ -1,29 +1,36 @@
-import { useState } from 'react';
-import { signInWithGoogle } from '../lib/firebase';
+import { useEffect, useState } from 'react';
+import { firebaseLoaded, prepareSignIn, signInWithGoogle } from '../lib/firebase';
 import { useAccount } from '../lib/useAccount';
 
 /**
- * A "Sign in with Google" button that opens Google's window straight from the click. Firebase
- * is loaded as soon as the button is on the page (useAccount does that); until it is ready the
- * button is disabled, because a click that first has to wait for a download gets its sign-in
- * window blocked by the browser.
+ * A "Sign in with Google" button. Firebase is not downloaded with the page: it starts loading
+ * as soon as a pointer or keyboard focus reaches the button, so it is normally ready by the
+ * click and Google's window opens straight from it. If the click still comes first, the window
+ * opens as soon as Firebase has loaded (browsers allow that for a few seconds after a click).
  */
 export function GoogleSignInButton({ large }: { large?: boolean }) {
-  const { ready } = useAccount();
+  const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  useEffect(() => { if (firebaseLoaded()) setLoaded(true); }, []);
 
-  const signIn = () => {
+  const warm = () => { if (!loaded) prepareSignIn(() => setLoaded(true)); };
+  const open = () => {
     // Nothing may be awaited before this call.
     const opening = signInWithGoogle();
     setBusy(true); setErr('');
     opening.catch((e: any) => setErr(e?.message ?? 'Sign-in failed.')).finally(() => setBusy(false));
   };
+  const signIn = () => {
+    if (firebaseLoaded()) return open();
+    setBusy(true); setErr('');
+    prepareSignIn(() => { setLoaded(true); open(); });
+  };
 
   return (
     <>
-      <button type="button" className={`btn btn--outline btn--google${large ? ' btn--lg' : ''}`} onClick={signIn} disabled={!ready || busy}>
-        <GoogleMark /> {!ready ? 'Loading…' : busy ? 'Opening Google…' : 'Sign in with Google'}
+      <button type="button" className={`btn btn--outline btn--google${large ? ' btn--lg' : ''}`} onClick={signIn} onPointerEnter={warm} onPointerDown={warm} onFocus={warm} disabled={busy}>
+        <GoogleMark /> {busy ? (loaded ? 'Opening Google…' : 'Loading…') : 'Sign in with Google'}
       </button>
       {err && <p className="notice notice--red" role="alert" style={{ marginTop: '0.75rem' }}>{err}</p>}
     </>
