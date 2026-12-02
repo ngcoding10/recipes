@@ -71,7 +71,7 @@ export default function RecipeCard({ recipe, href, note, priority = false, level
           r.image.endsWith('.jpg') ? (
             <img
               src={r.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')}
-              srcSet={`${r.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} 480w, ${r.image.replace(/\.jpg$/, '.webp')} 800w`}
+              srcSet={`${r.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '-360.webp')} 360w, ${r.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} 480w, ${r.image.replace(/\.jpg$/, '.webp')} 800w`}
               sizes="(max-width: 560px) 46vw, (max-width: 1100px) 31vw, 290px"
               alt="" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" width={480} height={480}
             />
