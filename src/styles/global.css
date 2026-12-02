@@ -294,7 +294,8 @@ main { flex: 1; }
   .acct-btn { margin-left: auto; }
   .tabbar { display: block; }
   body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
-  .app-footer { display: none; }
+  /* Phones keep the footer (legal links) above the tab bar. */
+  .app-footer { padding: 1.75rem 0 1.25rem; }
 }
 
 /* ---- page header ---- */

@@ -3,6 +3,7 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/fraunces/full.css';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
+import { ANALYTICS } from '../config/analytics';
 
 interface Props {
   title: string;
@@ -86,6 +87,27 @@ const NAV = [
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
     <link rel="sitemap" href={`${base}/sitemap.xml`} />
+    {(ANALYTICS.GA_ID || ANALYTICS.SENTRY_DSN) && (
+      <script is:inline define:vars={{ cfg: ANALYTICS }}>
+        // Analytics / error monitoring loader (settings: src/config/analytics.ts).
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        // Consent Mode v2: denied by default in the EEA, UK and Switzerland; a consent message updates it.
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+          region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+          wait_for_update: 500,
+        });
+        gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+        var add = function (src, onload) { var s = document.createElement('script'); s.async = true; s.src = src; s.crossOrigin = 'anonymous'; if (onload) s.onload = onload; document.head.appendChild(s); };
+        var later = function () {
+          if (cfg.GA_ID) { add('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.GA_ID)); gtag('js', new Date()); gtag('config', cfg.GA_ID); }
+          if (cfg.SENTRY_DSN) add('https://browser.sentry-cdn.com/' + cfg.SENTRY_VERSION + '/bundle.min.js', function () { if (window.Sentry) Sentry.init({ dsn: cfg.SENTRY_DSN }); });
+        };
+        var idle = function () { (window.requestIdleCallback || setTimeout)(later, { timeout: 3000 }); };
+        if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+      </script>
+    )}
     <slot name="head" />
   </head>
   <body>
@@ -130,7 +152,7 @@ const NAV = [
     </main>
 
     <footer class="app-footer">
-      <div class="container">The Pantry · <a href={`${base}/privacy/`}>Privacy</a> · <a href={`${base}/terms/`}>Terms</a> · <a href={`${base}/ingredients/`}>Ingredient scores</a> · <a href="https://github.com/ngcoding10/recipes/issues">Feedback</a><span id="from-ascoding" hidden> · <a href="https://ascoding11.github.io/">Back to ASCoding</a></span><br />Scores are informational, not medical advice. Ingredient data includes Open Food Facts (ODbL) and USDA FoodData Central.</div>
+      <div class="container">The Pantry · <a href={`${base}/about/`}>About</a> · <a href={`${base}/contact/`}>Contact</a> · <a href={`${base}/privacy/`}>Privacy</a> · <a href={`${base}/terms/`}>Terms</a> · <a href={`${base}/ingredients/`}>Ingredient scores</a><span id="from-ascoding" hidden> · <a href="https://ascoding11.github.io/">Back to ASCoding</a></span><br />Scores are informational, not medical advice. Ingredient data includes Open Food Facts (ODbL) and USDA FoodData Central.</div>
     </footer>
 
     <script is:inline>
