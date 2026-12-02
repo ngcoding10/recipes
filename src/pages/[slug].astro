@@ -5,6 +5,7 @@ import IngredientsPanel from '../components/IngredientsPanel.tsx';
 import { labelize } from '../lib/format';
 import { checkIngredient, type IngredientFlag } from '../lib/scanner-server';
 import { INGREDIENTS, riskClass } from '../lib/ingredient-db';
+import { recipeJsonLd } from '../lib/recipe-schema';
 import '../styles/recipe.css';
 import '../styles/tools.css';
 import '../styles/data.css';
@@ -78,10 +79,14 @@ const VLABEL: Record<string, string> = {
   C: 'Concept known — method is a conservative outline', D: 'Could not be identified — needs a screenshot or caption',
 };
 const en = d.editorialNotes;
+// schema.org/Recipe for search engines. The share/structured-data image is the original JPEG.
+const pageUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const jsonLd = recipeJsonLd(entry, pageUrl, d.image && !d.image.endsWith('.svg') ? new URL(`${base}${d.image}`, Astro.site).href : undefined);
 const hasSourceNotes = !!en || (d.sourceInstructions?.length && usingWorking) || d.verification || d.nutrition;
 ---
 
 <Base title={`${d.title} (${d.id}) — The Pantry`} description={d.description ?? d.title} image={d.image && !d.image.endsWith(".svg") ? `${base}${d.image}` : undefined}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <article class="recipe">
     <div class="container recipe__inner">
       <a id="back-link" class="back-link" href={`${base}/`}>
@@ -125,7 +130,11 @@ const hasSourceNotes = !!en || (d.sourceInstructions?.length && usingWorking) ||
           </p>
         )}
       </header>
-      {d.image && <img class="recipe__hero" src={`${base}${d.image}`} alt="" width="800" height="800" />}
+      {d.image && (d.image.endsWith('.jpg') ? (
+        <img class="recipe__hero" src={`${base}${d.image.replace(/\.jpg$/, '.webp')}`}
+          srcset={`${base}${d.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} 480w, ${base}${d.image.replace(/\.jpg$/, '.webp')} 800w`}
+          sizes="(max-width: 860px) 92vw, 320px" alt="" width="800" height="800" fetchpriority="high" decoding="async" />
+      ) : <img class="recipe__hero" src={`${base}${d.image}`} alt="" width="800" height="800" fetchpriority="high" />)}
       </div>
 
       {metaRows.length > 0 && (
