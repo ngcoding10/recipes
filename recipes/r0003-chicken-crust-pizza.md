@@ -2,48 +2,40 @@
 id: "R0003"
 codeword: "R0003"
 title: "Chicken-Crust Pizza"
-description: "A high-protein personal pizza using seasoned ground chicken and oat flour as the crust."
-sourceIngredients: [{"item": "225 g ground chicken"}, {"item": "1/4 cup oat flour"}, {"item": "1/2 tsp garlic salt"}, {"item": "1/4 cup pizza sauce"}, {"item": "1.5 oz fat-free mozzarella"}, {"item": "Parsley, for finishing"}]
-sourceInstructions: ["Mix the ground chicken, oat flour and garlic salt until evenly combined.", "Press into a thin personal-pizza crust on a lined baking tray.", "Bake until the chicken crust is fully cooked and firm enough to hold toppings.", "Spread with pizza sauce, add mozzarella and return to the oven until melted. Finish with parsley."]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "high"
-workingIngredients: [{"item": "ground chicken", "amount": 225, "unit": "g", "us": "8 oz"}, {"item": "oat flour", "amount": 30, "unit": "g", "us": "1/4 cup"}, {"item": "garlic salt", "amount": 0.5, "unit": "tsp", "us": "1/2 tsp"}, {"item": "pizza sauce", "amount": 60, "unit": "ml", "us": "1/4 cup"}, {"item": "fat-free mozzarella, shredded", "amount": 42, "unit": "g", "us": "1.5 oz"}, {"item": "fresh parsley, chopped", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "for finishing", "estimated": true}]
-workingInstructions: ["Preheat the oven to 425°F (220°C) and line a sheet pan with parchment.", "Mix the ground chicken, oat flour and garlic salt in a bowl until evenly combined.", "Press the mixture into a thin, even personal-pizza round about 8 inches (20 cm) across on the lined pan.", "Bake for 12-15 minutes until the crust is firm, cooked through, and reaches an internal temperature of 165°F (74°C). Blot away any released moisture.", "Spread with pizza sauce and scatter over the mozzarella. Return to the oven for 5-7 minutes until the cheese is melted and bubbling.", "Finish with chopped parsley, let stand 2-3 minutes, then slice and serve."]
+description: "A personal pizza with a crust made from seasoned ground chicken and oat flour, topped with pizza sauce and melted mozzarella."
+intro: "Instead of dough, this personal pizza uses a thin layer of ground chicken bound with a little oat flour and garlic salt. The crust bakes until firm and golden at the edges, then gets a classic topping of sauce and mozzarella. It tastes like a savory, garlicky flatbread and holds up to slicing by hand. Press the mixture thinly and evenly, and blot away any liquid after the first bake so the base stays crisp instead of steaming under the cheese."
+servings: 1
 workingYield: 1
 yieldUnit: "servings"
+servingSize: "1 personal pizza"
 workingPrepTime: 10
 workingCookTime: 20
 workingTotalTime: 30
-substitutions: ["Almond flour for oat flour (lower carb)", "Ground turkey for ground chicken", "Regular part-skim mozzarella for extra melt", "Italian seasoning added to the crust for more flavor"]
-storage: {"fridge": "Up to 3 days airtight", "freezer": "Baked crust up to 1 month", "reheat": "Reheat in a 375°F (190°C) oven or air fryer 4-5 minutes to re-crisp", "bestFresh": true}
-workingNutrition: {"calories": "~485", "protein": "60 g", "carbs": "27 g", "fat": "10 g", "basis": "per pizza"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "All crust and topping quantities came from the creator, plus the mix/press/bake/top method.", "inferred": "Parsley amount and crust diameter.", "addedForUsability": "Oven temp in °F/°C, two-stage bake times, safe internal temp, and a rest before slicing.", "nutritionRecalculated": true}
-ingredients: [{"item": "ground chicken", "amount": 225, "unit": "g", "us": "8 oz"}, {"item": "oat flour", "amount": 30, "unit": "g", "us": "1/4 cup"}, {"item": "garlic salt", "amount": 0.5, "unit": "tsp", "us": "1/2 tsp"}, {"item": "pizza sauce", "amount": 60, "unit": "ml", "us": "1/4 cup"}, {"item": "fat-free mozzarella, shredded", "amount": 42, "unit": "g", "us": "1.5 oz"}, {"item": "fresh parsley, chopped", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "for finishing", "estimated": true}]
-servings: 1
 totalTimeMin: 30
-cuisine: "American / Italian-inspired"
-meal: "Lunch / Dinner"
-mealTags: ["dinner", "lunch"]
+timeEstimated: false
+cuisine: "Italian-American"
+meal: "Lunch or dinner"
+mealTags: ["lunch", "dinner"]
 protein: "Ground chicken"
-proteinTags: ["chicken"]
+proteinTags: ["chicken", "dairy"]
 difficulty: "Easy"
-difficultyText: "Easy"
 cost: "$"
-dietary: "High-protein; low-carb-style"
-dietaryTags: ["high-protein", "low-carb"]
-allergens: "Dairy; oats may contain gluten"
-equipment: "Oven + sheet pan"
+dietaryTags: ["high-protein", "nut-free"]
+tags: ["oven", "quick", "budget", "savory", "hot", "high-protein", "nut-free"]
+allergens: "Dairy; oats may contain gluten unless certified gluten-free"
+equipment: "Oven, sheet pan, parchment paper, mixing bowl"
 cookingMethod: "Bake"
 flavor: "Savory, garlicky, cheesy"
-texture: "Crisp-edged, cheesy"
-mealPrep: "Good"
-freezer: "Likely yes after baking"
+texture: "Firm, crisp-edged, melty"
 source: "https://www.instagram.com/reel/DTu_BopEnVv/"
-verification: "A"
-nutrition: {"serving": "1 personal pizza", "calories": "485", "protein": "About 65 g", "carbs": "27 g", "fat": "8 g", "fiber": "4 g"}
-keywords: ["american", "baked", "cheesy", "chicken crust", "crisp-edged", "dinner", "easy", "garlicky", "ground chicken", "high protein", "high-protein", "italian-inspired", "low carb", "low-carb-style", "lunch", "meal prep", "mozzarella", "oat flour", "pizza", "savory"]
-tags: ["budget", "high-protein", "hot", "low-carb", "meal-prep", "one-pan"]
+ingredients: [{"amount": 225, "unit": "g", "us": "8 oz", "item": "ground chicken"}, {"amount": 30, "unit": "g", "us": "1/4 cup", "item": "oat flour"}, {"amount": 0.5, "unit": "tsp", "us": "1/2 tsp", "item": "garlic salt"}, {"amount": 60, "unit": "ml", "us": "1/4 cup", "item": "pizza sauce"}, {"amount": 42, "unit": "g", "us": "1.5 oz", "item": "fat-free mozzarella, shredded"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "fresh parsley, chopped", "note": "to finish"}]
+workingInstructions: ["Preheat the oven to 425°F (220°C) and line a sheet pan with parchment paper.", "In a bowl, mix the ground chicken, oat flour and garlic salt until evenly combined.", "Tip the mixture onto the parchment and press it into a thin, even round about 8 inches (20 cm) across. Lightly oiled or damp hands make this easier.", "Bake for 12 to 15 minutes, until the crust is firm, lightly golden at the edges and reaches 165°F (74°C) in the center. Blot away any liquid on the surface with a paper towel.", "Spread the pizza sauce over the crust, leaving a small border, and scatter over the mozzarella. Bake for another 5 to 7 minutes, until the cheese is melted and bubbling.", "Sprinkle with parsley, let it rest for 2 to 3 minutes, then slice and serve."]
+substitutions: ["Ground turkey for ground chicken", "Almond flour for oat flour for fewer carbs", "Part-skim mozzarella for a stretchier melt", "Add 1/2 tsp Italian seasoning to the crust for extra flavor"]
+storage: {"fridge": "Up to 3 days in an airtight container.", "freezer": "Freeze the baked crust (without toppings) for up to 1 month.", "reheat": "Reheat in a 375°F (190°C) oven or air fryer for 4 to 5 minutes to re-crisp.", "bestFresh": true}
+nutrition: {"serving": "1 personal pizza", "calories": "520", "protein": "56 g", "carbs": "27 g", "fat": "20 g"}
+workingNutrition: {"calories": "520", "protein": "56 g", "carbs": "27 g", "fat": "20 g", "basis": "per serving"}
+caloriesEstimated: true
+editorNote: "Ingredients and quantities follow the creator's recipe; oven times and nutrition are our estimates."
+keywords: ["chicken crust pizza", "ground chicken pizza", "high protein pizza", "personal pizza", "oat flour pizza", "chicken pizza crust", "flourless pizza crust", "easy dinner"]
 image: "/images/r0003-chicken-crust-pizza.jpg"
 ---

@@ -45,7 +45,7 @@ export function riskClass(score: number, carc?: string): 'c' | '3' | '2' | '1' |
   return score < 25 ? '3' : score < 50 ? '2' : score < 75 ? '1' : '0';
 }
 export const RISK_NAME: Record<string, string> = {
-  c: 'Cancer link',
+  c: 'Classified or under review',
   '3': 'High concern',
   '2': 'Moderate concern',
   '1': 'Limited concern',

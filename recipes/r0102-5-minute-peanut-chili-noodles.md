@@ -2,38 +2,40 @@
 id: "R0102"
 codeword: "R0102"
 title: "5-Minute Peanut Chili Noodles"
-description: "Fast thick noodles tossed in a peanut, chili, garlic, soy and rice-vinegar sauce, finished with green onion, sesame and chili crisp."
-sourceIngredients: [{"item": "9 oz (250 g) hand-cut thick noodles, or any noodles", "unit": "SUBSTITUTION", "note": "9 / 250"}, {"item": "1.5 tbsp peanut butter", "unit": "Any preferred noodle; use gluten-free noodles if needed", "note": "1.5"}, {"item": "1 tsp chili flakes, optional", "unit": "Sunflower-seed butter for a nut-free adaptation", "note": "1"}, {"item": "Green onions", "unit": "Reduce or omit for less heat"}, {"item": "Sesame seeds", "unit": "Chives, if needed"}, {"item": "Garlic", "unit": "Omit only if sesame must be avoided"}, {"item": "Sugar", "unit": "Garlic paste; quantity still needs verification"}, {"item": "Chili crisp", "unit": "Another sweetener only after ratio is verified"}, {"item": "Soy sauce", "unit": "Chili oil, with texture difference"}, {"item": "Rice vinegar", "unit": "Tamari for a gluten-free adaptation"}, {"item": "An additional “1/3 cup …” ingredient was truncated in the indexed caption", "unit": "Mild vinegar, adjusted to taste", "note": "1/3"}]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "medium"
-workingIngredients: [{"item": "thick wheat noodles", "amount": 250, "unit": "g", "us": "9 oz", "note": "hand-cut or any preferred noodle; udon works well"}, {"item": "peanut butter", "amount": 24, "unit": "g", "us": "1.5 tbsp", "note": "smooth"}, {"item": "soy sauce", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "rice vinegar", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "estimated": true}, {"item": "sugar", "amount": 2, "unit": "tsp", "us": "2 tsp", "note": "or to taste", "estimated": true}, {"item": "garlic", "amount": 2, "unit": "clove", "us": "2 cloves", "note": "finely grated or minced", "estimated": true}, {"item": "chili crisp", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "plus more to serve", "estimated": true}, {"item": "chili flakes", "amount": 1, "unit": "tsp", "us": "1 tsp", "note": "optional, for extra heat"}, {"item": "hot noodle cooking water", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "to loosen the sauce", "estimated": true}, {"item": "green onions", "amount": 2, "us": "2 stalks", "note": "thinly sliced"}, {"item": "sesame seeds", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "toasted"}]
-workingInstructions: ["Bring a medium pot of water to a boil and cook the noodles according to package directions until just tender, about 3 to 5 minutes. Reserve about 1/4 cup of the cooking water before draining.", "Meanwhile, in a mixing bowl whisk together the peanut butter, soy sauce, rice vinegar, sugar, grated garlic, and chili crisp until smooth. Add chili flakes if you like it hotter.", "Loosen the sauce with 2 tablespoons of the hot noodle water, whisking to a pourable, glossy consistency; add a splash more if needed.", "Add the hot drained noodles to the bowl and toss well with tongs until every strand is coated, about 30 seconds.", "Taste and adjust with more soy (salt), vinegar (tang), or sugar (balance).", "Top with sliced green onions, toasted sesame seeds, and an extra spoon of chili crisp. Serve immediately while warm."]
+description: "Thick noodles tossed in a quick peanut, soy, garlic and rice-vinegar sauce, finished with chili crisp, green onion and sesame."
+intro: "When you need dinner in minutes, these noodles deliver: the sauce is just peanut butter, soy sauce, rice vinegar, a little sugar, garlic and chili crisp whisked in the serving bowl while the noodles boil. It is savory, nutty, tangy and as spicy as you like. Thick, chewy noodles hold the sauce best, but almost any noodle works. Save a splash of the starchy cooking water before draining; whisking it into the sauce makes it glossy and helps it cling instead of turning pasty."
+servings: 2
 workingYield: 2
 yieldUnit: "servings"
+servingSize: "1 bowl"
 workingPrepTime: 5
 workingCookTime: 5
 workingTotalTime: 10
-substitutions: ["S", "u", "n", "f", "l", "o", "w", "e", "r", "-", "s", "e", "e", "d", " ", "b", "u", "t", "t", "e", "r", " ", "f", "o", "r", " ", "a", " ", "n", "u", "t", "-", "f", "r", "e", "e", " ", "v", "e", "r", "s", "i", "o", "n", ";", " ", "t", "a", "m", "a", "r", "i", " ", "f", "o", "r", " ", "g", "l", "u", "t", "e", "n", "-", "f", "r", "e", "e", ";", " ", "c", "h", "i", "l", "i", " ", "o", "i", "l", " ", "i", "n", " ", "p", "l", "a", "c", "e", " ", "o", "f", " ", "c", "h", "i", "l", "i", " ", "c", "r", "i", "s", "p", " ", "(", "t", "h", "i", "n", "n", "e", "r", " ", "t", "e", "x", "t", "u", "r", "e", ")", ";", " ", "m", "a", "p", "l", "e", " ", "s", "y", "r", "u", "p", " ", "o", "r", " ", "h", "o", "n", "e", "y", " ", "f", "o", "r", " ", "s", "u", "g", "a", "r", ";", " ", "a", "d", "d", " ", "s", "h", "r", "e", "d", "d", "e", "d", " ", "c", "h", "i", "c", "k", "e", "n", ",", " ", "e", "d", "a", "m", "a", "m", "e", ",", " ", "o", "r", " ", "t", "o", "f", "u", " ", "f", "o", "r", " ", "p", "r", "o", "t", "e", "i", "n", "."]
-storage: {"fridge": "Best fresh; keeps 1 to 2 days airtight but noodles absorb sauce and firm up.", "freezer": "Not recommended — sauce splits and noodles go mushy.", "reheat": "Warm in a pan or microwave with a splash of water to re-loosen the sauce.", "bestFresh": true}
-workingNutrition: {"calories": "~430", "protein": "13 g", "carbs": "68 g", "fat": "12 g", "basis": "per serving"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "Thick noodles (9 oz/250 g) tossed in a sauce of peanut butter (1.5 tbsp), chili, garlic, soy, rice vinegar and sugar, finished with green onion, sesame seeds and chili crisp; ~5 min stated.", "inferred": "Sauce quantities for soy, vinegar, sugar, garlic and chili crisp, plus the noodle-water loosening step (the truncated '1/3 cup' caption ingredient could not be recovered, so it was not guessed).", "addedForUsability": "Pot/bowl method, reserving noodle water, mixing order, taste-adjusting, and serving guidance.", "nutritionRecalculated": true}
-ingredients: [{"item": "thick wheat noodles", "amount": 250, "unit": "g", "us": "9 oz", "note": "hand-cut or any preferred noodle; udon works well"}, {"item": "peanut butter", "amount": 24, "unit": "g", "us": "1.5 tbsp", "note": "smooth"}, {"item": "soy sauce", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "rice vinegar", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "estimated": true}, {"item": "sugar", "amount": 2, "unit": "tsp", "us": "2 tsp", "note": "or to taste", "estimated": true}, {"item": "garlic", "amount": 2, "unit": "clove", "us": "2 cloves", "note": "finely grated or minced", "estimated": true}, {"item": "chili crisp", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "plus more to serve", "estimated": true}, {"item": "chili flakes", "amount": 1, "unit": "tsp", "us": "1 tsp", "note": "optional, for extra heat"}, {"item": "hot noodle cooking water", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "to loosen the sauce", "estimated": true}, {"item": "green onions", "amount": 2, "us": "2 stalks", "note": "thinly sliced"}, {"item": "sesame seeds", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "toasted"}]
-servings: 2
 totalTimeMin: 10
-totalTimeText: "About 5 min stated"
+timeEstimated: false
 cuisine: "Asian-inspired"
-meal: "Lunch / dinner"
-mealTags: ["dinner", "lunch"]
-protein: "Peanut butter"
+meal: "Lunch or dinner"
+mealTags: ["lunch", "dinner"]
+protein: "None"
+proteinTags: ["none"]
 difficulty: "Easy"
-difficultyText: "Easy"
-equipment: "Pot + mixing bowl"
-cookingMethod: "Boil + toss"
+cost: "$"
+dietaryTags: ["vegetarian", "vegan", "dairy-free"]
+tags: ["stovetop", "quick", "budget", "spicy", "savory", "hot", "vegetarian", "vegan", "dairy-free"]
+allergens: "Peanuts, wheat/gluten, soy, sesame"
+equipment: "Medium pot, mixing bowl, whisk, tongs"
+cookingMethod: "Boil and toss"
+flavor: "Nutty, savory, tangy, spicy"
+texture: "Chewy noodles, glossy sauce"
 source: "https://www.instagram.com/reel/DXcmh4VEp5j/"
-verification: "B"
-keywords: ["asian-inspired", "dinner", "easy", "lunch", "noodles", "peanut butter"]
-tags: ["quick", "spicy"]
+ingredients: [{"amount": 250, "unit": "g", "us": "9 oz", "item": "fresh thick wheat noodles", "note": "egg-free; hand-cut, udon or any noodle you like"}, {"amount": 1.5, "unit": "tbsp", "us": "1 1/2 tbsp", "item": "smooth peanut butter"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "soy sauce"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "rice vinegar"}, {"amount": 2, "unit": "tsp", "us": "2 tsp", "item": "sugar", "note": "or to taste"}, {"amount": 2, "unit": "clove", "us": "2 cloves", "item": "garlic, finely grated"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "chili crisp", "note": "plus more to serve"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "chili flakes", "note": "optional, for extra heat"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "hot noodle cooking water", "note": "to loosen the sauce"}, {"amount": 2, "us": "2 stalks", "item": "green onions, thinly sliced"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "toasted sesame seeds"}]
+workingInstructions: ["Bring a medium pot of water to a boil and cook the noodles according to the package until just tender, usually 3 to 5 minutes. Scoop out 1/4 cup of the cooking water before draining.", "While the noodles cook, whisk the peanut butter, soy sauce, rice vinegar, sugar, garlic and chili crisp in a mixing bowl until smooth. Add the chili flakes if you like more heat.", "Whisk in 2 tbsp of the hot noodle water until the sauce is glossy and pourable, adding a little more if needed.", "Add the hot, drained noodles to the bowl and toss with tongs for about 30 seconds until every strand is coated.", "Taste and adjust with more soy sauce for salt, vinegar for tang or sugar for balance.", "Divide between two bowls and top with the green onions, sesame seeds and an extra spoonful of chili crisp. Serve warm."]
+substitutions: ["Sunflower-seed butter for peanut butter for a peanut-free version", "Tamari and gluten-free rice noodles for a gluten-free version", "Chili oil for chili crisp; the sauce will be smoother and less crunchy", "Maple syrup or honey for sugar (honey makes it no longer vegan)", "Add shredded chicken, edamame or tofu for more protein"]
+storage: {"fridge": "Best fresh; keeps for 1 to 2 days in an airtight container, though the noodles soak up the sauce and firm up.", "freezer": "Not recommended; the noodles turn mushy.", "reheat": "Warm in a pan or the microwave with a splash of water to loosen the sauce, or eat cold as a noodle salad.", "bestFresh": true}
+nutrition: {"serving": "1 bowl", "calories": "515", "protein": "16 g", "carbs": "79 g", "fat": "14 g"}
+workingNutrition: {"calories": "515", "protein": "16 g", "carbs": "79 g", "fat": "14 g", "basis": "per serving"}
+caloriesEstimated: true
+editorNote: "The noodles, peanut butter, flavorings and toppings follow the creator's recipe; the sauce quantities and nutrition are our estimates."
+keywords: ["peanut chili noodles", "peanut butter noodles", "5 minute noodles", "chili crisp noodles", "quick noodles", "spicy peanut noodles", "vegan noodles", "easy dinner"]
 image: "/images/r0102-5-minute-peanut-chili-noodles.jpg"
 ---

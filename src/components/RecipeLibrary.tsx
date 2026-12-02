@@ -70,6 +70,7 @@ export default function RecipeLibrary({ recipes, base }: Props) {
   };
   const [draft, setDraft] = useState(''); // the keyword currently being typed
   const [panelOpen, setPanelOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false); // first 24 cards, then a button for the rest
   const hydrated = useRef(false);
 
   // --- Read filter state from the URL on first mount (bookmark/share support) ---
@@ -328,9 +329,16 @@ export default function RecipeLibrary({ recipes, base }: Props) {
 
       {/* ---------------- Results grid / empty state ---------------- */}
       {results.length > 0 ? (
-        <div className="grid" ref={gridRef}>
-          {results.map((r) => <RecipeCard key={r.slug} recipe={r} href={cardHref(r.slug)} />)}
-        </div>
+        <>
+          <div className="grid" ref={gridRef}>
+            {(showAll || anyActive ? results : results.slice(0, 24)).map((r) => <RecipeCard key={r.slug} recipe={r} href={cardHref(r.slug)} />)}
+          </div>
+          {!showAll && !anyActive && results.length > 24 && (
+            <div className="library__more">
+              <button type="button" className="btn btn--outline" onClick={() => setShowAll(true)}>Show all {results.length} recipes</button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="empty">
           <div className="empty__mark" aria-hidden="true">🍽️</div>

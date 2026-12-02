@@ -155,3 +155,16 @@
 }
 .pantry__cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
 .pantry__empty { margin: 0.5rem 0 0; padding: 1.25rem; border: 1.5px dashed var(--line-strong); border-radius: var(--r-lg); color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.ingr__src { font-size: 0.82rem; margin-top: 0.3rem; color: var(--ink-faint); }
+.ingr__src a { color: var(--primary-strong); font-weight: 600; }
+.ingr__row--c .ingr__src { color: var(--risk-c-row-soft); }
+.ingr__row--c .ingr__src a { color: var(--risk-c-row-ink); }
+.ingr__carc { text-transform: none; letter-spacing: 0; font-size: 0.75rem; }
+/* calmer: classified rows are a light tint with a red edge, not a black alarm bar */
+.ingr__row--c { background: var(--red-wash); color: var(--ink); box-shadow: inset 4px 0 0 var(--red); }
+.ingr__row--c .ingr__why { color: var(--ink-soft); }
+.ingr__row--c .ingr__ev, .ingr__row--c .ingr__raw, .ingr__row--c .ingr__src { color: var(--ink-faint); }
+.ingr__row--c .ingr__src a { color: var(--primary-strong); }
+.ingr__row--c .ingr__score { color: var(--red-ink); }
+.ingr__carc--classified { background: var(--card); color: var(--red-ink); border: 1px solid color-mix(in oklch, var(--red), transparent 60%); }
+.ingr__carc--linked { background: var(--card); color: var(--ink-soft); border: 1px solid var(--line-strong); }

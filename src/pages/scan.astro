@@ -2,17 +2,74 @@
 import Base from '../layouts/Base.astro';
 import Scan from '../components/Scan.tsx';
 import '../styles/tools.css';
+import '../styles/home.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const SOURCES = [
+  ['IARC', 'Cancer classifications (Groups 1, 2A, 2B)', 'https://monographs.iarc.who.int/list-of-classifications'],
+  ['EFSA', 'Safety re-evaluations of EU food additives', 'https://www.efsa.europa.eu/en/topics/topic/food-additives'],
+  ['FDA', 'Food Additive Status List', 'https://www.fda.gov/food/food-additives-petitions/food-additive-status-list'],
+  ['EU', 'European Commission food additives database', 'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en'],
+  ['WHO', 'Guideline on sugars intake', 'https://www.who.int/publications/i/item/9789241549028'],
+];
 ---
 
 <Base title="Scan a food label — The Pantry">
   <section class="page-head container container--narrow">
-    <p class="page-head__eyebrow">Scan</p>
-    <h1 class="page-head__title">Is this <em>good for me</em>?</h1>
-    <p class="page-head__lede">Photograph an ingredients label. The text is read on your phone, every ingredient is checked against a built-in additive database, and you get a score out of 100 with the worst ingredients explained.</p>
+    <p class="page-head__eyebrow">Label checker</p>
+    <h1 class="page-head__title">Check what's in a food label.</h1>
+    <p class="page-head__lede">Photograph the ingredients panel or paste the text. Each ingredient is matched, given a 0–100 rating with a one-line reason, and linked to the regulator or study behind it.</p>
   </section>
   <div class="container container--narrow tools">
     <Scan client:load base={base} />
+    <noscript><p class="notice notice--amber">The label checker needs JavaScript to read photos and score ingredients. The <a href={`${base}/ingredients/`}>ingredient database</a> works without it.</p></noscript>
   </div>
+
+  <aside class="ad-slot container container--narrow" data-ad-slot="scan" aria-label="Advertisement"></aside>
+
+  <section class="container container--narrow scan-guide" aria-labelledby="guide-title">
+    <h2 class="section-head__title" id="guide-title">How to read the result</h2>
+    <div class="scan-guide__grid">
+      <div>
+        <h3>The product rating</h3>
+        <p>Starts at 100. Each ingredient with a concern takes points off, once per ingredient, more for stronger concerns. Sugar near the top of the list and a long list of additives also count. It looks at the label only, not at calories, fat or portion size.</p>
+      </div>
+      <div>
+        <h3>The ingredient ratings</h3>
+        <ul class="scan-guide__bands">
+          <li><i class="band--low"></i><strong>75–100</strong> Low concern</li>
+          <li><i class="band--limited"></i><strong>50–74</strong> Limited concern</li>
+          <li><i class="band--moderate"></i><strong>25–49</strong> Moderate concern</li>
+          <li><i class="band--higher"></i><strong>0–24</strong> Higher concern, including anything IARC or a regulator has classified</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it can't tell you</h3>
+        <p>Whether a food suits you. Ratings describe an ingredient in general, from published evaluations; they don't account for the amount in one serving, allergies or a medical condition. Everything on a US or EU shelf has been approved for sale. For personal advice, ask a doctor or registered dietitian.</p>
+      </div>
+      <div>
+        <h3>Your photo stays on your device</h3>
+        <p>The text is read from the photo inside your browser. The photo isn't uploaded or stored.</p>
+      </div>
+    </div>
+
+    <h3 class="scan-guide__h">Where the ratings come from</h3>
+    <ul class="scan-guide__sources">
+      {SOURCES.map(([org, title, url]) => <li><span class="ticket__src">{org}</span> <a href={url} rel="noopener noreferrer" target="_blank">{title}</a></li>)}
+    </ul>
+    <p class="tools__muted">Each result row links to the specific source for that ingredient. Browse every rated ingredient in the <a href={`${base}/ingredients/`}>ingredient database</a>.</p>
+  </section>
 </Base>
+
+<style>
+  .scan-guide { padding-block: 2.5rem 1rem; }
+  .scan-guide__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-top: 1.25rem; }
+  .scan-guide h3 { font-size: 1.08rem; margin-bottom: 0.4rem; }
+  .scan-guide p { color: var(--ink-soft); }
+  .scan-guide__bands { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; color: var(--ink-soft); }
+  .scan-guide__bands i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.5rem; }
+  .scan-guide__bands strong { font-family: var(--font-mono); font-weight: 600; color: var(--ink); margin-right: 0.4rem; }
+  .scan-guide__h { margin-top: 2rem; }
+  .scan-guide__sources { list-style: none; padding: 0; margin: 0.6rem 0 1rem; display: grid; gap: 0.45rem; }
+  @media (max-width: 680px) { .scan-guide__grid { grid-template-columns: 1fr; } }
+</style>

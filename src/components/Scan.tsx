@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { analyzeLabel, buildDataset, type Dataset, type LabelAnalysis, type ProductKind, type ScoringMode } from '../lib/label';
-import { CARC_LABEL, RISK_LABEL, YUKA_LABEL, type Carc } from '../data/additives';
-import { checkLabel, fileToJpegBase64 } from '../lib/ai';
-import type { LabelCheck, Usage } from '../lib/ai-shared';
+import { CARC_LABEL, RISK_LABEL, type Carc } from '../data/additives';
+type LabelCheck = { score: number }; type Usage = { used: number; limit: number };
 import { useAccount } from '../lib/useAccount';
-import AiAccess from './AiAccess';
+import { sourcesForAdditive, sourcesForRow, evidenceLabel, type SourceRef } from '../lib/sources';
 
 type Stage = 'idle' | 'ocr' | 'ready' | 'error';
 type KindChoice = ProductKind | 'auto';
@@ -49,17 +48,23 @@ async function downscale(file: File, maxSide = 1800): Promise<Blob> {
   } finally { URL.revokeObjectURL(url); }
 }
 
-function YukaPill({ yuka }: { yuka?: 'red' | 'orange' | 'yellow' | 'green' }) {
-  if (!yuka) return null;
-  const cls = yuka === 'red' ? 'pill--red' : yuka === 'orange' ? 'pill--orange' : yuka === 'yellow' ? 'pill--amber' : 'pill--green';
-  return <span className={`pill ${cls} ingr__yuka`}>{YUKA_LABEL[yuka]}</span>;
+function YukaPill(_: { yuka?: string }) { return null; }
+
+/** The regulator or study a rating rests on. Every scored row shows at least one. */
+function Sources({ refs }: { refs: SourceRef[] }) {
+  if (!refs.length) return null;
+  return (
+    <div className="ingr__src">Source:{' '}
+      {refs.slice(0, 2).map((r, i) => (<span key={r.url}>{i > 0 && ' · '}<a href={r.url} target="_blank" rel="noopener noreferrer">{r.org}: {r.title}</a></span>))}
+    </div>
+  );
 }
 
 interface Props { base: string }
 
 function CarcPill({ carc }: { carc?: Carc }) {
   if (!carc) return null;
-  return <span className={`pill ingr__carc ingr__carc--${carc.level}`}>{CARC_LABEL[carc.level]}</span>;
+  return <span className={`pill ingr__carc ingr__carc--${carc.level}`}>{evidenceLabel(carc.level, carc.why)}</span>;
 }
 
 export default function Scan({ base }: Props) {
@@ -85,7 +90,6 @@ export default function Scan({ base }: Props) {
   const cameraRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    try { const m = localStorage.getItem('pantry.scanMode'); if (m === 'yuka' || m === 'evidence') setMode(m); } catch { /* ignore */ }
     // Arriving from the Products page with a label to check.
     try { const t = sessionStorage.getItem('pantry.scanText'); if (t) { sessionStorage.removeItem('pantry.scanText'); setPasteMode(true); setText(t); } } catch { /* ignore */ }
   }, []);
@@ -136,22 +140,6 @@ export default function Scan({ base }: Props) {
     } catch (e: any) {
       setStage('error');
       setStatus(e?.message ?? 'Could not read that photo.');
-    }
-  };
-
-  const runAi = async () => {
-    setAiBusy(true); setAiError(''); setAi(null);
-    try {
-      const image = file ? await fileToJpegBase64(file) : null;
-      const flagged = (analysis?.ingredients ?? []).filter((g) => g.score !== null).slice(0, 40).map((g) => `${g.match?.name ?? g.ds?.name ?? g.raw} = ${g.score}`);
-      const { result, usage } = await checkLabel({ kind: analysis?.kind ?? 'food', text, image, flagged }, !!account);
-      result.score = Math.max(0, Math.min(100, Math.round(result.score)));
-      setAi(result);
-      setAiUsage(usage);
-    } catch (e: any) {
-      setAiError(e?.message ?? 'AI check failed.');
-    } finally {
-      setAiBusy(false);
     }
   };
 
@@ -232,19 +220,8 @@ export default function Scan({ base }: Props) {
                   ))}
                 </div>
               </div>
-              <div className="scan__mode">
-                <span className="field__label">Scoring</span>
-                <div className="segmented">
-                  <button type="button" className={`segmented__btn${mode === 'evidence' ? ' segmented__btn--on' : ''}`} onClick={() => setMode('evidence')}>Evidence-based</button>
-                  <button type="button" className={`segmented__btn${mode === 'yuka' ? ' segmented__btn--on' : ''}`} onClick={() => setMode('yuka')}>Yuka-style</button>
-                </div>
-              </div>
             </div>
-            <p className="tools__hint">
-              {mode === 'evidence'
-                ? 'Strict rule: any ingredient with a cancer link of any strength scores 0. Everything else is rated 1–100 on the remaining evidence.'
-                : 'Yuka-style: precautionary. Where Yuka rates an ingredient higher than the evidence does, the higher rating counts, and any Yuka red caps the score under 50.'}
-            </p>
+            <p className="tools__hint">Each ingredient is rated 0 to 100 from published evaluations (IARC, EFSA, FDA, WHO, EU additive rules). Ratings describe the ingredient in general, not the amount in this product.</p>
           </div>
 
           <div className="card-surface tools__card">
@@ -254,7 +231,7 @@ export default function Scan({ base }: Props) {
               label={gradeOf(shown)[1]}
               sub={combined != null
                 ? `Combined: ${analysis.score} from the label check and ${ai!.score} from the AI check.`
-                : `${KIND_LABEL[analysis.kind]} · ${analysis.ingredients.length} ingredients read · ${analysis.flagged.length} flagged · ${analysis.unknownCount} not in either list.${analysis.kind === 'food' ? ' Label-only score (additives and sugar), nutrition not included.' : ' Worst ingredient sets the band, like Yuka.'}`}
+                : `${KIND_LABEL[analysis.kind]} · ${analysis.ingredients.length} ingredients read · ${analysis.flagged.length} flagged · ${analysis.unknownCount} not in either list.${analysis.kind === 'food' ? ' Label-only score (additives and sugar), nutrition not included.' : ' Worst ingredient sets the band.'}`}
             />
             {analysis.kind === 'food' && dsState === 'loading' && <p className="tools__hint"><span className="spinner spinner--dark" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '0.4rem' }} />Loading the extended ingredient list (27,000 entries)…</p>}
             {analysis.kind === 'food' && dsState === 'failed' && <p className="tools__hint">The extended ingredient list could not be loaded; showing the curated database only.</p>}
@@ -273,17 +250,18 @@ export default function Scan({ base }: Props) {
                         <>
                           <div className="ingr__name">{g.match.name}{g.match.code ? ` · ${g.match.code}` : ''} <span className="ingr__raw">{g.fuzzy ? `read from “${g.raw}” (closest spelling)` : g.raw !== g.match.name ? `“${g.raw}”` : ''}</span></div>
                           <CarcPill carc={g.carc} />
-                          {g.carc && <div className="ingr__why"><strong>Why 0:</strong> {g.carc.why}</div>}
+                          {g.carc && <div className="ingr__why"><strong>Evidence:</strong> {g.carc.why}</div>}
                           <div className="ingr__why">{g.match.why}</div>
-                          <div className="ingr__ev">{g.carc ? '' : `${RISK_LABEL[g.risk ?? 0]} · `}{g.match.evidence ?? ''}{g.match.cas ? ` · CAS ${g.match.cas}` : ''}</div>
-                          <YukaPill yuka={g.match.yuka} />
+                          {!g.carc && <div className="ingr__ev">{RISK_LABEL[g.risk ?? 0]}{g.match.code ? ` · ${g.match.code}` : ''}</div>}
+                          <Sources refs={sourcesForAdditive(g.match)} />
                         </>
                       ) : g.ds ? (
                         <>
                           <div className="ingr__name">{g.ds.name}{g.ds.e ? ` · ${g.ds.e}` : ''} <span className="ingr__raw">{g.fuzzy ? `read from “${g.raw}” (closest spelling)` : g.raw.toLowerCase() !== g.ds.name.toLowerCase() ? `“${g.raw}”` : ''}</span></div>
                           <CarcPill carc={g.carc} />
-                          <div className="ingr__why">{g.carc ? <><strong>Why 0:</strong> {g.carc.why}</> : g.ds.note}</div>
-                          <div className="ingr__ev">{g.ds.tier} · {g.ds.cat} · extended list</div>
+                          <div className="ingr__why">{g.carc ? <><strong>Evidence:</strong> {g.carc.why}</> : g.ds.note}</div>
+                          <div className="ingr__ev">{g.ds.cat}</div>
+                          <Sources refs={sourcesForRow(g.ds)} />
                         </>
                       ) : null}
                     </div>
@@ -314,7 +292,7 @@ export default function Scan({ base }: Props) {
               </ul>
             )}
             <div className="scan__legend">
-              <span><i className="risk--c" /> 0 · cancer link</span><span><i className="risk--3" /> 1–24 high</span><span><i className="risk--2" /> 25–49 moderate</span><span><i className="risk--1" /> 50–74 limited</span><span><i className="risk--0" /> 75–100 low</span><span><i className="risk--u" /> Unknown</span>
+              <span><i className="risk--c" /> 0 · classified or under review</span><span><i className="risk--3" /> 1–24 high</span><span><i className="risk--2" /> 25–49 moderate</span><span><i className="risk--1" /> 50–74 limited</span><span><i className="risk--0" /> 75–100 low</span><span><i className="risk--u" /> Unknown</span>
             </div>
             {analysis.notes.length > 0 && (
               <details style={{ marginTop: '0.75rem' }}>
@@ -324,51 +302,7 @@ export default function Scan({ base }: Props) {
             )}
           </div>
 
-          {/* ------------ AI second opinion ------------ */}
-          <div className="card-surface tools__card">
-            <h2 className="section-title">AI check</h2>
-            <p className="tools__muted" style={{ marginTop: 0 }}>Optional. Sends the photo once to Claude to judge the {analysis.kind === 'food' ? 'nutrition panel, the type of food' : 'product type, how it is used'} and anything the label reader missed, using the same scoring rule as this page.</p>
-            {!account ? (
-              <div style={{ marginTop: '0.75rem' }}><AiAccess /></div>
-            ) : (
-              <div className="tools__actions">
-                <button className="btn btn--dark" onClick={runAi} disabled={aiBusy}>{aiBusy ? <><span className="spinner" /> Checking…</> : ai ? 'Run again' : 'Run AI check'}</button>
-              </div>
-            )}
-            {aiError && <p className="notice notice--red" style={{ marginTop: '0.75rem' }}>{aiError}</p>}
-            {aiUsage && <p className="tools__hint">{aiUsage.used} of {aiUsage.limit} free AI requests used today.</p>}
-            {ai && (
-              <div className="rise-in" style={{ marginTop: '1rem' }}>
-                <ScoreRing score={ai.score} grade={gradeOf(ai.score)[0]} label={`${gradeOf(ai.score)[1]} · AI`} sub={`${ai.productGuess ? ai.productGuess + '. ' : ''}${ai.summary}`} />
-                {ai.nutritionNotes && <p className="gen__why"><strong>{analysis.kind === 'food' ? 'Nutrition' : 'Use'}:</strong> {ai.nutritionNotes}</p>}
-                {ai.concerns && ai.concerns.length > 0 && (
-                  <>
-                    <h3 className="tools__sub">Concerns</h3>
-                    <ul className="ingr">
-                      {ai.concerns.map((c, i) => (
-                        <li key={i} className={`ingr__row ingr__row--${c.severity === 'high' ? 3 : c.severity === 'moderate' ? 2 : 1}`}>
-                          <span className={`ingr__dot risk--${c.severity === 'high' ? 3 : c.severity === 'moderate' ? 2 : 1}`} aria-hidden="true" />
-                          <div><div className="ingr__name">{c.title}</div><div className="ingr__why">{c.detail}</div></div>
-                          <span className="ingr__score">{c.severity}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {ai.items && ai.items.length > 0 && (
-                  <>
-                    <h3 className="tools__sub">Items the AI saw</h3>
-                    <div className="ai__items">{ai.items.map((it, i) => <span key={i} className={`pill ${it.score >= 75 ? 'pill--green' : it.score >= 50 ? 'pill--amber' : it.score >= 25 ? 'pill--orange' : 'pill--red'}`} title={it.note}>{it.name} · {it.score}</span>)}</div>
-                  </>
-                )}
-                {ai.positives && ai.positives.length > 0 && (<><h3 className="tools__sub">Positives</h3><ul className="ai__list">{ai.positives.map((p, i) => <li key={i}>{p}</li>)}</ul></>)}
-                {ai.swaps && ai.swaps.length > 0 && (<><h3 className="tools__sub">Healthier swaps</h3><ul className="ai__list">{ai.swaps.map((p, i) => <li key={i}>{p}</li>)}</ul></>)}
-                {ai.confidence && <p className="tools__hint">AI confidence: {ai.confidence}.</p>}
-              </div>
-            )}
-          </div>
-
-          <p className="tools__hint">A score of 0 means a cancer link exists somewhere in the evidence, not that the product will cause cancer at the amount on the label. “Classified” means IARC, NTP or a regulator lists it. “Cancer link (weaker evidence)” covers contaminants and breakdown products, tumour findings in animal studies, and associations in cohort studies. Scores are informational, not medical advice.</p>
+          <p className="tools__hint">A 0 means IARC, a regulator or a published study has raised a cancer-related concern about the ingredient in general. It does not mean this product is unsafe at the amount on the label. General information, not medical advice.</p>
         </>
       )}
       {analysis && analysis.ingredients.length === 0 && text.trim() && (

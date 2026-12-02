@@ -2,49 +2,40 @@
 id: "R0001"
 codeword: "R0001"
 title: "Honey Garlic Salmon Bowls with Creamy Sriracha"
-description: "Sticky salmon bites, a quick cucumber salad, rice, chili crisp and a creamy sriracha finish."
-sourceIngredients: [{"item": "Salmon, cut into bite-size pieces (amount not visible in public preview)"}, {"item": "Fresh garlic"}, {"item": "Honey"}, {"item": "Avocado oil"}, {"item": "Soy sauce"}, {"item": "Vinegar"}, {"item": "Fresh ginger"}, {"item": "Cucumber"}, {"item": "Sugar"}, {"item": "Sesame seeds"}, {"item": "Chili crisp"}, {"item": "Creamy sriracha sauce"}, {"item": "Cooked rice, for serving (quantity not shown)"}]
-sourceInstructions: ["Combine garlic, honey, avocado oil, soy sauce, vinegar and ginger. Coat the salmon and marinate for about 5-10 minutes; overnight is also possible.", "Bake or air-fry the salmon for about 12 minutes, or until cooked through and lightly caramelized.", "Toss cucumber with vinegar, sugar, sesame seeds and chili crisp to make the quick salad.", "Build each bowl with rice, salmon and cucumber salad. Finish with creamy sriracha."]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "high"
-workingIngredients: [{"item": "skinless salmon fillet, cut into bite-size pieces", "amount": 340, "unit": "g", "us": "12 oz", "note": "about two 6 oz fillets", "estimated": true}, {"item": "garlic, finely minced", "amount": 3, "unit": "clove", "us": "3 cloves", "estimated": true}, {"item": "honey", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "avocado oil", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "estimated": true}, {"item": "low-sodium soy sauce", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "rice vinegar (for the marinade)", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "fresh ginger, grated", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "English cucumber, thinly sliced", "amount": 1, "us": "1 medium", "note": "about 200 g", "estimated": true}, {"item": "rice vinegar (for the cucumber salad)", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "granulated sugar", "amount": 2, "unit": "tsp", "us": "2 tsp", "estimated": true}, {"item": "toasted sesame seeds", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "chili crisp", "amount": 2, "unit": "tsp", "us": "2 tsp", "note": "adjust to heat preference", "estimated": true}, {"item": "creamy sriracha sauce (mayonnaise whisked with sriracha, roughly 2:1)", "amount": 3, "unit": "tbsp", "us": "3 tbsp", "note": "suggested working sauce", "estimated": true}, {"item": "cooked white or jasmine rice", "amount": 300, "unit": "g", "us": "2 cups", "note": "for serving", "estimated": true}]
-workingInstructions: ["Whisk the garlic, honey, avocado oil, soy sauce, 1 tsp rice vinegar and grated ginger in a bowl. Add the salmon pieces, toss to coat, and marinate 5-10 minutes at room temperature (or up to overnight in the fridge).", "Meanwhile, make the quick salad: toss the sliced cucumber with 2 tbsp rice vinegar, sugar, sesame seeds and chili crisp. Set aside to lightly pickle while the salmon cooks.", "Stir the creamy sriracha sauce together (mayo plus sriracha) and thin with a splash of water if needed for drizzling.", "To air-fry: arrange salmon in a single layer in a preheated 400°F (200°C) air fryer and cook 8-10 minutes, shaking the basket halfway, until caramelized and just cooked through. To bake: spread on a lined sheet pan and bake at 425°F (220°C) for 10-12 minutes. Salmon is done at an internal temperature of 145°F (63°C) and flakes easily.", "Divide the warm rice between two bowls. Top with the salmon and cucumber salad, drizzle generously with creamy sriracha, and finish with an extra pinch of sesame seeds and chili crisp."]
+description: "Sticky honey garlic salmon bites over rice with a quick sesame cucumber salad, chili crisp and a creamy sriracha drizzle."
+intro: "These bowls balance sweet, garlicky salmon with a cool, tangy cucumber salad and a creamy sriracha sauce that brings gentle heat. The salmon only needs a short soak in the honey-soy marinade, so the whole bowl comes together in about 20 minutes, which makes it a good weeknight dinner or packed lunch. Cut the salmon into even pieces so they cook at the same rate, and give the air fryer basket a shake halfway so the honey caramelizes on every side instead of sticking."
+servings: 2
 workingYield: 2
 yieldUnit: "servings"
+servingSize: "1 bowl"
 workingPrepTime: 10
 workingCookTime: 10
 workingTotalTime: 20
-substitutions: ["Maple syrup for honey", "Tamari or coconut aminos for soy sauce (gluten-free)", "Greek yogurt for mayo in the sriracha sauce (lighter)", "Brown rice or cauliflower rice for the base"]
-storage: {"fridge": "Components up to 2 days airtight, stored separately", "freezer": "Not recommended once assembled; cooked salmon freezes up to 1 month", "reheat": "Warm salmon and rice gently in microwave or air fryer; add cucumber and sauce fresh", "bestFresh": true}
-workingNutrition: {"calories": "~600", "protein": "42 g", "carbs": "50 g", "fat": "26 g", "basis": "per serving"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "Marinade components, cucumber salad, bake/air-fry ~12 min, and bowl assembly all came from the creator.", "inferred": "Specific quantities and ratios for a 2-serving yield; creamy sriracha defined as mayo+sriracha.", "addedForUsability": "Both °F/°C temps, time ranges, doneness cue and safe internal temp for salmon.", "nutritionRecalculated": true}
-ingredients: [{"item": "skinless salmon fillet, cut into bite-size pieces", "amount": 340, "unit": "g", "us": "12 oz", "note": "about two 6 oz fillets", "estimated": true}, {"item": "garlic, finely minced", "amount": 3, "unit": "clove", "us": "3 cloves", "estimated": true}, {"item": "honey", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "avocado oil", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "estimated": true}, {"item": "low-sodium soy sauce", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "rice vinegar (for the marinade)", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "fresh ginger, grated", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "English cucumber, thinly sliced", "amount": 1, "us": "1 medium", "note": "about 200 g", "estimated": true}, {"item": "rice vinegar (for the cucumber salad)", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "granulated sugar", "amount": 2, "unit": "tsp", "us": "2 tsp", "estimated": true}, {"item": "toasted sesame seeds", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "chili crisp", "amount": 2, "unit": "tsp", "us": "2 tsp", "note": "adjust to heat preference", "estimated": true}, {"item": "creamy sriracha sauce (mayonnaise whisked with sriracha, roughly 2:1)", "amount": 3, "unit": "tbsp", "us": "3 tbsp", "note": "suggested working sauce", "estimated": true}, {"item": "cooked white or jasmine rice", "amount": 300, "unit": "g", "us": "2 cups", "note": "for serving", "estimated": true}]
-servings: 2
 totalTimeMin: 20
-totalTimeText: "About 20 min"
+timeEstimated: false
 cuisine: "Asian-inspired"
-meal: "Lunch / Dinner"
-mealTags: ["dinner", "lunch"]
+meal: "Lunch or dinner"
+mealTags: ["lunch", "dinner"]
 protein: "Salmon"
 proteinTags: ["salmon"]
 difficulty: "Easy"
-difficultyText: "Easy"
 cost: "$$"
-dietary: "High-protein; pescatarian"
-dietaryTags: ["high-protein", "pescatarian"]
-allergens: "Fish, soy, sesame; possible egg/dairy"
-equipment: "Oven or air fryer"
-cookingMethod: "Bake or air-fry"
+dietaryTags: ["high-protein", "pescatarian", "dairy-free"]
+tags: ["air-fryer", "oven", "quick", "meal-prep", "spicy", "sweet", "savory", "hot", "high-protein", "pescatarian", "dairy-free"]
+allergens: "Fish, soy, wheat (soy sauce), sesame, egg (mayonnaise); some chili crisps contain peanuts"
+equipment: "Air fryer or oven with a lined sheet pan, mixing bowls"
+cookingMethod: "Air-fry or bake"
 flavor: "Sweet, garlicky, spicy, savory"
-texture: "Sticky, tender, crisp-cool"
-mealPrep: "Good; keep sauce separate"
-freezer: "Salmon only; not cucumber"
+texture: "Sticky, tender, crisp and cool"
 source: "https://www.instagram.com/reel/DT3iH2Ck7jQ/"
-verification: "A"
-nutrition: {"serving": "1 bowl", "calories": "594", "protein": "42 g", "carbs": "48 g", "fat": "26 g"}
-keywords: ["20-minute meal", "air fryer", "asian-inspired", "chili crisp", "creamy sriracha", "crisp-cool", "cucumber", "dinner", "easy", "garlicky", "high protein", "high-protein", "honey garlic", "lunch", "meal prep", "pescatarian", "quick dinner", "rice bowl", "salmon", "savory", "spicy", "sticky", "sweet", "tender"]
-tags: ["air-fryer", "cold", "high-protein", "hot", "meal-prep", "pescatarian", "quick", "spicy", "sweet"]
+ingredients: [{"amount": 340, "unit": "g", "us": "12 oz", "item": "skinless salmon fillet, cut into bite-size pieces", "note": "about two 6 oz fillets"}, {"amount": 3, "unit": "clove", "us": "3 cloves", "item": "garlic, finely minced"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "honey"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "avocado oil"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "low-sodium soy sauce"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "rice vinegar", "note": "for the marinade"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "fresh ginger, grated"}, {"amount": 1, "us": "1 medium", "item": "English cucumber, thinly sliced", "note": "about 200 g"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "rice vinegar", "note": "for the cucumber salad"}, {"amount": 2, "unit": "tsp", "us": "2 tsp", "item": "granulated sugar"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "toasted sesame seeds", "note": "plus extra to finish"}, {"amount": 2, "unit": "tsp", "us": "2 tsp", "item": "chili crisp", "note": "adjust to taste"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "mayonnaise", "note": "for the creamy sriracha"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "sriracha", "note": "for the creamy sriracha"}, {"amount": 300, "unit": "g", "us": "2 cups", "item": "cooked white or jasmine rice, warm", "note": "for serving"}]
+workingInstructions: ["In a medium bowl, whisk the garlic, honey, avocado oil, soy sauce, 1 tsp rice vinegar and ginger. Add the salmon, toss to coat and leave for 5 to 10 minutes (or cover and refrigerate up to overnight).", "Preheat the air fryer to 400°F (200°C), or the oven to 425°F (220°C) with a parchment-lined sheet pan.", "While the salmon marinates, toss the cucumber with 2 tbsp rice vinegar, the sugar, sesame seeds and chili crisp. Set aside to lightly pickle.", "Stir the mayonnaise and sriracha together for the creamy sriracha, adding a teaspoon of water if you want it thin enough to drizzle.", "Lift the salmon out of the marinade and spread it in a single layer. Air-fry for 8 to 10 minutes, shaking halfway, or bake for 10 to 12 minutes, until the edges are caramelized, the fish flakes easily and it reaches 145°F (63°C) inside.", "Divide the rice between two bowls. Add the salmon and cucumber salad, drizzle with creamy sriracha, and finish with extra sesame seeds and chili crisp."]
+substitutions: ["Maple syrup for honey", "Tamari or coconut aminos for soy sauce to make it gluten-free", "Plain Greek yogurt for the mayonnaise in the sriracha sauce", "Brown rice or cauliflower rice for the white rice"]
+storage: {"fridge": "Keep the salmon, rice, cucumber salad and sauce in separate airtight containers for up to 2 days.", "freezer": "Cooked salmon freezes for up to 1 month; do not freeze the cucumber salad or sauce.", "reheat": "Warm the salmon and rice in the microwave or air fryer until hot, then add the cucumber and sauce cold.", "bestFresh": true}
+nutrition: {"serving": "1 bowl", "calories": "840", "protein": "40 g", "carbs": "68 g", "fat": "44 g"}
+workingNutrition: {"calories": "840", "protein": "40 g", "carbs": "68 g", "fat": "44 g", "basis": "per serving"}
+caloriesEstimated: true
+editorNote: "Ingredients and method follow the creator's recipe; quantities and nutrition are our estimates for two bowls."
+keywords: ["honey garlic salmon", "salmon bowl", "salmon rice bowl", "air fryer salmon bites", "creamy sriracha", "cucumber salad", "chili crisp", "quick dinner", "meal prep lunch", "20 minute dinner"]
 image: "/images/r0001-honey-garlic-salmon-bowls-with-creamy-sriracha.jpg"
 ---

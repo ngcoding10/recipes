@@ -59,7 +59,7 @@ export default function Pantry({ recipes, base }: Props) {
     <div className="pantry">
       <div className="card-surface tools__card">
         <PantryInput items={items} onChange={setItems} />
-        <p className="tools__hint">{account ? 'Synced to your account.' : 'Saved on this device.'} The New recipe page uses the same list.</p>
+        <p className="tools__hint">{account ? 'Synced to your account.' : 'Saved on this device.'}</p>
 
         <div className="field" style={{ marginTop: '1rem' }}>
           <span className="field__label" id="cook-meal">Meal</span>
@@ -92,17 +92,6 @@ export default function Pantry({ recipes, base }: Props) {
         </section>
       )}
 
-      {/* ------------ Hand-off to New recipe ------------ */}
-      <section className="card-surface tools__card pantry__cta">
-        <div>
-          <h2 className="section-title">Want something new?</h2>
-          <p className="tools__muted" style={{ margin: 0 }}>Turn {items.length ? 'these ingredients' : 'what you have'} into a brand-new breakfast, lunch or dinner recipe.</p>
-        </div>
-        <a className="btn btn--primary" href={`${base}/new/${meal !== 'any' && meal !== 'snack' ? `?meal=${meal}` : ''}`}>
-          <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><use href="#i-spark" /></svg>
-          Create a new recipe
-        </a>
-      </section>
     </div>
   );
 }

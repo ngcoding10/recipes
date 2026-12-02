@@ -2,50 +2,40 @@
 id: "R0004"
 codeword: "R0004"
 title: "Air-Fried Furikake Salmon Rice Bites"
-description: "Japanese-inspired salmon-and-rice bites with sesame, soy and furikake, described as an arancini-style snack."
-sourceIngredients: [{"item": "200 g sushi-grade salmon"}, {"item": "1.5 tbsp sesame oil"}, {"item": "1/2 tsp soy sauce"}, {"item": "Cooked sushi rice (amount not visible)"}, {"item": "Furikake seasoning (amount not visible)"}]
-sourceInstructions: ["Dice the salmon and mix with sesame oil and soy sauce. Marinate for at least 15 minutes.", "Combine or layer the salmon with cooked sushi rice and furikake according to the shaping shown in the reel.", "Form compact bite-size pieces.", "Air-fry until the outside is crisp and the salmon is cooked to your preferred doneness."]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "medium"
-workingIngredients: [{"item": "sushi-grade salmon, diced", "amount": 200, "unit": "g", "us": "7 oz"}, {"item": "sesame oil", "amount": 1.5, "unit": "tbsp", "us": "1.5 tbsp"}, {"item": "soy sauce", "amount": 0.5, "unit": "tsp", "us": "1/2 tsp"}, {"item": "cooked sushi rice, cooled slightly", "amount": 300, "unit": "g", "us": "2 cups", "estimated": true}, {"item": "furikake seasoning", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "divided", "estimated": true}, {"item": "rice vinegar", "amount": 1, "unit": "tsp", "us": "1 tsp", "note": "to season the rice", "estimated": true}, {"item": "Kewpie or regular mayonnaise", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "optional binder/drizzle", "estimated": true}]
-workingInstructions: ["Toss the diced salmon with 1 tbsp of the sesame oil and the soy sauce. Marinate at least 15 minutes in the fridge.", "Season the warm cooked rice with the rice vinegar and 1 tbsp of the furikake; fold gently and let cool until easy to handle.", "Take a handful of rice, flatten in your palm, place a spoonful of marinated salmon in the center, then mold the rice around it into a compact ball or puck. Repeat to form 4 bites.", "Brush the outsides with the remaining sesame oil and press on the remaining furikake.", "Air-fry at 390°F (200°C) for 8-10 minutes, turning halfway, until the rice shell is crisp and golden and the salmon is cooked to your preferred doneness (145°F/63°C for fully cooked).", "Let rest 2 minutes, then serve with a drizzle of mayo if desired."]
-workingYield: 4
+description: "Bite-size balls of seasoned sushi rice wrapped around sesame-soy salmon, coated in furikake and air-fried until crisp."
+intro: "Think of these as a cross between an onigiri and arancini: seasoned sushi rice is shaped around a center of sesame-marinated salmon, rolled in furikake and air-fried until the outside turns golden and crunchy. The seaweed-sesame coating gives a savory, toasty flavor that works well as a party snack or a light lunch. Keep a small bowl of water nearby and wet your hands before shaping each bite, because the rice will not stick to damp palms."
+servings: 8
+workingYield: 8
 yieldUnit: "bites"
-workingPrepTime: 20
+servingSize: "1 bite"
+workingPrepTime: 25
 workingCookTime: 10
-workingTotalTime: 30
-substitutions: ["Cooked salmon flakes for those who prefer no raw center", "Tamari for soy sauce (gluten-free)", "Short-grain white rice for sushi rice", "Everything bagel seasoning if furikake is unavailable"]
-storage: {"fridge": "Best same day; up to 1 day airtight (rice firms up)", "freezer": "Not recommended", "reheat": "Re-crisp in the air fryer at 375°F (190°C) for 3-4 minutes", "bestFresh": true}
-workingNutrition: {"calories": "~220", "protein": "12 g", "carbs": "24 g", "fat": "9 g", "basis": "per bite"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "Salmon, sesame oil, soy sauce quantities, plus dice-marinate-shape-air-fry method and sushi rice + furikake components.", "inferred": "Rice and furikake amounts, a rice-vinegar seasoning, optional mayo, and a 4-bite yield.", "addedForUsability": "Air-fryer temp in °F/°C, time range, turn/rest steps, and doneness/safe-temp guidance.", "nutritionRecalculated": true}
-ingredients: [{"item": "sushi-grade salmon, diced", "amount": 200, "unit": "g", "us": "7 oz"}, {"item": "sesame oil", "amount": 1.5, "unit": "tbsp", "us": "1.5 tbsp"}, {"item": "soy sauce", "amount": 0.5, "unit": "tsp", "us": "1/2 tsp"}, {"item": "cooked sushi rice, cooled slightly", "amount": 300, "unit": "g", "us": "2 cups", "estimated": true}, {"item": "furikake seasoning", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "divided", "estimated": true}, {"item": "rice vinegar", "amount": 1, "unit": "tsp", "us": "1 tsp", "note": "to season the rice", "estimated": true}, {"item": "Kewpie or regular mayonnaise", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "optional binder/drizzle", "estimated": true}]
-servings: 4
-servingSize: "4 bites"
-totalTimeMin: 30
-totalTimeText: "Prep about 5 min + marinating"
+workingTotalTime: 35
+totalTimeMin: 35
+timeEstimated: true
 cuisine: "Japanese-inspired"
-meal: "Appetizer / Lunch"
-mealTags: ["lunch"]
+meal: "Snack, appetizer or light lunch"
+mealTags: ["snack", "lunch"]
 protein: "Salmon"
 proteinTags: ["salmon"]
 difficulty: "Medium"
-difficultyText: "Intermediate"
 cost: "$$"
-dietary: "Pescatarian"
-dietaryTags: ["pescatarian"]
-allergens: "Fish, soy, sesame"
-equipment: "Air fryer"
+dietaryTags: ["pescatarian", "dairy-free", "low-calorie"]
+tags: ["air-fryer", "crispy", "savory", "hot", "pescatarian", "dairy-free", "low-calorie"]
+allergens: "Fish, soy, wheat (soy sauce), sesame, egg (mayonnaise); furikake may contain fish or shellfish"
+equipment: "Air fryer, mixing bowls, pastry brush"
 cookingMethod: "Air-fry"
-flavor: "Umami, sesame, savory"
+flavor: "Umami, toasted sesame, savory"
 texture: "Crispy outside, tender inside"
-mealPrep: "Shape ahead; cook fresh"
-freezer: "Possible before cooking"
 source: "https://www.instagram.com/reel/DTIiX7NjcWG/"
-verification: "B"
-nutrition: {"serving": ""}
-keywords: ["air fryer", "appetizer", "crispy", "crispy outside", "furikake", "intermediate", "japanese-inspired", "lunch", "party appetizer", "pescatarian", "salmon", "salmon bites", "savory", "sesame", "snack", "soy sauce", "sushi rice", "tender inside", "umami"]
-tags: ["air-fryer", "hot", "low-calorie", "pescatarian"]
+ingredients: [{"amount": 200, "unit": "g", "us": "7 oz", "item": "sushi-grade salmon, skin removed, finely diced"}, {"amount": 1.5, "unit": "tbsp", "us": "1 1/2 tbsp", "item": "toasted sesame oil", "note": "divided"}, {"amount": 0.5, "unit": "tsp", "us": "1/2 tsp", "item": "soy sauce"}, {"amount": 300, "unit": "g", "us": "2 cups", "item": "cooked sushi rice, still warm"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "rice vinegar"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "furikake seasoning", "note": "divided"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "Kewpie or regular mayonnaise", "note": "optional, for drizzling"}]
+workingInstructions: ["Toss the diced salmon with 1 tbsp of the sesame oil and the soy sauce. Cover and refrigerate for at least 15 minutes.", "Fold the rice vinegar and 1 tbsp of the furikake into the warm rice. Let it cool until comfortable to handle.", "With damp hands, flatten about 1/8 of the rice in your palm, add a spoonful of salmon to the center and press the rice around it into a compact ball. Repeat to make 8 bites.", "Preheat the air fryer to 390°F (200°C). Brush the bites with the remaining sesame oil and roll them in the remaining furikake.", "Air-fry in a single layer for 8 to 10 minutes, turning halfway, until the rice is golden and crisp. For fully cooked salmon, the center should reach 145°F (63°C).", "Rest for 2 minutes, then serve with a drizzle of mayonnaise if you like."]
+substitutions: ["Flaked cooked salmon instead of raw for a fully cooked filling", "Tamari for soy sauce to make it gluten-free", "Short-grain white rice for sushi rice", "Toasted sesame seeds mixed with crumbled nori in place of furikake"]
+storage: {"fridge": "Best eaten the same day; keep up to 1 day airtight (the rice firms up).", "reheat": "Re-crisp in the air fryer at 375°F (190°C) for 3 to 4 minutes.", "bestFresh": true}
+nutrition: {"serving": "1 bite", "calories": "140", "protein": "6 g", "carbs": "11 g", "fat": "7 g"}
+workingNutrition: {"calories": "140", "protein": "6 g", "carbs": "11 g", "fat": "7 g", "basis": "per bite"}
+caloriesEstimated: true
+editorNote: "The salmon, sesame oil and soy sauce amounts come from the creator; the rice and furikake amounts, timing and nutrition are our estimates."
+keywords: ["furikake salmon", "salmon rice balls", "air fryer rice balls", "salmon bites", "crispy rice", "onigiri", "japanese appetizer", "sushi rice snack", "party snack"]
 image: "/images/r0004-air-fried-furikake-salmon-rice-bites.jpg"
 ---

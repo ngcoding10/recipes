@@ -2,34 +2,41 @@
 id: "R0064"
 codeword: "R0064"
 title: "Chocolate Banana Brownie Bites"
-description: "Flourless-style chocolate banana bites made from banana, eggs, Greek yogurt and cocoa powder."
-sourceIngredients: [{"item": "banana", "amount": 300, "unit": "g", "note": "Ripe; mashed or blended"}, {"item": "eggs", "amount": 5, "unit": "whole"}, {"item": "light Greek yogurt", "amount": 200, "unit": "g"}, {"item": "unsweetened cocoa powder", "amount": 25, "unit": "g"}]
-sourceInstructions: ["Combine the ripe banana, eggs, light Greek yogurt and cocoa powder until smooth. The publicly indexed text did not establish whether the creator used a blender or hand mixing.", "Portion the batter into the mold or pan shown in the reel to produce 15 bites.", "Bake using the original reel’s temperature and time; those settings were not recoverable and are not guessed here.", "Cool before portioning or unmolding. Storage and reheating details were not available."]
-provenance: "Creator-stated"
-editorialCompletionStatus: "original"
-confidenceLevel: "high"
-storage: {"fridge": "Refrigerate leftovers in an airtight container, typically 3–4 days."}
-ingredients: [{"item": "banana", "amount": 300, "unit": "g", "note": "Ripe; mashed or blended"}, {"item": "eggs", "amount": 5, "unit": "whole"}, {"item": "light Greek yogurt", "amount": 200, "unit": "g"}, {"item": "unsweetened cocoa powder", "amount": 25, "unit": "g"}]
+description: "Fudgy, flourless brownie bites blended from ripe banana, eggs, Greek yogurt and cocoa powder."
+intro: "These little bites taste like a cross between a brownie and a chocolate custard: ripe banana brings the sweetness, cocoa gives a deep chocolate flavor, and eggs and Greek yogurt bake into a soft, fudgy texture with no flour at all. The riper the banana, the sweeter the bites, so use fruit with plenty of brown spots. They firm up as they cool, and many people prefer them straight from the fridge, which makes them a handy make-ahead lunchbox treat."
 servings: 15
+workingYield: 15
+yieldUnit: "bites"
 servingSize: "1 bite"
-totalTimeText: "Not recovered"
-cuisine: "Contemporary healthy baking"
-meal: "Snack / Dessert"
-mealTags: ["dessert", "snack"]
-protein: ": Eggs; Greek yogurtSECONDARY PROTEINS: Greek yogurtMAIN CARBOHYDRATE: BananaVEGETABLES: None identifiedFRUITS: BananaDAIRY INGREDIENTS: Greek yogurtCHEESES: None identified"
-proteinTags: ["egg"]
+workingPrepTime: 10
+workingCookTime: 18
+workingTotalTime: 38
+totalTimeMin: 38
+timeEstimated: true
+cuisine: "American"
+meal: "Snack or dessert"
+mealTags: ["snack", "dessert"]
+protein: "Eggs and Greek yogurt"
+proteinTags: ["egg", "greek yogurt"]
 difficulty: "Easy"
-difficultyText: "Easy (inferred)"
 cost: "$"
-dietary: ": Vegetarian; flourless-styleVEGETARIAN / VEGAN: Vegetarian; not veganGLUTEN-FREE: Appears gluten-free from recovered ingredients; check cocoa/yogurt labelsDAIRY-FREE: NoNUT-FREE: No nuts listedHIGH-PROTEIN: Moderate; 4 g per 66-calorie biteLOW-CARB: No - 8 g carbohydrate per biteALLERGENS: Egg; milk"
-dietaryTags: ["high-protein", "vegetarian", "gluten-free", "dairy-free", "low-carb"]
-equipment: "Mixing bowl or blender; baking mold not recovered"
-cookingMethod: "Bake (appliance setting missing)"
-flavor: ": Chocolate-banana, lightly tangyTEXTURE: Fudgy / custardy (inferred)SPICE LEVEL: NoneSWEETNESS LEVEL: Moderate from banana (inferred)"
-mealPrep: ": Good (inferred)FREEZER SUITABILITY: Likely; not creator-statedLEFTOVER QUALITY: Good (inferred)STORAGE LIFE: Not provided by creatorREHEATING METHOD: Not necessary; not creator-statedKID-FRIENDLY: LikelyBEGINNER-FRIENDLY: Yes"
+dietaryTags: ["vegetarian", "gluten-free", "nut-free", "high-protein", "low-calorie"]
+tags: ["oven", "blender", "sweet", "kid-friendly", "budget", "meal-prep", "freezer-friendly", "vegetarian", "gluten-free", "nut-free", "high-protein", "low-calorie"]
+allergens: "Egg, milk"
+equipment: "Blender or mixing bowl and whisk, oven, mini muffin tin or silicone mold with 15 cavities"
+cookingMethod: "Blend and bake"
+flavor: "Chocolatey, banana, lightly tangy"
+texture: "Soft, fudgy"
 source: "https://www.instagram.com/reel/DTPgvngk3od/"
-nutrition: {"calories": "66", "fat": "2 g", "carbs": "8 g", "protein": "4 g"}
-keywords: ["check cocoa", "dessert", "milk", "snack"]
-tags: ["5-ingredient", "blender", "budget", "dairy-free", "freezer-friendly", "gluten-free", "high-protein", "hot", "kid-friendly", "low-calorie", "low-carb", "sweet", "vegetarian"]
+ingredients: [{"amount": 300, "unit": "g", "us": "about 3 medium", "item": "ripe bananas", "note": "peeled"}, {"amount": 5, "item": "large eggs"}, {"amount": 200, "unit": "g", "us": "3/4 cup + 1 tbsp", "item": "light (0%) Greek yogurt"}, {"amount": 25, "unit": "g", "us": "1/4 cup", "item": "unsweetened cocoa powder"}, {"amount": 1, "unit": "pinch", "item": "salt", "note": "optional, brings out the chocolate"}, {"item": "cooking spray", "note": "for the mold"}]
+workingInstructions: ["Heat the oven to 350°F (175°C). Lightly grease a mini muffin tin or silicone mold with 15 cavities.", "Put the bananas, eggs, Greek yogurt, cocoa powder and salt in a blender and blend for about 30 seconds, until completely smooth. (You can also mash the banana well and whisk everything together in a bowl.)", "Pour the batter into the mold, filling each cavity about three-quarters full.", "Bake for 15 to 18 minutes, until the tops are set and spring back lightly and a toothpick comes out with only moist crumbs.", "Cool in the mold for 10 minutes, then turn out onto a rack. Serve warm, or chill for a denser, fudgier bite."]
+substitutions: ["Plain full-fat Greek yogurt for light, for a richer bite", "Add 1 to 2 tbsp honey or maple syrup if your bananas are not very ripe", "Fold in 2 tbsp dark chocolate chips before baking", "Unsweetened applesauce for up to half the banana, for a milder banana flavor"]
+storage: {"fridge": "Keep in an airtight container in the fridge for up to 4 days.", "freezer": "Freeze for up to 2 months; thaw in the fridge or at room temperature for 30 minutes.", "bestFresh": false}
+nutrition: {"serving": "1 bite", "calories": "55", "protein": "4 g", "carbs": "6 g", "fat": "2 g"}
+workingNutrition: {"calories": "55", "protein": "4 g", "carbs": "6 g", "fat": "2 g", "basis": "per bite"}
+caloriesEstimated: true
+nutritionNote: "The creator lists 66 kcal per bite; with the quantities below we estimate about 55 kcal."
+editorNote: "Ingredients and quantities follow the creator's recipe; the bake temperature, time, mold size and nutrition are our estimates."
+keywords: ["chocolate banana bites", "banana brownie bites", "flourless brownies", "greek yogurt brownies", "healthy brownie bites", "banana cocoa muffins", "protein brownie bites", "kids snack"]
 image: "/images/r0064-chocolate-banana-brownie-bites.jpg"
 ---

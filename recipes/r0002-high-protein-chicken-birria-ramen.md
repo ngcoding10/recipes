@@ -2,49 +2,40 @@
 id: "R0002"
 codeword: "R0002"
 title: "High-Protein Chicken Birria Ramen"
-description: "A nontraditional birria-style ramen built around pressure-cooked chicken and a rich consommé."
-sourceIngredients: [{"item": "2 lb chicken breast"}, {"item": "1 tbsp paprika"}, {"item": "Birria sauce or chile-spice mixture (full quantity list not visible)"}, {"item": "Broth or cooking liquid"}, {"item": "Ramen noodles"}, {"item": "Optional garnishes were not visible in the public preview"}]
-sourceInstructions: ["Season the chicken with paprika and the birria-style seasonings or sauce.", "Pressure-cook the chicken with the cooking liquid until tender, then shred it into the consommé.", "Cook ramen noodles separately or in the broth, depending on the original method.", "Divide noodles and chicken among bowls and ladle over the birria consommé."]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "medium"
-workingIngredients: [{"item": "boneless skinless chicken breast", "amount": 900, "unit": "g", "us": "2 lb"}, {"item": "paprika", "amount": 1, "unit": "tbsp", "us": "1 tbsp"}, {"item": "dried guajillo chiles", "amount": 3, "us": "3 dried guajillo chiles, stemmed and seeded", "estimated": true}, {"item": "dried ancho chiles", "amount": 2, "us": "2 dried ancho chiles, stemmed and seeded", "estimated": true}, {"item": "yellow onion, quartered", "amount": 1, "us": "1 small", "estimated": true}, {"item": "garlic", "amount": 4, "unit": "clove", "us": "4 cloves", "estimated": true}, {"item": "roma tomatoes", "amount": 2, "us": "2 whole", "estimated": true}, {"item": "ground cumin", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "dried oregano (Mexican preferred)", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "cinnamon stick", "amount": 1, "us": "1", "estimated": true}, {"item": "tomato paste", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "fine salt", "amount": 1, "unit": "tsp", "us": "1 tsp", "note": "adjust to taste", "estimated": true}, {"item": "low-sodium chicken broth", "amount": 1000, "unit": "ml", "us": "4 cups", "estimated": true}, {"item": "ramen noodles", "amount": 4, "us": "4 portions (about 320 g dry)", "estimated": true}, {"item": "chopped fresh cilantro", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "garnish", "estimated": true}, {"item": "white onion, finely diced", "amount": 0.25, "us": "1/4", "note": "garnish", "estimated": true}, {"item": "lime, cut into wedges", "amount": 1, "us": "1", "note": "garnish", "estimated": true}]
-workingInstructions: ["Toast the stemmed, seeded guajillo and ancho chiles in a dry pan over medium heat for 30-60 seconds per side until fragrant, then soak in hot water 10 minutes to soften.", "Blend the softened chiles with the onion, garlic, tomatoes, cumin, oregano, tomato paste, salt and about 1 cup of the broth until smooth to make the birria sauce.", "Season the chicken breast all over with the paprika. Add chicken, birria sauce, cinnamon stick and the remaining broth to a pressure cooker / Instant Pot.", "Seal and pressure-cook on high for 15 minutes, then allow a 10-minute natural release. Chicken should reach at least 165°F (74°C). Remove the cinnamon stick.", "Lift out the chicken, shred with two forks, and stir it back into the consommé. Taste and adjust salt.", "Cook the ramen noodles separately in boiling water per package directions (usually 3-4 minutes), then drain.", "Divide noodles among 4 bowls, top with shredded chicken, and ladle over the hot birria consommé. Garnish with cilantro, diced onion and a squeeze of lime."]
+description: "Pressure-cooked chicken breast shredded into a dried-chile birria consommé and served over ramen noodles with onion, cilantro and lime."
+intro: "This bowl borrows the deep, brick-red consommé of Mexican birria and pairs it with springy ramen noodles. Toasted guajillo and ancho chiles give the broth a smoky, gently warm flavor rather than sharp heat, and pressure-cooking keeps lean chicken breast tender enough to shred. It is a good weekend project that pays off all week, because the chicken and broth keep well. Toast the chiles only until fragrant; if they darken too much the broth turns bitter."
+servings: 4
 workingYield: 4
 yieldUnit: "servings"
+servingSize: "1 bowl"
 workingPrepTime: 20
-workingCookTime: 35
-workingTotalTime: 55
-substitutions: ["Rice noodles for a gluten-free bowl", "Chicken thighs for juicier meat", "2-3 tbsp store-bought birria/adobo paste in place of the whole dried chiles", "Pinch of chipotle powder for extra smoke"]
-storage: {"fridge": "Chicken and consommé up to 4 days airtight; store noodles separately", "freezer": "Consommé and chicken up to 3 months", "reheat": "Warm consommé and chicken on the stove until steaming (165°F/74°C); cook noodles fresh", "bestFresh": false}
-workingNutrition: {"calories": "~540", "protein": "58 g", "carbs": "45 g", "fat": "12 g", "basis": "per serving"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "2 lb chicken breast, 1 tbsp paprika, birria-style seasoning, pressure-cook and shred into consommé, noodles cooked separately.", "inferred": "A full dried-chile birria sauce and standard garnishes to flesh out the 'chile-spice mixture' the preview lacked; 4-serving yield from 2 lb chicken.", "addedForUsability": "Pressure-cook time and release, safe internal temp, noodle timing and garnish set.", "nutritionRecalculated": true}
-ingredients: [{"item": "boneless skinless chicken breast", "amount": 900, "unit": "g", "us": "2 lb"}, {"item": "paprika", "amount": 1, "unit": "tbsp", "us": "1 tbsp"}, {"item": "dried guajillo chiles", "amount": 3, "us": "3 dried guajillo chiles, stemmed and seeded", "estimated": true}, {"item": "dried ancho chiles", "amount": 2, "us": "2 dried ancho chiles, stemmed and seeded", "estimated": true}, {"item": "yellow onion, quartered", "amount": 1, "us": "1 small", "estimated": true}, {"item": "garlic", "amount": 4, "unit": "clove", "us": "4 cloves", "estimated": true}, {"item": "roma tomatoes", "amount": 2, "us": "2 whole", "estimated": true}, {"item": "ground cumin", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "dried oregano (Mexican preferred)", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "cinnamon stick", "amount": 1, "us": "1", "estimated": true}, {"item": "tomato paste", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "fine salt", "amount": 1, "unit": "tsp", "us": "1 tsp", "note": "adjust to taste", "estimated": true}, {"item": "low-sodium chicken broth", "amount": 1000, "unit": "ml", "us": "4 cups", "estimated": true}, {"item": "ramen noodles", "amount": 4, "us": "4 portions (about 320 g dry)", "estimated": true}, {"item": "chopped fresh cilantro", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "garnish", "estimated": true}, {"item": "white onion, finely diced", "amount": 0.25, "us": "1/4", "note": "garnish", "estimated": true}, {"item": "lime, cut into wedges", "amount": 1, "us": "1", "note": "garnish", "estimated": true}]
-servings: 4
-totalTimeMin: 55
-totalTimeText: "Not fully stated"
+workingCookTime: 45
+workingTotalTime: 65
+totalTimeMin: 65
+timeEstimated: true
 cuisine: "Mexican-Japanese fusion"
 meal: "Dinner"
 mealTags: ["dinner"]
 protein: "Chicken breast"
 proteinTags: ["chicken"]
 difficulty: "Medium"
-difficultyText: "Intermediate"
 cost: "$"
-dietary: "High-protein"
-dietaryTags: ["high-protein"]
-allergens: "Wheat/gluten; likely soy"
-equipment: "Instant Pot + pot"
-cookingMethod: "Pressure cook + stovetop"
+dietaryTags: ["high-protein", "dairy-free", "nut-free"]
+tags: ["stovetop", "meal-prep", "freezer-friendly", "budget", "savory", "hot", "high-protein", "dairy-free", "nut-free"]
+allergens: "Wheat (ramen noodles); some noodles contain egg"
+equipment: "Pressure cooker or Instant Pot, blender, skillet, saucepan"
+cookingMethod: "Pressure-cook and simmer"
 flavor: "Smoky, chile-rich, savory"
 texture: "Brothy, tender, slurpable"
-mealPrep: "Birria base: yes"
-freezer: "Birria base: yes"
 source: "https://www.instagram.com/reel/DTgzfmBDZjH/"
-verification: "B"
-nutrition: {"serving": "1 bowl", "calories": "550", "protein": "60 g"}
-keywords: ["batch cooking", "birria", "brothy", "chicken breast", "chile-rich", "comfort food", "dinner", "fusion", "high protein", "high-protein", "instant pot", "intermediate", "meal prep", "mexican-japanese fusion", "ramen", "savory", "slurpable", "smoky", "tender"]
-tags: ["budget", "high-protein", "hot", "instant-pot", "meal-prep"]
+ingredients: [{"amount": 900, "unit": "g", "us": "2 lb", "item": "boneless skinless chicken breast"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "paprika"}, {"amount": 3, "item": "dried guajillo chiles, stemmed and seeded"}, {"amount": 2, "item": "dried ancho chiles, stemmed and seeded"}, {"amount": 1, "us": "1 small", "item": "yellow onion, quartered"}, {"amount": 4, "unit": "clove", "us": "4 cloves", "item": "garlic, peeled"}, {"amount": 2, "item": "Roma tomatoes"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "tomato paste"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "ground cumin"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "dried oregano, preferably Mexican"}, {"amount": 1, "item": "cinnamon stick"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "fine salt", "note": "adjust to taste"}, {"amount": 1000, "unit": "ml", "us": "4 cups", "item": "low-sodium chicken broth"}, {"amount": 320, "unit": "g", "us": "11 oz", "item": "dried ramen noodles", "note": "4 portions"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "fresh cilantro, chopped", "note": "to garnish"}, {"amount": 0.25, "us": "1/4", "item": "white onion, finely diced", "note": "to garnish"}, {"amount": 1, "item": "lime, cut into wedges", "note": "to serve"}]
+workingInstructions: ["Toast the guajillo and ancho chiles in a dry skillet over medium heat for 30 to 60 seconds per side, just until fragrant and pliable. Cover with hot water and soak for 10 minutes, then drain.", "Blend the soaked chiles with the quartered onion, garlic, tomatoes, tomato paste, cumin, oregano, salt and 1 cup (240 ml) of the broth until completely smooth.", "Rub the chicken all over with the paprika and place it in the pressure cooker. Pour in the chile sauce and the remaining broth, and add the cinnamon stick.", "Seal and cook on high pressure for 15 minutes, then let the pressure release naturally for 10 minutes before opening. The chicken should reach at least 165°F (74°C) in the thickest part.", "Remove the cinnamon stick. Lift out the chicken, shred it with two forks and stir it back into the consommé. Taste and add more salt if needed.", "Meanwhile, cook the ramen noodles in a separate pot of boiling water according to the package, usually 3 to 4 minutes, then drain.", "Divide the noodles among 4 bowls, pile on the shredded chicken and ladle over the hot consommé. Top with cilantro and diced onion and serve with lime wedges."]
+substitutions: ["Rice noodles for ramen to make it gluten-free", "Boneless chicken thighs for juicier, richer meat", "2 to 3 tbsp store-bought birria or adobo paste in place of the dried chiles", "A pinch of chipotle powder for extra smokiness"]
+storage: {"fridge": "Keep the chicken and consommé up to 4 days in an airtight container, with noodles stored separately.", "freezer": "Freeze the chicken in its consommé for up to 3 months.", "reheat": "Simmer on the stove until steaming hot (165°F/74°C) and cook fresh noodles.", "bestFresh": false}
+nutrition: {"serving": "1 bowl", "calories": "630", "protein": "63 g", "carbs": "69 g", "fat": "9 g"}
+workingNutrition: {"calories": "630", "protein": "63 g", "carbs": "69 g", "fat": "9 g", "basis": "per serving"}
+caloriesEstimated: true
+editorNote: "The creator shows the chicken, paprika, pressure-cooking and noodles; the chile sauce quantities, cook times and nutrition are our estimates based on standard birria recipes."
+keywords: ["chicken birria", "birria ramen", "chicken ramen", "instant pot birria", "pressure cooker chicken", "birria consomme", "high protein ramen", "mexican ramen", "meal prep soup", "shredded chicken noodle soup"]
 image: "/images/r0002-high-protein-chicken-birria-ramen.jpg"
 ---

@@ -1,46 +1,41 @@
 ---
 id: "R0049"
 codeword: "R0049"
-title: "Duck Risotto"
-description: "Episode 17 of a date-night meal series: duck risotto beginning with buttered shallots, plum wine, and sake."
-sourceIngredients: [{"item": "Butter"}, {"item": "Shallots", "note": "Cooked until translucent"}, {"item": "Plum wine"}, {"item": "Sake"}, {"item": "Duck breast"}, {"item": "Red wine"}, {"item": "Orange"}, {"item": "Salt and black pepper"}, {"item": "Fresh herbs", "note": "Creator wording preserved"}, {"item": "Flour or potato starch", "note": "Use as shown in reel"}, {"item": "Not publicly confirmed", "note": "Required by dish name but not exposed in indexed ingredient text"}]
-sourceInstructions: ["Melt butter and cook the shallots until translucent.", "Add plum wine and sake as shown in the opening sequence.", "Prepare the duck and complete the risotto according to the original reel. The remaining sequence, liquid ratios, rice type, duck doneness, and resting details were not publicly indexed."]
-editorialCompletionStatus: "culinary-reconstruction"
-provenance: "Culinary reconstruction"
-confidenceLevel: "low"
-workingIngredients: [{"item": "butter", "amount": 30, "unit": "g", "us": "2 tbsp", "note": "divided"}, {"item": "shallots", "amount": 60, "unit": "g", "us": "2 small shallots, finely diced", "note": "cooked until translucent"}, {"item": "plum wine", "amount": 60, "unit": "ml", "us": "1/4 cup"}, {"item": "sake", "amount": 60, "unit": "ml", "us": "1/4 cup"}, {"item": "duck breast", "amount": 2, "us": "2 duck breasts (about 350 g total)", "note": "skin on"}, {"item": "red wine", "amount": 120, "unit": "ml", "us": "1/2 cup", "note": "for the pan sauce"}, {"item": "orange", "amount": 1, "us": "1 orange (zest + juice)"}, {"item": "salt and black pepper", "us": "to taste"}, {"item": "fresh herbs", "us": "a few sprigs, chopped", "note": "thyme or parsley (creator wording preserved)"}, {"item": "flour or potato starch", "unit": "tsp", "us": "1 tsp", "note": "to thicken the sauce, as shown in reel"}, {"item": "arborio (risotto) rice", "amount": 180, "unit": "g", "us": "about 1 cup", "note": "required by the dish name; not in indexed source", "estimated": true}, {"item": "chicken or duck stock", "amount": 750, "unit": "ml", "us": "about 3 cups", "note": "kept warm; not in indexed source", "estimated": true}, {"item": "grated Parmesan", "amount": 30, "unit": "g", "us": "1/4 cup", "note": "to finish; not in indexed source", "estimated": true}]
-workingInstructions: ["Keep the stock warm in a small saucepan over low heat.", "Score the duck skin in a crosshatch, season with salt and pepper. Lay the breasts skin-side down in a cold, dry skillet, then set over medium heat and render 6-8 minutes until the skin is deep golden and crisp. Flip and cook 3-5 minutes more to about 135 F / 57 C for medium (145 F / 63 C for medium-well). Rest on a board 8-10 minutes, then slice.", "Pour off most of the duck fat (reserve it). In the same pan over medium heat, deglaze with the red wine and the orange juice and zest, scraping up the browned bits. Simmer to reduce by half, whisk in the flour or potato starch slurried with a splash of water, and simmer to a glossy sauce; swirl in a knob of butter. Set aside.", "In a wide saucepan, melt 1 tbsp butter over medium heat and cook the shallots 2-3 minutes until translucent. Add a little reserved duck fat, then the arborio rice and toast 1-2 minutes until the edges look translucent.", "Add the plum wine and sake and stir until almost fully absorbed.", "Add the warm stock one ladle at a time, stirring often and letting each addition absorb before the next, 18-22 minutes total, until the rice is creamy and al dente.", "Off heat, beat in the remaining butter and the Parmesan; season with salt and pepper. Loosen with a splash of stock if needed — it should be loose and spoonable.", "Spoon the risotto into bowls, fan the sliced duck on top, spoon over the orange-red-wine sauce and finish with fresh herbs."]
+title: "Duck Breast Risotto with Orange Red Wine Sauce"
+description: "Creamy Parmesan risotto started with shallots, plum wine and sake, topped with crisp-skinned duck breast and an orange pan sauce."
+intro: "This date-night dinner pairs a silky Parmesan risotto with sliced, crisp-skinned duck breast and a glossy orange and red wine sauce. Plum wine and sake give the rice a gentle fruity sweetness that works beautifully with rich duck. The alcohol simmers into the rice and sauce, and you can replace it with extra stock and a little juice (see substitutions). Start the duck skin-side down in a cold pan; it renders the fat slowly so the skin turns crisp without burning, and the drippings flavor the risotto."
+servings: 2
 workingYield: 2
 yieldUnit: "servings"
+servingSize: "1 bowl with 1 duck breast"
 workingPrepTime: 15
-workingCookTime: 35
-workingTotalTime: 50
-substitutions: ["Plum wine: sweet vermouth or a splash of white wine plus a little honey.", "Sake: dry white wine or dry sherry.", "Duck breast: chicken thighs or seared duck legs.", "Arborio: carnaroli rice; Parmesan can be Grana Padano."]
-storage: {"fridge": "Store risotto and duck separately, airtight, up to 3 days.", "freezer": "Risotto can be frozen up to 1 month but the texture softens; duck is best not frozen after slicing.", "reheat": "Reheat risotto in a pan with a splash of stock, stirring, until loose and hot; warm duck slices gently to avoid overcooking.", "bestFresh": true}
-workingNutrition: {"calories": "~640", "protein": "34 g", "carbs": "55 g", "fat": "26 g", "basis": "per serving (rough estimate, reconstructed recipe)"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "Butter, shallots cooked until translucent, plum wine and sake in the opening sequence, duck breast, red wine, orange, salt/pepper, fresh herbs and flour/potato starch are creator-stated, as is the open (butter + shallots, then plum wine and sake).", "inferred": "The source explicitly notes the remaining sequence, liquid ratios, rice type, duck doneness and resting were not publicly indexed. The rice (arborio), stock and finishing Parmesan — essential to any risotto but absent from the indexed text — were reconstructed, along with all quantities and timings.", "addedForUsability": "Added risotto rice, warm stock, Parmesan, a cold-pan duck-searing method with safe internal temps and rest, an orange-red-wine pan sauce built from the stated ingredients, ladle-by-ladle risotto technique, and a serving/yield of 2. Treat quantities as editorial estimates.", "nutritionRecalculated": true}
-ingredients: [{"item": "butter", "amount": 30, "unit": "g", "us": "2 tbsp", "note": "divided"}, {"item": "shallots", "amount": 60, "unit": "g", "us": "2 small shallots, finely diced", "note": "cooked until translucent"}, {"item": "plum wine", "amount": 60, "unit": "ml", "us": "1/4 cup"}, {"item": "sake", "amount": 60, "unit": "ml", "us": "1/4 cup"}, {"item": "duck breast", "amount": 2, "us": "2 duck breasts (about 350 g total)", "note": "skin on"}, {"item": "red wine", "amount": 120, "unit": "ml", "us": "1/2 cup", "note": "for the pan sauce"}, {"item": "orange", "amount": 1, "us": "1 orange (zest + juice)"}, {"item": "salt and black pepper", "us": "to taste"}, {"item": "fresh herbs", "us": "a few sprigs, chopped", "note": "thyme or parsley (creator wording preserved)"}, {"item": "flour or potato starch", "unit": "tsp", "us": "1 tsp", "note": "to thicken the sauce, as shown in reel"}, {"item": "arborio (risotto) rice", "amount": 180, "unit": "g", "us": "about 1 cup", "note": "required by the dish name; not in indexed source", "estimated": true}, {"item": "chicken or duck stock", "amount": 750, "unit": "ml", "us": "about 3 cups", "note": "kept warm; not in indexed source", "estimated": true}, {"item": "grated Parmesan", "amount": 30, "unit": "g", "us": "1/4 cup", "note": "to finish; not in indexed source", "estimated": true}]
-servings: 2
-totalTimeMin: 50
-cuisine: "Italian-inspired fusion"
+workingCookTime: 45
+workingTotalTime: 60
+totalTimeMin: 60
+timeEstimated: true
+cuisine: "Italian-Japanese fusion"
 meal: "Dinner"
 mealTags: ["dinner"]
 protein: "Duck breast"
-proteinTags: ["duck"]
+proteinTags: ["duck", "dairy"]
 difficulty: "Hard"
-difficultyText: "Advanced (inferred)"
-dietary: "Date-night meal"
-allergens: "Milk; wheat if flour used; alcohol; full list incomplete"
-equipment: "Skillet or saucepan; additional equipment not stated"
-cookingMethod: "Stovetop; complete sequence unavailable"
-flavor: "Rich, savory, fruity, wine-forward"
-texture: "Creamy risotto with duck (inferred)"
-mealPrep: "Best fresh (inferred)"
-freezer: "Not recommended for risotto (general inference)"
+cost: "$$$"
+dietaryTags: ["high-protein", "nut-free"]
+tags: ["stovetop", "savory", "creamy", "hot", "high-protein", "nut-free"]
+allergens: "Milk (butter, Parmesan), wheat if using flour, sulfites (wine)"
+equipment: "Large skillet, wide heavy saucepan, small saucepan for stock, ladle, instant-read thermometer"
+cookingMethod: "Pan-sear and stovetop risotto"
+flavor: "Rich, savory, fruity, citrusy"
+texture: "Creamy rice, crisp skin, tender duck"
 source: "https://www.instagram.com/reel/DWXgPlJD3Kx/"
-verification: "B"
-keywords: ["date night", "date-night meal", "dinner", "duck breast", "duck risotto", "fruity", "future wife series", "italian-inspired fusion", "orange", "pepper", "plum wine", "red wine", "rich", "sake", "salt", "savory", "shallots", "wine-forward"]
-tags: ["hot"]
+ingredients: [{"amount": 2, "us": "2 breasts (about 12 oz total)", "item": "skin-on duck breasts", "note": "about 350 g total"}, {"amount": 30, "unit": "g", "us": "2 tbsp", "item": "butter", "note": "divided"}, {"amount": 60, "unit": "g", "us": "2 small", "item": "shallots, finely diced"}, {"amount": 180, "unit": "g", "us": "1 cup", "item": "arborio rice"}, {"amount": 60, "unit": "ml", "us": "1/4 cup", "item": "plum wine"}, {"amount": 60, "unit": "ml", "us": "1/4 cup", "item": "sake"}, {"amount": 750, "unit": "ml", "us": "about 3 cups", "item": "chicken or duck stock", "note": "kept warm"}, {"amount": 30, "unit": "g", "us": "1/3 cup", "item": "finely grated Parmesan"}, {"amount": 120, "unit": "ml", "us": "1/2 cup", "item": "dry red wine", "note": "for the sauce"}, {"amount": 1, "us": "1 orange", "item": "orange, zested and juiced"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "potato starch or all-purpose flour", "note": "mixed with 1 tbsp water"}, {"item": "salt and black pepper, to taste"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "fresh thyme leaves or chopped parsley", "note": "to garnish"}]
+workingInstructions: ["Warm the stock in a small saucepan over low heat. Score the duck skin in a crisscross pattern without cutting into the meat, and season both sides with salt and pepper.", "Lay the duck skin-side down in a cold, dry skillet and set it over medium heat. Cook 6 to 8 minutes, pouring off fat as it builds up, until the skin is deep golden and crisp. Flip and cook 4 to 6 minutes more, until the thickest part reaches 165°F (74°C). Rest on a board for 8 to 10 minutes, then slice. Save 1 tbsp of the fat.", "Pour off the rest of the fat. Add the red wine, orange juice and zest to the skillet and scrape up the browned bits. Simmer until reduced by half, stir in the starch mixture and simmer until glossy, then swirl in a small knob of the butter. Keep warm.", "In a wide saucepan, melt 1 tbsp butter with the saved duck fat over medium heat. Cook the shallots for 2 to 3 minutes until soft and translucent, then add the rice and stir for 1 to 2 minutes until the edges look glassy.", "Pour in the plum wine and sake and stir until almost all the liquid has been absorbed.", "Add the warm stock one ladle at a time, stirring often and waiting until each addition is mostly absorbed before adding the next. After 18 to 22 minutes the rice should be creamy and tender with a slight bite.", "Take the pan off the heat and stir in the remaining butter and the Parmesan. Season to taste and add a splash more stock if needed; the risotto should flow slowly on a plate.", "Spoon the risotto into warm bowls, fan the duck slices on top, spoon over the orange sauce and finish with herbs."]
+substitutions: ["Alcohol-free: replace the plum wine and sake with extra stock plus 1 tbsp plum jam or apple juice, and the red wine with unsweetened grape or pomegranate juice and a splash of red wine vinegar", "Dry white wine or dry sherry for sake", "Skin-on chicken thighs for duck breast (cook to 165°F / 74°C)", "Carnaroli rice for arborio, and Grana Padano for Parmesan"]
+storage: {"fridge": "Store risotto and duck separately, airtight, for up to 3 days.", "freezer": "Not recommended; the risotto turns soft and the duck dries out.", "reheat": "Warm the risotto in a pan with a splash of stock, stirring until loose and hot. Warm the duck slices briefly in a skillet.", "bestFresh": true}
+nutrition: {"serving": "1 bowl with 1 duck breast", "calories": "930", "protein": "42 g", "carbs": "100 g", "fat": "34 g"}
+workingNutrition: {"calories": "930", "protein": "42 g", "carbs": "100 g", "fat": "34 g", "basis": "per serving"}
+caloriesEstimated: true
+editorNote: "The creator's reel shows the shallots, wines, duck, orange and herbs; the rice, stock, Parmesan, quantities, cook times and nutrition are our estimates, tested against standard risotto and duck breast recipes."
+keywords: ["duck risotto", "duck breast recipe", "date night dinner", "orange duck", "risotto recipe", "plum wine risotto", "crispy duck breast", "parmesan risotto", "romantic dinner"]
 image: "/images/r0049-duck-risotto.jpg"
 ---

@@ -1,16 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const JARS = [
+  { label: 'Rice', h: 70, fill: 'oklch(93% 0.01 90)' },
+  { label: 'Oats', h: 58, fill: 'oklch(82% 0.05 80)' },
+  { label: 'Lentils', h: 76, fill: 'oklch(62% 0.12 40)' },
+  null,
+  { label: 'Pasta', h: 64, fill: 'oklch(85% 0.09 90)' },
+  { label: 'Beans', h: 54, fill: 'oklch(35% 0.04 30)' },
+];
 ---
 <Base title="Page not found — The Pantry" description="That page does not exist." noindex>
-  <section class="page-head container container--narrow" style="padding-block: 3rem 4rem">
-    <p class="page-head__eyebrow">404</p>
-    <h1 class="page-head__title">That page is <em>not in the pantry</em>.</h1>
-    <p class="page-head__lede">The link may be old, or the recipe was renamed. Search the library by name, ingredient or codeword instead.</p>
-    <div class="tools__actions" style="margin-top:1.25rem; display:flex; gap:0.6rem; flex-wrap:wrap">
-      <a class="btn btn--primary" href={`${base}/`}>Go to the library</a>
-      <a class="btn btn--outline" href={`${base}/new/`}>Make a new recipe</a>
-      <a class="btn btn--outline" href={`${base}/scan/`}>Scan a label</a>
+  <section class="nf container">
+    <div class="nf__copy">
+      <p class="kicker">Error 404</p>
+      <h1 class="nf__title">This shelf is empty.</h1>
+      <p class="nf__lede">The page you were looking for isn't here. The link may be old, or the recipe has a new name. Search for it instead:</p>
+      <form class="nf__search" action={`${base}/`} method="get" role="search">
+        <label class="visually-hidden" for="nf-q">Search recipes</label>
+        <input id="nf-q" class="input" name="q" type="search" placeholder="Try chicken, pasta or banana bread" autocomplete="off" />
+        <button class="btn btn--primary" type="submit">Search recipes</button>
+      </form>
+      <p class="nf__more">Or go to <a href={`${base}/`}>all recipes</a>, <a href={`${base}/scan/`}>the label checker</a> or <a href={`${base}/ingredients/`}>the ingredient database</a>.</p>
+    </div>
+
+    <!-- A pantry shelf in three layers: the wall (far), jars on the shelf (mid), and a price tag hanging off the shelf edge (close). -->
+    <div class="shelf" aria-hidden="true">
+      <div class="shelf__wall"></div>
+      <div class="shelf__row">
+        {JARS.map((j, i) => j ? (
+          <div class="jar" style={`--h:${j.h}%;--fill:${j.fill};--d:${i * 70}ms`}>
+            <span class="jar__lid"></span><span class="jar__body"><span class="jar__content"></span><span class="jar__label">{j.label}</span></span>
+          </div>
+        ) : (<div class="jar jar--gap"><span class="jar__ring"></span></div>))}
+      </div>
+      <div class="shelf__board"></div>
+      <div class="shelf__tag"><span>404</span><small>out of stock</small></div>
     </div>
   </section>
 </Base>
+
+<style>
+  .nf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 6vw, 5rem); }
+  .nf__title { font-size: clamp(2.6rem, 6vw, 4.8rem); margin-top: 0.75rem; }
+  .nf__lede { margin-top: 1rem; color: var(--ink-soft); font-size: 1.08rem; max-width: 36rem; }
+  .nf__search { display: flex; gap: 0.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .nf__search .input { flex: 1 1 16rem; }
+  .nf__more { margin-top: 1rem; color: var(--ink-soft); }
+
+  .shelf { position: relative; aspect-ratio: 1 / 0.8; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-lg); container-type: inline-size; }
+  .shelf__wall { position: absolute; inset: 0; background:
+    radial-gradient(70% 90% at 0% 0%, oklch(100% 0 0 / 0.5), transparent 65%),
+    linear-gradient(oklch(85% 0.015 250) 1.5px, transparent 1.5px) 0 0 / 100% 12.5cqw,
+    linear-gradient(90deg, oklch(85% 0.015 250) 1.5px, transparent 1.5px) 0 0 / 12.5cqw 100%,
+    oklch(94.5% 0.012 245); }
+  .shelf__row { position: absolute; left: 6%; right: 6%; bottom: 40%; height: 34%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3%; align-items: end; }
+  .shelf__board { position: absolute; left: 0; right: 0; bottom: 30%; height: 10%;
+    background: linear-gradient(180deg, oklch(88% 0.01 250) 0 30%, oklch(56% 0.025 258) 30% 100%);
+    box-shadow: 0 2.5cqw 3cqw -1cqw hsl(var(--shadow-color) / 0.35); }
+  .jar { position: relative; height: var(--h); display: flex; flex-direction: column; align-items: center; animation: rise-in 600ms var(--d) var(--ease-out) both; }
+  .jar__lid { width: 78%; height: 9%; min-height: 6px; border-radius: 3px 3px 1px 1px; background: oklch(41% 0.19 264); box-shadow: inset 1px 1px 0 oklch(80% 0.08 262 / .6); }
+  .jar__body { position: relative; flex: 1; width: 100%; border-radius: 6px 6px 8px 8px; overflow: hidden;
+    background: oklch(100% 0 0 / 0.35); border: 1.5px solid oklch(100% 0 0 / 0.8);
+    box-shadow: inset 2px 2px 0 oklch(100% 0 0 / 0.6), 1.4cqw 1.6cqw 1.6cqw -0.6cqw hsl(var(--shadow-color) / 0.3); }
+  .jar__content { position: absolute; inset: 22% 0 0 0; background: var(--fill); }
+  .jar__label { position: absolute; left: 10%; right: 10%; top: 45%; padding: 2px 0; text-align: center; background: oklch(99% 0.003 95); color: oklch(23% 0.045 262);
+    font-family: var(--font-mono); font-size: max(8px, 1.7cqw); border-radius: 2px; }
+  .jar--gap { height: 50%; justify-content: flex-end; }
+  .jar__ring { width: 90%; height: 8%; border-radius: 50%; border: 1.5px dashed oklch(60% 0.02 255); }
+  .shelf__tag { position: absolute; left: 50%; bottom: 13%; transform: translateX(-60%) rotate(4deg); transform-origin: top center;
+    display: grid; justify-items: center; padding: 1.6cqw 3cqw; background: var(--accent); color: oklch(23% 0.045 262); border-radius: 4px;
+    box-shadow: 1.6cqw 2cqw 2cqw -0.8cqw hsl(var(--shadow-color) / 0.4); animation: swing 2.4s 700ms var(--ease-out) both; }
+  .shelf__tag span { font-family: var(--font-display); font-variation-settings: 'CASL' 1; font-weight: 850; font-size: 6cqw; line-height: 1; }
+  .shelf__tag small { font-family: var(--font-mono); font-size: max(9px, 1.8cqw); text-transform: uppercase; letter-spacing: 0.06em; }
+  @keyframes swing { 0% { transform: translateX(-60%) rotate(-10deg); } 40% { transform: translateX(-60%) rotate(8deg); } 70% { transform: translateX(-60%) rotate(2deg); } 100% { transform: translateX(-60%) rotate(4deg); } }
+  @media (max-width: 820px) { .nf { grid-template-columns: 1fr; } .shelf { order: -1; max-width: 520px; } }
+  @media (prefers-reduced-motion: reduce) { .jar, .shelf__tag { animation: none; } }
+</style>

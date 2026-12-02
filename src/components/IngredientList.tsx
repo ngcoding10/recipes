@@ -18,7 +18,7 @@ export interface IngredientRow {
 
 const BANDS = [
   ['all', 'All'],
-  ['c', 'Cancer link'],
+  ['c', 'Classified / under review'],
   ['3', 'High'],
   ['2', 'Moderate'],
   ['1', 'Limited'],

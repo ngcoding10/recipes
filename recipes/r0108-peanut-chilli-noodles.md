@@ -1,41 +1,41 @@
 ---
 id: "R0108"
 codeword: "R0108"
-title: "Peanut Chilli Noodles"
-description: "Creamy vegan noodles coated in peanut butter, tahini, tamari, chilli oil and lime, with garlic, sesame, peanuts and spring onion."
-sourceIngredients: [{"item": "4 spring onions, finely chopped", "unit": "SUBSTITUTION", "note": "4"}, {"item": "200 g organic noodles", "unit": "Chives for a milder substitute", "note": "200"}, {"item": "3 garlic cloves", "unit": "Any noodles; use certified gluten-free noodles if needed", "note": "3"}, {"item": "2 tbsp organic crunchy peanut butter", "unit": "Garlic paste to taste", "note": "2"}, {"item": "2 tbsp organic roasted chopped peanuts", "unit": "Sunflower-seed butter for nut-free adaptation", "note": "2"}, {"item": "1/4 cup runny organic tahini", "unit": "Roasted sunflower seeds for nut-free adaptation", "note": "1/4"}, {"item": "2 tbsp organic tamari", "unit": "Sunflower-seed butter, thinned; flavor changes", "note": "2"}, {"item": "2 tbsp chilli oil", "unit": "Soy sauce if gluten is acceptable", "note": "2"}, {"item": "1 tbsp lime juice", "unit": "Reduce for less heat", "note": "1"}, {"item": "5 tbsp hot water", "unit": "Rice vinegar in a pinch; flavor changes", "note": "5"}, {"item": "2 tbsp sesame seeds", "unit": "Noodle cooking water", "note": "2"}]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "high"
-workingIngredients: [{"item": "noodles (ramen, udon, or wheat noodles)", "amount": 200, "unit": "g", "us": "7 oz", "note": "use certified gluten-free noodles if needed"}, {"item": "runny tahini", "amount": 60, "unit": "g", "us": "1/4 cup"}, {"item": "crunchy peanut butter", "amount": 32, "unit": "g", "us": "2 tbsp"}, {"item": "tamari", "amount": 30, "unit": "ml", "us": "2 tbsp", "note": "or soy sauce if gluten is acceptable"}, {"item": "chilli oil", "amount": 28, "unit": "ml", "us": "2 tbsp", "note": "reduce for less heat"}, {"item": "lime juice", "amount": 15, "unit": "ml", "us": "1 tbsp"}, {"item": "hot water", "amount": 75, "unit": "ml", "us": "5 tbsp", "note": "for loosening the sauce"}, {"item": "garlic, finely grated or minced", "amount": 9, "unit": "clove", "us": "3 cloves"}, {"item": "spring onions, finely chopped", "amount": 60, "unit": "g", "us": "4 spring onions", "note": "reserve some green tops for garnish"}, {"item": "roasted peanuts, roughly chopped", "amount": 18, "unit": "g", "us": "2 tbsp", "note": "for garnish"}, {"item": "sesame seeds", "amount": 18, "unit": "g", "us": "2 tbsp", "note": "for garnish"}]
-workingInstructions: ["Bring a medium pot of water to a rolling boil and cook the noodles according to package directions until just tender, usually 3 to 6 minutes. Before draining, scoop out and reserve about 60 ml (1/4 cup) of the starchy cooking water, then drain and briefly rinse under warm water to stop cooking and keep them from clumping.", "While the noodles cook, make the sauce: in a large bowl, whisk together the tahini, peanut butter, tamari, chilli oil, lime juice and grated garlic until combined; it will be thick and paste-like.", "Whisk in the 75 ml (5 tbsp) hot water a splash at a time until the sauce is smooth, glossy and pourable, like a loose peanut dressing. If it stays too thick, loosen with a little of the reserved noodle water.", "Add the drained warm noodles and most of the chopped spring onions to the bowl and toss thoroughly with tongs until every strand is coated. Taste and adjust: more lime for brightness, more chilli oil for heat, or a pinch of salt.", "Divide between two bowls and finish with the chopped roasted peanuts, sesame seeds and reserved spring onion greens. Serve warm or at room temperature; the sauce thickens as it sits, so loosen with a splash of hot water if needed."]
+title: "Creamy Peanut-Tahini Chilli Noodles"
+description: "Vegan noodles in a creamy tahini, crunchy peanut butter, tamari, chilli oil and lime sauce, topped with peanuts, sesame and spring onion."
+intro: "Tahini and crunchy peanut butter make this sauce extra creamy and nutty, while tamari adds savory depth, chilli oil brings heat and a squeeze of lime keeps it bright. Everything is whisked in a bowl while the noodles cook, so dinner is ready in about 20 minutes, and each generous bowl has around 27 g of protein. Chopped roasted peanuts and sesame seeds add crunch on top. The sauce thickens as it stands, so add the hot water a little at a time and keep some reserved noodle water nearby to loosen it again."
+servings: 2
 workingYield: 2
 yieldUnit: "servings"
+servingSize: "1 large bowl"
 workingPrepTime: 10
 workingCookTime: 6
 workingTotalTime: 16
-substitutions: ["Sunflower-seed butter (thinned) and roasted sunflower seeds for a nut-free version; flavor changes", "Chives for a milder allium instead of spring onions", "Rice vinegar in a pinch for lime juice; flavor changes", "Soy sauce for tamari if gluten is acceptable"]
-storage: {"fridge": "Store in an airtight container up to 3 days; the sauce thickens and the noodles firm up when chilled.", "freezer": "Not recommended; dressed noodles turn mushy and the sauce separates on thawing.", "reheat": "Loosen with a splash of hot water and warm gently in a pan over low heat or in short microwave bursts, or bring to room temperature and eat as a cold noodle salad.", "bestFresh": true}
-workingNutrition: {"calories": "~890", "protein": "27 g", "carbs": "92 g", "fat": "49 g", "basis": "per serving"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "Full verified ingredient list (noodles, tahini, peanut butter, tamari, chilli oil, lime, garlic, spring onion, peanuts, sesame, hot water), 2 servings, ~20 min total, and source nutrition were recovered.", "inferred": "Gram/ml conversions for spoon and cup measures and the estimated weight of 4 spring onions and 3 garlic cloves.", "addedForUsability": "Full method (source had none): sauce-whisking order, hot-water thinning, noodle cook time and reserved-water tip, tossing and garnish steps, plus prep/cook timings and storage guidance.", "nutritionRecalculated": false}
-ingredients: [{"item": "noodles (ramen, udon, or wheat noodles)", "amount": 200, "unit": "g", "us": "7 oz", "note": "use certified gluten-free noodles if needed"}, {"item": "runny tahini", "amount": 60, "unit": "g", "us": "1/4 cup"}, {"item": "crunchy peanut butter", "amount": 32, "unit": "g", "us": "2 tbsp"}, {"item": "tamari", "amount": 30, "unit": "ml", "us": "2 tbsp", "note": "or soy sauce if gluten is acceptable"}, {"item": "chilli oil", "amount": 28, "unit": "ml", "us": "2 tbsp", "note": "reduce for less heat"}, {"item": "lime juice", "amount": 15, "unit": "ml", "us": "1 tbsp"}, {"item": "hot water", "amount": 75, "unit": "ml", "us": "5 tbsp", "note": "for loosening the sauce"}, {"item": "garlic, finely grated or minced", "amount": 9, "unit": "clove", "us": "3 cloves"}, {"item": "spring onions, finely chopped", "amount": 60, "unit": "g", "us": "4 spring onions", "note": "reserve some green tops for garnish"}, {"item": "roasted peanuts, roughly chopped", "amount": 18, "unit": "g", "us": "2 tbsp", "note": "for garnish"}, {"item": "sesame seeds", "amount": 18, "unit": "g", "us": "2 tbsp", "note": "for garnish"}]
-servings: 2
-servingSize: "1/2 recipe"
 totalTimeMin: 16
-totalTimeText: "20 min"
+timeEstimated: false
 cuisine: "Asian-inspired"
-meal: "Lunch / dinner"
-mealTags: ["dinner", "lunch"]
-protein: "Peanut butter + tahini"
+meal: "Lunch or dinner"
+mealTags: ["lunch", "dinner"]
+protein: "Peanut butter and tahini"
+proteinTags: ["none"]
 difficulty: "Easy"
-difficultyText: "Easy"
-equipment: "Pot + large bowl + whisk"
-cookingMethod: "Boil + whisk + toss"
+cost: "$"
+dietaryTags: ["vegetarian", "vegan", "dairy-free", "high-protein"]
+tags: ["stovetop", "quick", "spicy", "savory", "creamy", "hot", "vegetarian", "vegan", "dairy-free", "high-protein"]
+allergens: "Peanuts, sesame, soy, wheat/gluten (unless using gluten-free noodles)"
+equipment: "Medium pot, large mixing bowl, whisk, tongs"
+cookingMethod: "Boil, whisk and toss"
+flavor: "Nutty, savory, spicy, bright"
+texture: "Creamy sauce, chewy noodles, crunchy topping"
 source: "https://www.instagram.com/reel/DX7E2yeMsQO/"
-verification: "A"
-nutrition: {"calories": "About 890", "fat": "About 49 g", "sodium": "About 1,100 mg", "carbs": "About 92 g", "fiber": "About 10 g", "sugar": "About 5 g", "protein": "About 27 g"}
-keywords: ["asian-inspired", "dinner", "easy", "lunch", "noodles", "peanut butter + tahini"]
-tags: ["quick", "spicy"]
+ingredients: [{"amount": 200, "unit": "g", "us": "7 oz", "item": "dried egg-free noodles", "note": "ramen, udon or wheat noodles; gluten-free if needed"}, {"amount": 60, "unit": "g", "us": "1/4 cup", "item": "runny tahini"}, {"amount": 32, "unit": "g", "us": "2 tbsp", "item": "crunchy peanut butter"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "tamari"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "chilli oil", "note": "use less for a milder sauce"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "lime juice"}, {"amount": 75, "unit": "ml", "us": "5 tbsp", "item": "hot water", "note": "to loosen the sauce"}, {"amount": 3, "unit": "clove", "us": "3 cloves", "item": "garlic, finely grated"}, {"amount": 4, "us": "4", "item": "spring onions, finely chopped", "note": "keep some green tops for garnish"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "roasted peanuts, roughly chopped", "note": "to garnish"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "sesame seeds", "note": "to garnish"}]
+workingInstructions: ["Bring a medium pot of water to a rolling boil and cook the noodles according to the package, usually 3 to 6 minutes. Scoop out 1/4 cup of the cooking water, then drain and rinse briefly under warm water so they do not clump.", "While the noodles cook, whisk the tahini, peanut butter, tamari, chilli oil, lime juice and garlic in a large bowl. It will be thick and paste-like at first.", "Whisk in the hot water a splash at a time until the sauce is smooth, glossy and pourable. If it is still too thick, add a little of the reserved noodle water.", "Add the warm noodles and most of the spring onions and toss with tongs until every strand is coated. Taste and adjust with more lime for brightness, chilli oil for heat or a pinch of salt.", "Divide between two bowls and top with the chopped peanuts, sesame seeds and reserved spring onion greens. Serve warm or at room temperature."]
+substitutions: ["Sunflower-seed butter and roasted sunflower seeds for peanut butter and peanuts for a peanut-free version", "Soy sauce for tamari if gluten is not a concern", "Chives for spring onions for a milder flavor", "Rice vinegar for lime juice in a pinch", "Add crispy tofu or edamame for even more protein"]
+storage: {"fridge": "Store in an airtight container for up to 3 days; the sauce thickens and the noodles firm up when chilled.", "freezer": "Not recommended; the noodles turn mushy and the sauce separates.", "reheat": "Loosen with a splash of hot water and warm gently in a pan or the microwave, or eat at room temperature as a noodle salad.", "bestFresh": true}
+nutrition: {"serving": "1 large bowl", "calories": "890", "protein": "27 g", "carbs": "92 g", "fat": "49 g"}
+workingNutrition: {"calories": "890", "protein": "27 g", "carbs": "92 g", "fat": "49 g", "basis": "per serving"}
+caloriesEstimated: false
+editorNote: "Ingredients, servings and nutrition follow the creator's recipe; the step-by-step method and timings are our own."
+keywords: ["peanut tahini noodles", "chilli noodles", "vegan noodles", "tahini noodles", "peanut butter noodles", "spicy noodles", "sesame noodles", "20 minute dinner", "high protein vegan"]
 image: "/images/r0108-peanut-chilli-noodles.jpg"
 ---

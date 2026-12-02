@@ -2,49 +2,40 @@
 id: "R0025"
 codeword: "R0025"
 title: "Rice-Paper Mango Yogurt Mochi"
-description: "Soft rice-paper parcels filled with mango, honeyed Greek yogurt and a mochi-like chew."
-sourceIngredients: [{"item": "1 mango"}, {"item": "3 sheets rice paper"}, {"item": "100 g Greek yogurt"}, {"item": "1 tbsp honey"}, {"item": "Lukewarm water, for softening"}]
-sourceInstructions: ["Mix the Greek yogurt and honey. Cut the mango into pieces.", "Dip each rice-paper sheet briefly in lukewarm water until flexible.", "Add yogurt and mango, then fold into a compact parcel.", "Let the wrapper finish softening, then serve chilled."]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "high"
-workingIngredients: [{"item": "ripe mango", "amount": 200, "unit": "g", "us": "1 mango", "note": "peeled and diced small"}, {"item": "rice paper", "amount": 3, "us": "3 sheets", "note": "round spring-roll wrappers"}, {"item": "Greek yogurt", "amount": 100, "unit": "g", "us": "1/2 cup", "note": "thick"}, {"item": "honey", "amount": 21, "unit": "g", "us": "1 tbsp"}, {"item": "lukewarm water", "us": "as needed", "note": "for softening the rice paper"}]
-workingInstructions: ["In a small bowl, stir the Greek yogurt with the honey until smooth. Peel and dice the mango into small pieces.", "Fill a shallow bowl or plate with lukewarm water. Dip one rice-paper sheet in for 3-5 seconds, just until it starts to soften; it will keep softening on the counter.", "Lay the sheet on a clean, lightly damp surface. Spoon about a third of the honeyed yogurt into the center and top with a third of the mango.", "Fold the sides in over the filling, then fold the top and bottom to form a compact, sealed parcel, seam-side down.", "Repeat with the remaining sheets and filling. Let the parcels rest 2-3 minutes so the wrapper finishes softening to a mochi-like chew.", "Chill for 10-15 minutes if you like them firmer and cold, then serve. Best eaten the same day before the wrapper turns gummy."]
+description: "Chewy rice-paper parcels filled with honey-sweetened Greek yogurt and juicy diced mango, served chilled."
+intro: "These little parcels borrow the soft, stretchy chew of mochi without any steaming or pounding: a quick dip turns plain rice paper into a tender wrapper around tangy honeyed yogurt and sweet mango. They take about 15 minutes and make a refreshing snack or light dessert on a warm day. Use thick, strained yogurt so the filling holds its shape, and work on a lightly damp board so the softened rice paper does not stick or tear."
+servings: 3
 workingYield: 3
 yieldUnit: "parcels"
+servingSize: "1 parcel"
 workingPrepTime: 12
 workingCookTime: 0
 workingTotalTime: 15
-substitutions: ["A", "n", "y", " ", "t", "h", "i", "c", "k", " ", "y", "o", "g", "u", "r", "t", " ", "(", "s", "k", "y", "r", ",", " ", "c", "o", "c", "o", "n", "u", "t", " ", "y", "o", "g", "u", "r", "t", " ", "f", "o", "r", " ", "d", "a", "i", "r", "y", "-", "f", "r", "e", "e", ")", " ", "w", "o", "r", "k", "s", ".", " ", "M", "a", "p", "l", "e", " ", "s", "y", "r", "u", "p", " ", "o", "r", " ", "a", "g", "a", "v", "e", " ", "c", "a", "n", " ", "r", "e", "p", "l", "a", "c", "e", " ", "h", "o", "n", "e", "y", ".", " ", "S", "w", "a", "p", " ", "m", "a", "n", "g", "o", " ", "f", "o", "r", " ", "s", "t", "r", "a", "w", "b", "e", "r", "r", "y", ",", " ", "k", "i", "w", "i", " ", "o", "r", " ", "p", "i", "n", "e", "a", "p", "p", "l", "e", ".", " ", "A", " ", "t", "h", "i", "n", " ", "s", "m", "e", "a", "r", " ", "o", "f", " ", "c", "r", "u", "s", "h", "e", "d", " ", "g", "r", "a", "h", "a", "m", " ", "o", "r", " ", "a", " ", "f", "e", "w", " ", "m", "i", "n", "i", " ", "c", "h", "o", "c", "o", "l", "a", "t", "e", " ", "c", "h", "i", "p", "s", " ", "a", "d", "d", "s", " ", "t", "e", "x", "t", "u", "r", "e", "."]
-storage: {"fridge": "Best same day; store airtight, not touching each other, up to 1 day (wrappers get sticky).", "freezer": "Not recommended; rice paper turns hard and cloudy.", "reheat": "Serve cold, no reheating.", "bestFresh": true}
-workingNutrition: {"calories": "~117", "protein": "4 g", "carbs": "25 g", "fat": "1 g", "basis": "per parcel (3 parcels)"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "1 mango, 3 sheets rice paper, 100 g Greek yogurt, 1 tbsp honey and lukewarm water; yogurt+honey mixed, rice paper softened, filled with yogurt and mango, folded and served chilled. Source nutrition ~117 cal per piece.", "inferred": "Exact soak time (3-5 s), rest time and chill time estimated for correct mochi-like texture.", "addedForUsability": "Added folding sequence, damp work-surface tip and same-day freshness guidance.", "nutritionRecalculated": true}
-ingredients: [{"item": "ripe mango", "amount": 200, "unit": "g", "us": "1 mango", "note": "peeled and diced small"}, {"item": "rice paper", "amount": 3, "us": "3 sheets", "note": "round spring-roll wrappers"}, {"item": "Greek yogurt", "amount": 100, "unit": "g", "us": "1/2 cup", "note": "thick"}, {"item": "honey", "amount": 21, "unit": "g", "us": "1 tbsp"}, {"item": "lukewarm water", "us": "as needed", "note": "for softening the rice paper"}]
-servings: 3
-servingSize: "3 parcels"
 totalTimeMin: 15
-totalTimeText: "About 10-15 min"
-cuisine: "Asian-inspired internet recipe"
-meal: "Snack / Dessert"
-mealTags: ["dessert", "snack"]
+timeEstimated: false
+cuisine: "Asian-inspired"
+meal: "Snack or dessert"
+mealTags: ["snack", "dessert"]
 protein: "Greek yogurt"
+proteinTags: ["greek yogurt"]
 difficulty: "Easy"
-difficultyText: "Easy"
 cost: "$"
-dietary: "Vegetarian; gluten-free if certified"
-dietaryTags: ["vegetarian", "gluten-free"]
-allergens: "Dairy"
-equipment: "Shallow bowl"
-cookingMethod: "Soften + wrap"
-flavor: "Mango, tangy, honeyed"
+dietaryTags: ["vegetarian", "nut-free", "low-calorie"]
+tags: ["no-cook", "quick", "sweet", "cold", "creamy", "kid-friendly", "budget", "vegetarian", "nut-free", "low-calorie"]
+allergens: "Dairy (yogurt)"
+equipment: "Shallow bowl or plate, small mixing bowl, cutting board"
+cookingMethod: "No-cook, soften and wrap"
+flavor: "Sweet, tangy, fruity"
 texture: "Chewy, creamy, juicy"
-mealPrep: "Short-term chilled"
-freezer: "Not recommended"
 source: "https://www.instagram.com/reel/DUS4og-EUzb/"
-verification: "A"
-nutrition: {"serving": "1 of 3 pieces", "calories": "About 117", "protein": "About 4 g", "carbs": "About 25 g", "fat": "Less than 1 g", "fiber": "About 1 g", "sugar": "About 16 g", "sodium": "About 15 mg"}
-keywords: ["chewy", "creamy", "dessert", "easy", "fruit snack", "gluten free option", "gluten-free if certified", "greek yogurt", "honeyed", "juicy", "mango", "mochi style", "no bake", "no-bake fruit snack", "rice paper", "snack", "tangy", "vegetarian"]
-tags: ["5-ingredient", "budget", "cold", "gluten-free", "hot", "low-calorie", "no-bake", "quick", "sweet", "vegetarian"]
+ingredients: [{"amount": 200, "unit": "g", "us": "1 medium mango", "item": "ripe mango", "note": "peeled and diced small"}, {"amount": 3, "us": "3 sheets", "item": "round rice-paper wrappers", "note": "spring-roll size"}, {"amount": 100, "unit": "g", "us": "1/2 cup", "item": "thick Greek yogurt"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "honey"}, {"item": "lukewarm water, as needed", "note": "for softening the rice paper"}]
+workingInstructions: ["Stir the Greek yogurt and honey together in a small bowl until smooth. Peel the mango and cut it into small dice.", "Pour lukewarm water into a shallow bowl or plate. Dip one rice-paper sheet for 3 to 5 seconds, just until it starts to bend; it will keep softening as it sits.", "Lay the sheet on a clean, lightly damp board. Spoon a third of the honeyed yogurt into the center and top with a third of the mango.", "Fold the sides over the filling, then fold the top and bottom to make a compact, sealed parcel. Set it seam-side down.", "Repeat with the remaining sheets and filling. Let the parcels rest 2 to 3 minutes, until the wrappers turn soft, glossy and chewy.", "Chill for 10 to 15 minutes if you like them firmer and cold, then serve the same day."]
+substitutions: ["Coconut yogurt or another thick dairy-free yogurt for Greek yogurt", "Maple syrup or agave for honey", "Strawberries, kiwi or pineapple for mango", "A few mini chocolate chips or a little crushed graham cracker in the filling for extra texture"]
+storage: {"fridge": "Up to 1 day in an airtight container, with the parcels not touching; the wrappers grow stickier over time.", "freezer": "Not recommended; rice paper turns hard and cloudy.", "bestFresh": true}
+nutrition: {"serving": "1 parcel", "calories": "115", "protein": "4 g", "carbs": "24 g", "fat": "1 g"}
+workingNutrition: {"calories": "115", "protein": "4 g", "carbs": "24 g", "fat": "1 g", "basis": "per parcel"}
+caloriesEstimated: false
+editorNote: "Ingredients and method follow the creator's recipe; soaking, resting and chilling times are our guidance."
+keywords: ["mango mochi", "rice paper mochi", "rice paper dessert", "mango yogurt", "no-bake dessert", "greek yogurt snack", "easy mango dessert", "rice paper parcels", "chewy dessert"]
 image: "/images/r0025-rice-paper-mango-yogurt-mochi.jpg"
 ---

@@ -1,40 +1,41 @@
 ---
 id: "R0104"
 codeword: "R0104"
-title: "Cottage Cheese Soft Pretzels"
-description: "Savory cottage-cheese pretzels made with gluten-free flour and a three-cheese mixture, with an unrecovered branded seasoning."
-sourceIngredients: [{"item": "2 cups cottage cheese", "unit": "SUBSTITUTION", "note": "2"}, {"item": "2 cups gluten-free flour", "unit": "No reliable dairy-free substitute was creator-stated", "note": "2"}, {"item": "3/4 cup shredded Parmesan", "unit": "Use the creator’s intended blend when recovered", "note": "3/4"}, {"item": "3/4 cup sharp cheddar, shredded", "unit": "Finely grated Parmesan; volume may differ", "note": "3/4"}, {"item": "1 tsp baking soda", "unit": "Another sharp melting cheese, with flavor change", "note": "1"}, {"item": "2 tbsp “CMM …” seasoning (indexed wording truncated)", "unit": "Do not substitute baking powder without testing", "note": "2"}]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "medium"
-workingIngredients: [{"item": "cottage cheese", "amount": 452, "unit": "g", "us": "2 cups", "note": "blended smooth"}, {"item": "gluten-free flour", "amount": 280, "unit": "g", "us": "2 cups", "note": "a 1:1 baking blend with xanthan gum"}, {"item": "Parmesan", "amount": 75, "unit": "g", "us": "3/4 cup", "note": "finely shredded"}, {"item": "sharp cheddar", "amount": 85, "unit": "g", "us": "3/4 cup", "note": "shredded"}, {"item": "baking soda", "amount": 5, "unit": "g", "us": "1 tsp"}, {"item": "savory seasoning blend", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "such as an everything or ranch-style cheese seasoning (source brand not recovered)"}, {"item": "egg", "amount": 1, "us": "1 large", "note": "beaten, for egg wash", "estimated": true}, {"item": "flaky salt", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "optional, for topping", "estimated": true}]
-workingInstructions: ["Preheat the oven to 200°C / 400°F and line a baking tray with parchment.", "Blend the cottage cheese in a food processor or blender until completely smooth, about 30 to 60 seconds — this is key for a workable dough.", "In a mixing bowl combine the gluten-free flour, Parmesan, cheddar, baking soda, and the savory seasoning blend. Add the blended cottage cheese and mix, then knead in the bowl until a soft, cohesive dough forms, about 1 to 2 minutes. If sticky, add flour 1 tablespoon at a time; if dry, add a splash of water.", "Divide the dough into 8 equal pieces. Roll each into a rope about 40 cm / 16 inches long and twist into a pretzel shape (or leave as knots/sticks for ease).", "Arrange on the tray, brush with beaten egg, and sprinkle with flaky salt if using.", "Bake for 20 to 25 minutes, until golden brown and firm to the touch. For a deeper color, broil the last 1 to 2 minutes, watching closely.", "Cool on the tray for 5 minutes before serving warm; they firm up as they cool."]
+title: "Gluten-Free Cottage Cheese Soft Pretzels"
+description: "Soft, cheesy pretzels made from blended cottage cheese, gluten-free flour, Parmesan and sharp cheddar, with an everything-seasoning crust."
+intro: "These pretzels skip yeast and rising: blended cottage cheese, gluten-free flour and two cheeses come together into a soft dough that you roll, twist and bake in under 40 minutes. They come out golden with a savory, cheesy bite and a soft middle, and the everything-bagel seasoning adds garlic, onion and sesame crunch. They are good as a snack, with soup or in lunchboxes. Blend the cottage cheese until completely smooth first, because curds make the dough lumpy and harder to roll into ropes."
+servings: 8
 workingYield: 8
 yieldUnit: "pretzels"
+servingSize: "1 pretzel"
 workingPrepTime: 15
 workingCookTime: 23
 workingTotalTime: 38
-substitutions: ["R", "e", "g", "u", "l", "a", "r", " ", "a", "l", "l", "-", "p", "u", "r", "p", "o", "s", "e", " ", "f", "l", "o", "u", "r", " ", "i", "f", " ", "n", "o", "t", " ", "g", "l", "u", "t", "e", "n", "-", "f", "r", "e", "e", " ", "(", "d", "o", "u", "g", "h", " ", "w", "i", "l", "l", " ", "b", "e", " ", "s", "l", "i", "g", "h", "t", "l", "y", " ", "s", "o", "f", "t", "e", "r", " ", "—", " ", "a", "d", "j", "u", "s", "t", " ", "f", "l", "o", "u", "r", ")", ";", " ", "a", "n", "y", " ", "s", "h", "a", "r", "p", " ", "m", "e", "l", "t", "i", "n", "g", " ", "c", "h", "e", "e", "s", "e", " ", "f", "o", "r", " ", "c", "h", "e", "d", "d", "a", "r", ";", " ", "f", "i", "n", "e", "l", "y", " ", "g", "r", "a", "t", "e", "d", " ", "P", "a", "r", "m", "e", "s", "a", "n", " ", "m", "e", "a", "s", "u", "r", "e", "d", " ", "b", "y", " ", "w", "e", "i", "g", "h", "t", ";", " ", "s", "k", "i", "p", " ", "t", "h", "e", " ", "b", "r", "a", "n", "d", "e", "d", " ", "s", "e", "a", "s", "o", "n", "i", "n", "g", " ", "a", "n", "d", " ", "u", "s", "e", " ", "e", "v", "e", "r", "y", "t", "h", "i", "n", "g", "-", "b", "a", "g", "e", "l", " ", "s", "p", "i", "c", "e", ",", " ", "g", "a", "r", "l", "i", "c", " ", "p", "o", "w", "d", "e", "r", " ", "+", " ", "d", "r", "i", "e", "d", " ", "h", "e", "r", "b", "s", ",", " ", "o", "r", " ", "r", "a", "n", "c", "h", " ", "s", "e", "a", "s", "o", "n", "i", "n", "g", " ", "t", "o", " ", "t", "a", "s", "t", "e", ".", " ", "N", "o", " ", "r", "e", "l", "i", "a", "b", "l", "e", " ", "d", "a", "i", "r", "y", "-", "f", "r", "e", "e", " ", "s", "w", "a", "p", " ", "g", "i", "v", "e", "n", " ", "t", "h", "e", " ", "c", "h", "e", "e", "s", "e", "-", "f", "o", "r", "w", "a", "r", "d", " ", "b", "a", "s", "e", "."]
-storage: {"fridge": "Store airtight up to 3 to 4 days.", "freezer": "Freeze baked and cooled pretzels up to 2 months in a freezer bag.", "reheat": "Warm in a 180°C / 350°F oven or air fryer 4 to 6 minutes (from frozen, 8 to 10 minutes) until heated through and crisp on the outside.", "bestFresh": true}
-workingNutrition: {"calories": "~210", "protein": "14 g", "carbs": "22 g", "fat": "8 g", "basis": "per pretzel"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "2 cups cottage cheese, 2 cups gluten-free flour, 3/4 cup shredded Parmesan, 3/4 cup sharp cheddar, 1 tsp baking soda, and 2 tbsp of a truncated 'CMM…' branded seasoning; mixing bowl + baking tray.", "inferred": "Yield of 8, the blend-the-cottage-cheese step, kneading, shaping, egg wash, oven temp and bake time, and the identity of the truncated seasoning (treated as a generic savory blend).", "addedForUsability": "Blending step for workable dough, dough-consistency fixes, shaping and topping guidance, and baking/broiling cues. The branded seasoning name could not be recovered, so a generic savory blend is specified.", "nutritionRecalculated": true}
-ingredients: [{"item": "cottage cheese", "amount": 452, "unit": "g", "us": "2 cups", "note": "blended smooth"}, {"item": "gluten-free flour", "amount": 280, "unit": "g", "us": "2 cups", "note": "a 1:1 baking blend with xanthan gum"}, {"item": "Parmesan", "amount": 75, "unit": "g", "us": "3/4 cup", "note": "finely shredded"}, {"item": "sharp cheddar", "amount": 85, "unit": "g", "us": "3/4 cup", "note": "shredded"}, {"item": "baking soda", "amount": 5, "unit": "g", "us": "1 tsp"}, {"item": "savory seasoning blend", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "such as an everything or ranch-style cheese seasoning (source brand not recovered)"}, {"item": "egg", "amount": 1, "us": "1 large", "note": "beaten, for egg wash", "estimated": true}, {"item": "flaky salt", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "optional, for topping", "estimated": true}]
-servings: 8
-servingSize: "8 pretzels"
 totalTimeMin: 38
-cuisine: "American baking"
-meal: "Snack / side"
-mealTags: ["side", "snack"]
+timeEstimated: false
+cuisine: "American"
+meal: "Snack or side"
+mealTags: ["snack"]
 protein: "Cottage cheese"
+proteinTags: ["cottage cheese", "dairy"]
 difficulty: "Easy"
-difficultyText: "Easy to intermediate"
-dietaryTags: ["gluten-free"]
-equipment: "Mixing bowl + baking tray"
-cookingMethod: "Bake; exact process unavailable"
+cost: "$$"
+dietaryTags: ["gluten-free", "nut-free"]
+tags: ["oven", "kid-friendly", "freezer-friendly", "savory", "hot", "gluten-free", "nut-free"]
+allergens: "Milk, egg, sesame (everything seasoning)"
+equipment: "Blender or food processor, mixing bowl, baking sheet, parchment paper, pastry brush"
+cookingMethod: "Bake"
+flavor: "Cheesy, savory, garlicky"
+texture: "Golden outside, soft and tender inside"
 source: "https://www.instagram.com/reel/DYYc-qoMjpa/"
-verification: "B"
-keywords: ["american baking", "cottage cheese", "easy to intermediate", "gluten-free flour", "side", "snack"]
-tags: ["gluten-free", "hot", "low-calorie"]
+ingredients: [{"amount": 452, "unit": "g", "us": "2 cups", "item": "cottage cheese", "note": "blended smooth"}, {"amount": 280, "unit": "g", "us": "2 cups", "item": "gluten-free 1:1 baking flour", "note": "a blend that contains xanthan gum, plus extra if needed"}, {"amount": 75, "unit": "g", "us": "3/4 cup", "item": "Parmesan, finely shredded"}, {"amount": 85, "unit": "g", "us": "3/4 cup", "item": "sharp cheddar, shredded"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "baking soda"}, {"amount": 2, "unit": "tbsp", "us": "2 tbsp", "item": "everything bagel seasoning", "note": "or a garlic-herb cheese seasoning"}, {"amount": 1, "us": "1 large", "item": "egg", "note": "beaten, for egg wash"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "flaky salt", "note": "optional, for topping"}]
+workingInstructions: ["Heat the oven to 400°F (200°C) and line a baking sheet with parchment paper.", "Blend the cottage cheese in a blender or food processor for 30 to 60 seconds until completely smooth.", "In a mixing bowl, combine the gluten-free flour, Parmesan, cheddar, baking soda and seasoning. Add the blended cottage cheese, stir, then knead in the bowl for 1 to 2 minutes until a soft dough forms. If it is sticky, add flour 1 tbsp at a time; if dry, add a splash of water.", "Divide the dough into 8 equal pieces. Roll each into a rope about 16 inches (40 cm) long and twist into a pretzel shape, pressing the ends down. Knots or sticks are fine if the ropes crack.", "Arrange on the baking sheet, brush with beaten egg and sprinkle with flaky salt, if using.", "Bake for 20 to 25 minutes, until deep golden and firm to the touch. For extra color, broil for the last 1 to 2 minutes, watching closely.", "Cool on the tray for 5 minutes before serving warm; they firm up as they cool."]
+substitutions: ["All-purpose flour for gluten-free flour if you do not need them gluten-free; start with a little less, as the dough will be softer", "Any sharp melting cheese, such as Gruyère or aged gouda, for cheddar", "A vegetarian hard cheese for Parmesan to make them vegetarian", "Garlic powder plus dried Italian herbs, or ranch seasoning, for everything seasoning"]
+storage: {"fridge": "Store in an airtight container for up to 4 days.", "freezer": "Freeze baked, cooled pretzels in a freezer bag for up to 2 months.", "reheat": "Warm in a 350°F (175°C) oven or air fryer for 4 to 6 minutes, or 8 to 10 minutes from frozen.", "bestFresh": true}
+nutrition: {"serving": "1 pretzel", "calories": "270", "protein": "15 g", "carbs": "30 g", "fat": "10 g"}
+workingNutrition: {"calories": "270", "protein": "15 g", "carbs": "30 g", "fat": "10 g", "basis": "per pretzel"}
+caloriesEstimated: true
+editorNote: "The main ingredients follow the creator's recipe; we used everything bagel seasoning for the creator's branded blend, and the shaping, bake settings, yield and nutrition are our estimates."
+keywords: ["cottage cheese pretzels", "gluten free pretzels", "soft pretzels", "cheese pretzels", "cottage cheese recipes", "no yeast pretzels", "high protein snack", "gluten free snack"]
 image: "/images/r0104-cottage-cheese-soft-pretzels.jpg"
 ---

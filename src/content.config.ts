@@ -61,6 +61,11 @@ const recipes = defineCollection({
     codeword: z.string().optional(), // set to the ID; the searchable handle
     title: z.string().min(1),
     description: z.string().optional(),
+    intro: z.string().optional(), // 2-4 sentences of original writing shown above the recipe
+    timeEstimated: z.boolean().optional(), // true when any time is our estimate
+    caloriesEstimated: z.boolean().optional(), // true when calories are our estimate
+    nutritionNote: z.string().optional(), // explains a gap between a creator claim and our estimate
+    editorNote: z.string().optional(), // one sentence for readers on what we estimated
 
     // --- Practical ---
     servings: z.number().optional(),

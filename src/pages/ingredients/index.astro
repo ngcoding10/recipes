@@ -39,19 +39,18 @@ const zero = items.filter((i) => i.score === 0).length;
     <h1 class="page-head__title">What's <em>in</em> the label.</h1>
     <p class="page-head__lede">
       {items.length} additives and questionable ingredients found across {stats.products.toLocaleString()} US food labels, with
-      regulatory status, sources and how often each one appears. Scores match the Scan page: 0 means any cancer link.
+      regulatory status, how often each one appears, and the FDA, EFSA, IARC or WHO source behind its rating. Ratings match the label checker.
     </p>
     <div class="db-links">
-      <span><strong>{zero}</strong> score 0</span>
-      <a href={`${base}/products/`}>Look up a product</a>
+            <a href={`${base}/products/`}>Look up a product</a>
       <a href={`${base}/scan/`}>Scan a label</a>
     </div>
   </section>
   <div class="container container--narrow tools">
     <IngredientList client:load items={items} base={base} />
     <p class="tools__hint">
-      A score of 0 means a cancer link exists somewhere in the evidence, not that the amount in a food is dangerous.
-      Ingredients the scanner has no entry for are listed without a score. Informational, not medical advice.
+      A 0 means IARC, a regulator or a published study has raised a cancer-related concern about the ingredient in general,
+      not that the amount in a food is unsafe. Ingredients the checker has no entry for are listed without a rating. General information, not medical advice.
     </p>
   </div>
 </Base>

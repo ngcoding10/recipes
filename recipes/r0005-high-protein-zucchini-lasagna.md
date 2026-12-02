@@ -2,49 +2,40 @@
 id: "R0005"
 codeword: "R0005"
 title: "High-Protein Zucchini Lasagna"
-description: "A noodle-free lasagna layered with zucchini, seasoned meat, marinara, cottage cheese and mozzarella."
-sourceIngredients: [{"item": "2 medium zucchini, sliced lengthwise"}, {"item": "1 lb ground beef or turkey"}, {"item": "2 cups marinara sauce"}, {"item": "1.5 cups shredded mozzarella"}, {"item": "1 cup cottage cheese"}]
-sourceInstructions: ["Preheat the oven to 375°F (190°C). Brown the meat and combine with marinara.", "Layer zucchini, meat sauce, cottage cheese and mozzarella in a baking dish. Repeat for a second layer.", "Bake for about 30 minutes, until bubbling and the zucchini is tender.", "Rest briefly before slicing so the layers hold together."]
-editorialCompletionStatus: "editorially-completed"
-provenance: "Editorially completed"
-confidenceLevel: "high"
-workingIngredients: [{"item": "zucchini, sliced lengthwise into thin planks", "amount": 2, "us": "2 medium"}, {"item": "lean ground beef or turkey", "amount": 450, "unit": "g", "us": "1 lb"}, {"item": "marinara sauce", "amount": 480, "unit": "ml", "us": "2 cups"}, {"item": "shredded mozzarella", "amount": 170, "unit": "g", "us": "1.5 cups"}, {"item": "cottage cheese", "amount": 225, "unit": "g", "us": "1 cup"}, {"item": "olive oil", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "for browning", "estimated": true}, {"item": "garlic, minced", "amount": 2, "unit": "clove", "us": "2 cloves", "estimated": true}, {"item": "Italian seasoning", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "salt", "amount": 0.5, "unit": "tsp", "us": "1/2 tsp", "note": "adjust to taste", "estimated": true}, {"item": "black pepper", "amount": 0.25, "unit": "tsp", "us": "1/4 tsp", "estimated": true}]
-workingInstructions: ["Preheat the oven to 375°F (190°C). Slice the zucchini into thin lengthwise planks, lay on paper towels, salt lightly, and let sit 10 minutes; blot dry to remove excess moisture.", "Heat the olive oil in a skillet over medium-high. Brown the ground meat 6-8 minutes, breaking it up, until no pink remains and it reaches 160°F (71°C). Add garlic, Italian seasoning, salt and pepper, then stir in the marinara and simmer 3-4 minutes.", "In a 9x9 inch (23 cm) baking dish, spread a thin layer of meat sauce. Layer zucchini planks, half the remaining meat sauce, half the cottage cheese, and a third of the mozzarella. Repeat for a second layer, finishing with the remaining mozzarella on top.", "Bake uncovered 30-35 minutes, until bubbling and the zucchini is tender and the top is golden.", "Rest 10 minutes before slicing so the layers set and hold together."]
+description: "A noodle-free lasagna layered with zucchini planks, meat sauce, cottage cheese and melted mozzarella."
+intro: "Thin planks of zucchini stand in for pasta sheets in this lasagna, layered with a garlicky meat sauce, creamy cottage cheese and plenty of mozzarella. It tastes like the classic but feels lighter, and it reheats well, so it is ideal for a family dinner with leftovers for lunch. The key step is salting and blotting the zucchini before layering; it draws out water so the finished dish slices neatly instead of pooling in the pan. Resting it for ten minutes also helps the layers set."
+servings: 4
 workingYield: 4
 yieldUnit: "servings"
+servingSize: "1/4 of the dish"
 workingPrepTime: 20
-workingCookTime: 35
-workingTotalTime: 55
-substitutions: ["Ricotta for cottage cheese", "Ground chicken for beef/turkey", " Dairy-free mozzarella and blended tofu for a dairy-free version", "Eggplant planks in place of zucchini"]
-storage: {"fridge": "Up to 4 days airtight", "freezer": "Up to 2 months; wrap portions well", "reheat": "Microwave a portion 2-3 minutes or oven at 350°F (175°C) for 15-20 minutes until hot (165°F/74°C)", "bestFresh": false}
-workingNutrition: {"calories": "~430", "protein": "43 g", "carbs": "19 g", "fat": "22 g", "basis": "per serving"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-editorialNotes: {"fromSource": "Core ingredients with quantities, oven at 375°F, layer/repeat/bake ~30 min, and rest before slicing.", "inferred": "Aromatics and seasoning for the meat sauce, dish size, and a salt-and-blot step for the zucchini.", "addedForUsability": "Browning time, safe internal temps, moisture-control tip, and defined layering order.", "nutritionRecalculated": true}
-ingredients: [{"item": "zucchini, sliced lengthwise into thin planks", "amount": 2, "us": "2 medium"}, {"item": "lean ground beef or turkey", "amount": 450, "unit": "g", "us": "1 lb"}, {"item": "marinara sauce", "amount": 480, "unit": "ml", "us": "2 cups"}, {"item": "shredded mozzarella", "amount": 170, "unit": "g", "us": "1.5 cups"}, {"item": "cottage cheese", "amount": 225, "unit": "g", "us": "1 cup"}, {"item": "olive oil", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "for browning", "estimated": true}, {"item": "garlic, minced", "amount": 2, "unit": "clove", "us": "2 cloves", "estimated": true}, {"item": "Italian seasoning", "amount": 1, "unit": "tsp", "us": "1 tsp", "estimated": true}, {"item": "salt", "amount": 0.5, "unit": "tsp", "us": "1/2 tsp", "note": "adjust to taste", "estimated": true}, {"item": "black pepper", "amount": 0.25, "unit": "tsp", "us": "1/4 tsp", "estimated": true}]
-servings: 4
-totalTimeMin: 55
-totalTimeText: "About 50 min"
+workingCookTime: 45
+workingTotalTime: 75
+totalTimeMin: 75
+timeEstimated: true
 cuisine: "Italian-inspired"
 meal: "Dinner"
 mealTags: ["dinner"]
 protein: "Ground beef or turkey"
-proteinTags: ["beef", "turkey"]
+proteinTags: ["beef", "turkey", "cottage cheese", "dairy"]
 difficulty: "Easy"
-difficultyText: "Easy"
 cost: "$$"
-dietary: "High-protein; gluten-free if sauce is GF"
-dietaryTags: ["high-protein", "gluten-free"]
+dietaryTags: ["high-protein", "low-carb", "nut-free"]
+tags: ["oven", "stovetop", "meal-prep", "freezer-friendly", "savory", "creamy", "hot", "high-protein", "low-carb", "nut-free"]
 allergens: "Dairy"
-equipment: "Skillet + baking dish"
-cookingMethod: "Bake"
+equipment: "Large skillet, 9 x 9 inch (23 cm) baking dish, paper towels"
+cookingMethod: "Brown on the stovetop, then bake"
 flavor: "Tomato, savory, cheesy"
 texture: "Saucy, cheesy, tender"
-mealPrep: "Excellent"
-freezer: "Yes"
 source: "https://www.instagram.com/reel/DT8NQYAgPJs/"
-verification: "A"
-nutrition: {"serving": "1/4 pan", "calories": "About 430", "protein": "About 43 g", "carbs": "About 19 g", "fat": "About 22 g", "fiber": "About 5 g", "sugar": "Not calculated", "sodium": "Not calculated"}
-keywords: ["cheesy", "cottage cheese", "dinner", "easy", "family dinner", "freezer friendly", "gluten free", "ground beef", "ground beef or turkey", "ground turkey", "high protein", "high-protein", "italian-inspired", "meal prep", "mozzarella", "saucy", "savory", "tender", "tomato", "zucchini lasagna"]
-tags: ["freezer-friendly", "gluten-free", "high-protein", "hot", "meal-prep"]
+ingredients: [{"amount": 2, "us": "2 medium", "item": "zucchini, sliced lengthwise into thin planks", "note": "about 400 g"}, {"amount": 450, "unit": "g", "us": "1 lb", "item": "lean ground beef or ground turkey"}, {"amount": 480, "unit": "ml", "us": "2 cups", "item": "marinara sauce"}, {"amount": 170, "unit": "g", "us": "1 1/2 cups", "item": "shredded mozzarella", "note": "divided"}, {"amount": 225, "unit": "g", "us": "1 cup", "item": "cottage cheese"}, {"amount": 1, "unit": "tbsp", "us": "1 tbsp", "item": "olive oil"}, {"amount": 2, "unit": "clove", "us": "2 cloves", "item": "garlic, minced"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "Italian seasoning"}, {"amount": 0.5, "unit": "tsp", "us": "1/2 tsp", "item": "salt", "note": "plus a pinch for the zucchini"}, {"amount": 0.25, "unit": "tsp", "us": "1/4 tsp", "item": "black pepper"}]
+workingInstructions: ["Preheat the oven to 375°F (190°C). Lay the zucchini planks on paper towels, sprinkle lightly with salt and leave for 10 minutes, then blot dry.", "Heat the olive oil in a large skillet over medium-high heat. Brown the meat for 6 to 8 minutes, breaking it up, until no pink remains and it reaches 160°F (71°C) for beef or 165°F (74°C) for turkey.", "Stir in the garlic, Italian seasoning, salt and pepper and cook for 1 minute. Add the marinara and simmer for 3 to 4 minutes.", "Spread a thin layer of meat sauce in a 9 x 9 inch (23 cm) baking dish. Add a layer of zucchini, half the remaining sauce, half the cottage cheese and a third of the mozzarella.", "Repeat with another layer of zucchini, the rest of the sauce and cottage cheese, then top with the remaining mozzarella.", "Bake uncovered for 30 to 35 minutes, until the sauce is bubbling, the zucchini is tender when pierced with a knife and the cheese is golden.", "Let the lasagna rest for 10 minutes before slicing so the layers hold together."]
+substitutions: ["Ricotta for cottage cheese", "Ground chicken for beef or turkey", "Eggplant planks in place of zucchini", "Use a marinara labeled gluten-free if you need the dish to be gluten-free"]
+storage: {"fridge": "Up to 4 days in an airtight container.", "freezer": "Wrap portions well and freeze for up to 2 months.", "reheat": "Microwave a portion for 2 to 3 minutes, or bake at 350°F (175°C) for 15 to 20 minutes, until hot through (165°F/74°C).", "bestFresh": false}
+nutrition: {"serving": "1/4 of the dish", "calories": "480", "protein": "40 g", "carbs": "16 g", "fat": "28 g"}
+workingNutrition: {"calories": "480", "protein": "40 g", "carbs": "16 g", "fat": "28 g", "basis": "per serving"}
+caloriesEstimated: true
+editorNote: "The main ingredients, oven temperature and bake time follow the creator's recipe; the seasonings, extra steps and nutrition are our estimates."
+keywords: ["zucchini lasagna", "noodle-free lasagna", "low carb lasagna", "cottage cheese lasagna", "high protein lasagna", "ground beef zucchini", "ground turkey lasagna", "family dinner", "meal prep dinner"]
 image: "/images/r0005-high-protein-zucchini-lasagna.jpg"
 ---

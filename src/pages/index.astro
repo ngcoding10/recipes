@@ -3,21 +3,199 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import RecipeLibrary from '../components/RecipeLibrary.tsx';
 import { toRecipeData } from '../lib/collection';
+import { demoAnalysis } from '../lib/home-demo';
 import '../styles/library.css';
+import '../styles/home.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entries = await getCollection('recipes');
 const recipes = entries.map((e) => toRecipeData(e, base));
+const n = recipes.length;
+
+// The hero's recipe card is a real recipe from the library (a quick, photographed main).
+const feature = recipes.find((r) => r.id === 'R0001') ?? recipes.find((r) => r.image) ?? recipes[0];
+const featureCal = feature.nutrition?.calories?.replace(/[^\d]/g, '');
+const featureTime = feature.totalTimeMin;
+
+// The hero's label check and the close-up below both come from running the real checker at build time.
+const demo = demoAnalysis();
+const zoom = demo.flagged.find((r) => r.sources.length > 0 && r.band !== 'low') ?? demo.flagged[0];
+const BAND: Record<string, string> = { low: 'Low concern', limited: 'Limited concern', moderate: 'Moderate concern', higher: 'Higher concern' };
+const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 ---
 
-<Base title="The Pantry — recipes, a new-recipe maker and a label scanner" description="91 recipes searchable by ingredient or codeword, a tool that writes new recipes from what you have, and a scanner that scores every ingredient on a label.">
-  <section class="page-head container">
-    <p class="page-head__eyebrow">The Pantry</p>
-    <h1 class="page-head__title">Recipes <em>by codeword</em>.</h1>
-    <p class="page-head__lede">{recipes.length} recipes, searchable by ingredient, codeword or tag. Pick a meal, add a keyword, and cook.</p>
+<Base title="The Pantry — recipes, a new-recipe maker and a label scanner" description={`${n} recipes searchable by ingredient, with cook times and calories per serving, and a label checker that explains every ingredient with its source.`}>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="kicker hero__kicker">Free recipes · Food label checker</p>
+        <h1 class="hero__title" id="hero-title">Cook easy recipes. Check any <span class="hl">food&nbsp;label</span>.</h1>
+        <p class="hero__lede">
+          {n} home recipes with step-by-step methods, cook times and calories per serving. Paste or photograph an
+          ingredient list and each ingredient is explained, with a link to the FDA, EFSA or WHO source behind its rating.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary hero__cta" href="#recipes">Browse {n} recipes
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="hero__second" href={`${base}/scan/`}>or check a label</a>
+        </div>
+      </div>
+
+      <!-- A small kitchen scene in three layers: tiled wall (far), the counter and a recipe card standing on it (mid),
+           and a label-check slip with a sprig of rosemary in front (close). Light comes from the top left. -->
+      <div class="scene">
+        <div class="scene__wall" aria-hidden="true"></div>
+        <div class="scene__window" aria-hidden="true"></div>
+        <div class="scene__counter" aria-hidden="true"><span class="scene__counter-top"></span><span class="scene__counter-edge"></span></div>
+
+        <a class="scene__card" href={`${base}/${feature.slug}/`}>
+          {feature.image && <img src={feature.image.replace('/images/', '/images/thumb/')} alt={feature.title} width="480" height="480" fetchpriority="high" />}
+          <span class="scene__card-body">
+            <span class="scene__card-kicker">Tonight</span>
+            <span class="scene__card-title">{feature.title}</span>
+            <span class="scene__card-meta">{featureTime ? `${featureTime} min` : ''}{featureTime && featureCal ? ' · ' : ''}{featureCal ? `~${featureCal} kcal per serving` : ''}</span>
+          </span>
+        </a>
+        <span class="scene__card-stand" aria-hidden="true"></span>
+
+        <figure class="ticket scene__ticket">
+          <figcaption class="ticket__head">
+            <span class="ticket__kicker">Label check</span>
+            <span class="ticket__product">{demo.product}</span>
+          </figcaption>
+          <div class="ticket__score">
+            <span class={`ticket__num ticket__num--${demo.gradeKey}`}>{demo.score}</span>
+            <span class="ticket__grade">{demo.grade}<br /><small>{demo.total} ingredients read</small></span>
+          </div>
+          <ul class="ticket__rows">
+            {demo.flagged.slice(0, 3).map((r) => (
+              <li class="ticket__row">
+                <span class={`ticket__dot band--${r.band}`} aria-hidden="true"></span>
+                <span class="ticket__name">{r.label}</span>
+                <span class="ticket__src">{r.sources[0]?.org ?? ''}</span>
+                <span class="ticket__val">{r.score}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="ticket__foot">Every rating links to its source.</p>
+        </figure>
+
+        <svg class="scene__herb" viewBox="0 0 220 120" aria-hidden="true">
+          <path d="M8 104 C 60 90, 120 64, 212 18" fill="none" stroke="oklch(40% 0.06 130)" stroke-width="3.2" stroke-linecap="round" />
+          <g fill="oklch(50% 0.09 140)">
+            <ellipse cx="40" cy="88" rx="16" ry="5" transform="rotate(-48 40 88)" /><ellipse cx="52" cy="102" rx="16" ry="5" transform="rotate(22 52 102)" />
+            <ellipse cx="74" cy="76" rx="17" ry="5" transform="rotate(-52 74 76)" /><ellipse cx="88" cy="90" rx="17" ry="5" transform="rotate(16 88 90)" />
+            <ellipse cx="108" cy="62" rx="17" ry="5" transform="rotate(-56 108 62)" /><ellipse cx="124" cy="74" rx="17" ry="5" transform="rotate(12 124 74)" />
+            <ellipse cx="142" cy="48" rx="16" ry="5" transform="rotate(-60 142 48)" /><ellipse cx="158" cy="58" rx="16" ry="5" transform="rotate(8 158 58)" />
+            <ellipse cx="176" cy="34" rx="14" ry="4.5" transform="rotate(-62 176 34)" /><ellipse cx="190" cy="40" rx="14" ry="4.5" transform="rotate(4 190 40)" />
+          </g>
+          <g fill="oklch(70% 0.08 130)" opacity=".55">
+            <ellipse cx="38" cy="86" rx="12" ry="1.6" transform="rotate(-48 38 86)" /><ellipse cx="72" cy="74" rx="12" ry="1.6" transform="rotate(-52 72 74)" />
+            <ellipse cx="106" cy="60" rx="12" ry="1.6" transform="rotate(-56 106 60)" /><ellipse cx="140" cy="46" rx="11" ry="1.6" transform="rotate(-60 140 46)" />
+          </g>
+        </svg>
+      </div>
+    </div>
   </section>
 
-  <div class="container">
+  <aside class="ad-slot container" data-ad-slot="home-top" aria-label="Advertisement"></aside>
+
+  <!-- ============================ LIBRARY ============================ -->
+  <section class="home-section container" id="recipes" aria-labelledby="recipes-title">
+    <div class="section-head">
+      <h2 class="section-head__title" id="recipes-title">All {n} recipes</h2>
+      <p class="section-head__lede">Search by ingredient (try <em>salmon</em> or <em>cottage cheese</em>), pick a meal, or filter by time and diet. Every recipe has its own page with quantities, a step-by-step method and nutrition per serving.</p>
+    </div>
     <RecipeLibrary client:load recipes={recipes} base={base} />
-  </div>
+  </section>
+
+  <!-- ============================ HOW IT WORKS ============================ -->
+  <section class="home-section how" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">How the label checker works</p>
+        <h2 class="section-head__title" id="how-title">Every ingredient gets a plain rating and the source behind it.</h2>
+      </div>
+
+      <ol class="how__steps" data-reveal>
+        <li><span class="how__n">1</span><h3>Give it the label</h3><p>Photograph the ingredients panel or paste the text. Text recognition runs in your browser, so the photo never leaves your phone.</p></li>
+        <li><span class="how__n">2</span><h3>Each ingredient is matched</h3><p>The list is split into ingredients and matched against about 27,000 names, spellings and E-numbers, so “E330”, “citric acid” and “acide citrique” are the same thing.</p></li>
+        <li><span class="how__n">3</span><h3>You see why, and who says so</h3><p>Each match gets a rating from 0 to 100 with a one-line reason and a link to the regulator or study it is based on: FDA, EFSA, WHO, IARC or the EU additive register.</p></li>
+      </ol>
+
+      {zoom && (
+        <figure class="zoom" data-reveal>
+          <div class="zoom__stage">
+            <div class="zoom__row">
+              <span class={`zoom__score band--${zoom.band}`}><b>{zoom.score}</b><small>/100</small></span>
+              <div class="zoom__body">
+                <p class="zoom__name">{zoom.label} <span class="zoom__raw">read as “{zoom.raw}”</span></p>
+                <p class="zoom__band">{BAND[zoom.band]}</p>
+                <p class="zoom__why">{cap(zoom.why)}</p>
+                <p class="zoom__src">Source:{' '}
+                  {zoom.sources.slice(0, 2).map((s, i) => (<>{i > 0 && ' · '}<a href={s.url} rel="noopener noreferrer" target="_blank">{s.org}: {s.title}</a></>))}
+                </p>
+              </div>
+            </div>
+            <span class="zoom__pin zoom__pin--1" aria-hidden="true">1</span>
+            <span class="zoom__pin zoom__pin--2" aria-hidden="true">2</span>
+            <span class="zoom__pin zoom__pin--3" aria-hidden="true">3</span>
+          </div>
+          <figcaption class="zoom__notes">
+            <p class="kicker">One row, up close</p>
+            <p>This is a real result from the checker, for the {demo.product.toLowerCase()} label in the picture above.</p>
+            <ol>
+              <li><strong>The rating.</strong> 0 to 100, higher is better. 75 and up is low concern; under 25 is higher concern.</li>
+              <li><strong>The reason.</strong> One plain sentence, so you can decide for yourself whether it matters to you.</li>
+              <li><strong>The source.</strong> The regulator or study the rating rests on. Ingredients we could not source are shown without a number.</li>
+            </ol>
+            <a class="btn btn--outline btn--sm" href={`${base}/scan/`}>Try it on a label</a>
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <aside class="ad-slot container" data-ad-slot="home-mid" aria-label="Advertisement"></aside>
+
+  <!-- ============================ ABOUT + FAQ ============================ -->
+  <section class="home-section container about" aria-labelledby="about-title">
+    <div class="about__intro" data-reveal>
+      <p class="kicker">About The Pantry</p>
+      <h2 class="section-head__title" id="about-title">A small recipe site, written up properly.</h2>
+      <p>The Pantry started as a personal list of recipes saved from home-cooking videos. Short videos are fun to watch and hard to cook from: quantities flash by, oven temperatures go unsaid and nobody tells you how long to rest the meat. So every recipe here is written out in full, with quantities in grams and cups, oven temperatures in °F and °C, safe cooking temperatures for meat, fish and eggs, storage advice and calories per serving.</p>
+      <p>Where the original video gave a number, we use it. Where it didn't, we estimated it from standard recipes for the same dish and say so on the page. Each recipe links back to the creator who inspired it.</p>
+      <p>The label checker came next, to answer the question we kept asking in the supermarket: <em>what is that ingredient, and should I care?</em></p>
+    </div>
+
+    <div class="faq" id="faq" data-reveal>
+      <h2 class="faq__title">Questions</h2>
+      <details>
+        <summary>Is The Pantry free?</summary>
+        <p>Yes. Recipes, the label checker, product search and the ingredient database are free, and you do not need an account for any of them.</p>
+      </details>
+      <details>
+        <summary>How are calories and cook times worked out?</summary>
+        <p>Calories are per serving and calculated from the ingredient list using standard nutrition values (USDA FoodData Central figures). Cook times come from the original recipe when it gave them. When a number is our estimate, the recipe page says “estimated” next to it.</p>
+      </details>
+      <details>
+        <summary>How does the label checker rate an ingredient?</summary>
+        <p>Each ingredient is rated from 0 to 100 using published evaluations: IARC cancer classifications, EFSA and FDA safety reviews, EU additive rules and WHO guidelines on sugar and sweeteners. The rating, a one-line reason and the source link are shown together. Ingredients without a source we can point to are listed without a number. The full rulebook is on the <a href={`${base}/ingredients/`}>ingredient database</a> page.</p>
+      </details>
+      <details>
+        <summary>Does a low rating mean a food is unsafe?</summary>
+        <p>No. Everything sold in the US and EU has been approved for sale. A rating summarises what regulators and researchers have said about an ingredient in general; it says nothing about the amount in one serving or about your own health. For medical or dietary advice, talk to a doctor or registered dietitian.</p>
+      </details>
+      <details>
+        <summary>Do you keep my label photos?</summary>
+        <p>No. Reading the text from a photo happens in your browser. The photo is not uploaded and the site does not store it.</p>
+      </details>
+      <details>
+        <summary>I found a mistake. How do I tell you?</summary>
+        <p>Please <a href="https://github.com/ngcoding10/recipes/issues">open an issue</a> with the page and what looks wrong. Corrections to recipes and ingredient sources are very welcome.</p>
+      </details>
+    </div>
+  </section>
 </Base>

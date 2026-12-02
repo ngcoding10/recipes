@@ -547,5 +547,5 @@ for (const a of ADDITIVES) {
 }
 
 export const RISK_LABEL: Record<number, string> = { 0: 'Low concern', 1: 'Limited concern', 2: 'Moderate concern', 3: 'High concern' };
-export const CARC_LABEL: Record<CarcLevel, string> = { classified: 'Classified carcinogen', linked: 'Cancer link (weaker evidence)' };
+export const CARC_LABEL: Record<CarcLevel, string> = { classified: 'Classified by IARC or a regulator', linked: 'Limited evidence' };
 export const YUKA_LABEL: Record<Yuka, string> = { red: 'Yuka: high risk', orange: 'Yuka: moderate risk', yellow: 'Yuka: low risk', green: 'Yuka: risk-free' };

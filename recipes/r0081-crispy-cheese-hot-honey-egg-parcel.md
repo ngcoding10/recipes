@@ -1,40 +1,41 @@
 ---
 id: "R0081"
 codeword: "R0081"
-title: "Crispy Cheese & Hot-Honey Egg Parcel"
-description: "A fried egg cooked inside a crisp ring of grated cheese and finished with hot honey."
-sourceIngredients: [{"item": "Grated meltable cheese", "amount": 30, "unit": "g", "note": "Grated"}, {"item": "Egg", "amount": 1, "unit": "large", "note": "Whole"}, {"item": "Hot honey", "note": "Drizzle"}]
-sourceInstructions: ["Add 30 g grated cheese to a skillet, leaving a gap in the center.", "Crack one large egg into the gap and drizzle with hot honey.", "Cook over medium heat until the cheese is golden and beginning to crisp.", "The exact folding or parcel-shaping finish was not visible in public indexing; follow the reel for that final action."]
-provenance: "Creator-stated"
-editorialCompletionStatus: "original"
-confidenceLevel: "high"
-storage: {"fridge": "Refrigerate leftovers in an airtight container, typically 3–4 days."}
-ingredients: [{"item": "Grated meltable cheese", "amount": 30, "unit": "g", "note": "Grated"}, {"item": "Egg", "amount": 1, "unit": "large", "note": "Whole"}, {"item": "Hot honey", "note": "Drizzle"}]
+title: "Crispy Cheese and Hot Honey Egg Parcel"
+description: "A fried egg set inside a lacy, golden ring of crisp cheese, folded into a little parcel and finished with a drizzle of hot honey."
+intro: "This one-pan breakfast gives you a soft, runny-centered egg wrapped in a ring of cheese that fries into a crunchy, savory crust. A small drizzle of hot honey brings sweetness and a gentle kick that plays well against the salty cheese. It takes about five minutes, so it suits busy mornings or a quick snack. Use a nonstick pan and resist moving the cheese until the edges turn deep golden; once it is crisp it releases easily and folds without tearing."
 servings: 1
-servingSize: "1 parcel (inferred)"
+workingYield: 1
+yieldUnit: "servings"
+servingSize: "1 egg parcel"
+workingPrepTime: 2
+workingCookTime: 5
+workingTotalTime: 7
+totalTimeMin: 7
+timeEstimated: true
 cuisine: "Contemporary"
-meal: "Breakfast / snack"
+meal: "Breakfast or snack"
 mealTags: ["breakfast", "snack"]
 protein: "Egg"
-proteinTags: ["egg"]
+proteinTags: ["egg", "dairy"]
 difficulty: "Easy"
-difficultyText: "Easy (inferred)"
 cost: "$"
-dietary: "Vegetarian (inferred)"
-dietaryTags: ["vegetarian"]
+dietaryTags: ["vegetarian", "gluten-free", "nut-free", "low-carb", "low-calorie"]
+tags: ["stovetop", "quick", "budget", "sweet", "savory", "spicy", "crispy", "hot", "vegetarian", "gluten-free", "nut-free", "low-carb", "low-calorie"]
 allergens: "Egg, milk"
-equipment: "Nonstick skillet and spatula (inferred)"
-cookingMethod: "Stovetop pan-fry"
+equipment: "Small nonstick skillet, thin spatula"
+cookingMethod: "Pan-fry"
 flavor: "Savory, cheesy, sweet heat"
 texture: "Crispy cheese edge, soft egg"
-mealPrep: "Poor; best fresh"
-freezer: "Not recommended (inferred)"
 source: "https://www.instagram.com/reel/DTifPmciG3r/"
-verification: "B"
-nutrition: {"serving": "1 parcel (inferred)"}
-keywords: ["breakfast", "cheesy", "contemporary", "crispy cheese edge", "egg", "grated cheese", "honey", "hot honey", "hot honey (small amount", "quantity unknown)", "savory", "snack", "soft egg", "sweet heat", "type flexible"]
-workingNutrition: {"calories": "~250", "protein": "14 g", "carbs": "17 g", "fat": "15 g", "basis": "per serving"}
-nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
-tags: ["5-ingredient", "budget", "hot", "low-calorie", "spicy", "sweet", "vegetarian"]
+ingredients: [{"amount": 30, "unit": "g", "us": "1/3 cup", "item": "grated cheddar or a cheddar-mozzarella mix", "note": "a good melting cheese"}, {"amount": 1, "us": "1 large", "item": "egg"}, {"amount": 2, "unit": "tsp", "us": "2 tsp", "item": "hot honey", "note": "store-bought, or honey warmed with a pinch of chili flakes"}, {"item": "black pepper, to taste"}, {"amount": 1, "unit": "tsp", "us": "1 tsp", "item": "chopped chives", "note": "optional, to garnish"}]
+workingInstructions: ["Set a small nonstick skillet over medium heat. Scatter the grated cheese into a ring about 5 inches (13 cm) wide, leaving a gap in the center roughly the size of an egg.", "Crack the egg into the gap. Season the egg with a little black pepper.", "Cook for 3 to 4 minutes, without moving anything, until the cheese is bubbling, the edges turn deep golden and crisp, and the egg white is fully set.", "Use a thin spatula to fold two sides of the crisp cheese over the egg to form a parcel, pressing gently so the soft cheese sticks. Cook 30 seconds more. If you prefer a firm yolk, cover the pan for 1 to 2 minutes until the yolk is set (160°F / 71°C).", "Slide onto a plate, drizzle with the hot honey and scatter with chives. Eat right away while the cheese is still crisp."]
+substitutions: ["Plain honey with a pinch of red pepper flakes or a dash of hot sauce for hot honey", "Parmesan or Monterey Jack for cheddar; Parmesan gives a thinner, crunchier lace", "Maple syrup for honey for a different sweetness", "Serve on a slice of toast or an English muffin for a more filling breakfast"]
+storage: {"fridge": "Best eaten straight away; leftovers keep 1 day in an airtight container.", "reheat": "Re-crisp in a dry nonstick pan over medium-low heat for 1 to 2 minutes; the microwave will soften the cheese.", "bestFresh": true}
+nutrition: {"serving": "1 egg parcel", "calories": "235", "protein": "13 g", "carbs": "12 g", "fat": "15 g"}
+workingNutrition: {"calories": "235", "protein": "13 g", "carbs": "12 g", "fat": "15 g", "basis": "per serving"}
+caloriesEstimated: true
+editorNote: "The cheese, egg and hot honey follow the creator's recipe; the folding step, timings and nutrition are our estimates."
+keywords: ["crispy cheese egg", "hot honey egg", "cheese crust egg", "fried egg breakfast", "egg parcel", "quick breakfast", "low carb breakfast", "5 minute breakfast"]
 image: "/images/r0081-crispy-cheese-hot-honey-egg-parcel.jpg"
 ---

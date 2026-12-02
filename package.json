@@ -15,13 +15,16 @@
     "test": "node scripts/test-label.mjs && node scripts/test-search.mjs",
     "build:products": "node data-pipeline/rescore.mjs",
     "export:zero-list": "node scripts/export-zero-list.mjs",
-    "test:e2e": "node scripts/e2e-emulator.mjs"
+    "test:e2e": "node scripts/e2e-emulator.mjs",
+    "check:sources": "node scripts/check-sources.mjs",
+    "build:source-map": "node scripts/build-source-map.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.3.0",
     "@fontsource-variable/fraunces": "^5.2.5",
     "@fontsource-variable/inter": "^5.2.5",
     "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/recursive": "^5.3.0",
     "astro": "^5.13.0",
     "firebase": "13.4.0",
     "react": "^19.1.0",

@@ -2,248 +2,221 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import IngredientsPanel from '../components/IngredientsPanel.tsx';
-import { labelize } from '../lib/format';
-import { checkIngredient, type IngredientFlag } from '../lib/scanner-server';
-import { INGREDIENTS, riskClass } from '../lib/ingredient-db';
+import { recipeIngredientNotes } from '../lib/scanner-server';
+import { toRecipeData } from '../lib/collection';
 import '../styles/recipe.css';
 import '../styles/tools.css';
 import '../styles/data.css';
 
+import legacy from '../data/legacy-slugs.json';
+
 export async function getStaticPaths() {
   const entries = await getCollection('recipes');
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  // Old addresses (renamed recipes, removed duplicates) forward to the current page.
+  const moved = Object.entries(legacy as Record<string, string>).map(([from, to]) => ({ params: { slug: from }, props: { redirectTo: to } }));
+  return [...entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: entries } })), ...moved];
 }
 
-const { entry } = Astro.props;
+const { redirectTo } = Astro.props as { redirectTo?: string };
+if (redirectTo) return Astro.redirect(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${redirectTo}/`, 301);
+const { entry, all } = Astro.props as any;
 const d = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const prov = d.provenance ?? 'Incomplete';
-const isEstimated = prov === 'Editorially completed' || prov === 'Culinary reconstruction';
-const isIncomplete = prov === 'Incomplete';
-
-const steps = (d.workingInstructions?.length ? d.workingInstructions : d.sourceInstructions) ?? [];
-const displayIngredients = d.ingredients ?? [];
-
-// Ingredient check: every ingredient line through the same database as the Scan page.
-const scannerToPage = new Map<string, string>();
-for (const x of INGREDIENTS) if (x.scanner && !scannerToPage.has(x.scanner.name)) scannerToPage.set(x.scanner.name, x.id);
-const checks = new Map<string, IngredientFlag & { items: string[] }>();
-for (const ing of displayIngredients) {
-  const f = checkIngredient(ing.item);
-  if (!f || f.score >= 75) continue;
-  const cur = checks.get(f.name);
-  if (cur) { if (!cur.items.includes(ing.item)) cur.items.push(ing.item); }
-  else checks.set(f.name, { ...f, items: [ing.item] });
-}
-const flaggedIngredients = [...checks.values()].sort((a, b) => a.score - b.score);
-const usingWorking = !!d.workingInstructions?.length || !!d.workingIngredients?.length;
-
-// nutrition to display up top
+const steps = d.workingInstructions ?? [];
+const ingredients = d.ingredients ?? [];
 const nut = d.workingNutrition ?? d.nutrition;
-const cal = d.workingNutrition?.calories ?? d.nutrition?.calories;
+const calNum = (nut?.calories ?? '').replace(/[^\d]/g, '');
 
-function mins(n?: number, text?: string) {
-  if (n != null) return n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ' ' + (n % 60) + ' min' : ''}` : `${n} min`;
-  return text && !/not|unavailable|n\/a/i.test(text) ? text : null;
+function mins(n?: number) {
+  if (n == null) return null;
+  return n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ' ' + (n % 60) + ' min' : ''}` : `${n} min`;
 }
-const timeText = mins(d.workingTotalTime ?? d.totalTimeMin, d.totalTimeText);
-
+const est = d.timeEstimated;
 const facts = [
-  timeText ? { label: 'Total', value: timeText } : null,
-  d.servings ? { label: d.yieldUnit && d.servingSize ? 'Makes' : 'Serves', value: d.servingSize ?? String(d.servings) } : null,
-  d.difficulty ? { label: 'Difficulty', value: d.difficulty } : null,
-  d.cost ? { label: 'Cost', value: d.cost } : null,
-  cal ? { label: 'Calories', value: cal.replace(/^~?/, '~') } : null,
-].filter(Boolean) as Array<{ label: string; value: string }>;
+  d.workingPrepTime != null ? { label: 'Prep', value: mins(d.workingPrepTime), est } : null,
+  d.workingCookTime != null ? { label: 'Cook', value: d.workingCookTime === 0 ? 'No cook' : mins(d.workingCookTime), est } : null,
+  (d.workingTotalTime ?? d.totalTimeMin) != null ? { label: 'Total', value: mins(d.workingTotalTime ?? d.totalTimeMin), est } : null,
+  d.servings ? { label: d.yieldUnit && d.yieldUnit !== 'servings' ? 'Makes' : 'Serves', value: d.yieldUnit && d.yieldUnit !== 'servings' ? `${d.servings} ${d.yieldUnit}` : String(d.servings) } : null,
+  calNum ? { label: d.yieldUnit && d.yieldUnit !== 'servings' ? `Calories each` : 'Calories / serving', value: calNum, est: d.caloriesEstimated } : null,
+].filter(Boolean) as Array<{ label: string; value: string; est?: boolean }>;
 
-const metaRows = [
-  ['Meal', d.meal], ['Cuisine', d.cuisine], ['Protein', d.protein], ['Dietary', d.dietary],
-  ['Allergens', d.allergens], ['Equipment', d.equipment], ['Method', d.cookingMethod],
-  ['Flavor', d.flavor], ['Texture', d.texture],
+const macros = [['Protein', nut?.protein], ['Carbs', nut?.carbs], ['Fat', nut?.fat]].filter(([, v]) => v) as Array<[string, string]>;
+
+const about = [
+  ['Meal', d.meal], ['Cuisine', d.cuisine], ['Difficulty', d.difficulty], ['Equipment', d.equipment],
+  ['Method', d.cookingMethod], ['Flavour', d.flavor], ['Allergens', d.allergens],
 ].filter(([, v]) => v) as Array<[string, string]>;
 
-const macros = [
-  ['Protein', nut?.protein], ['Carbs', (nut as any)?.carbs], ['Fat', (nut as any)?.fat],
-  ['Fiber', (d.nutrition as any)?.fiber], ['Sugar', (d.nutrition as any)?.sugar], ['Sodium', (d.nutrition as any)?.sodium],
-].filter(([, v]) => v) as Array<[string, string]>;
+const DIET_LABEL: Record<string, string> = {
+  vegetarian: 'Vegetarian', vegan: 'Vegan', pescatarian: 'Pescatarian', 'gluten-free': 'Gluten-free', 'dairy-free': 'Dairy-free',
+  'nut-free': 'Nut-free', 'high-protein': 'High protein', 'low-carb': 'Low carb', 'low-calorie': 'Lower calorie',
+};
+const diets = (d.dietaryTags ?? []).filter((t) => DIET_LABEL[t]);
 
-const PROV_CLASS: Record<string, string> = {
-  'Original': 'green', 'Creator-stated': 'green', 'Editorially completed': 'amber',
-  'Culinary reconstruction': 'orange', 'Incomplete': '',
-};
-const VCLASS: Record<string, string> = { A: 'green', B: 'amber', C: 'orange', D: '' };
-const VLABEL: Record<string, string> = {
-  A: 'Caption largely available — close to cookable', B: 'Useful partial recipe — a quantity or step may be missing',
-  C: 'Concept known — method is a conservative outline', D: 'Could not be identified — needs a screenshot or caption',
-};
-const en = d.editorialNotes;
-const hasSourceNotes = !!en || (d.sourceInstructions?.length && usingWorking) || d.verification || d.nutrition;
+// Ingredient notes: only ingredients the database has a sourced view on, written calmly, with the source linked.
+const notes = recipeIngredientNotes(ingredients.map((i) => i.item));
+
+// More like this: same meal, then shared main protein; always link real pages.
+const me = toRecipeData(entry, base);
+const related = all
+  .filter((e) => e.id !== entry.id)
+  .map((e) => {
+    const r = toRecipeData(e, base);
+    const score = r.mealTags.filter((m) => me.mealTags.includes(m)).length * 2 + r.proteinTags.filter((p) => me.proteinTags.includes(p) && p !== 'none').length * 3;
+    return { r, score };
+  })
+  .sort((a, b) => b.score - a.score || a.r.title.localeCompare(b.r.title))
+  .slice(0, 3)
+  .map((x) => x.r);
+
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'the original'; } };
+const thumb = (img?: string) => (img && img.endsWith('.jpg') ? img.replace('/images/', '/images/thumb/') : img);
 ---
 
-<Base title={`${d.title} (${d.id}) — The Pantry`} description={d.description ?? d.title} image={d.image && !d.image.endsWith(".svg") ? `${base}${d.image}` : undefined}>
+<Base title={`${d.title} — The Pantry`} description={d.description ?? d.title} image={d.image && !d.image.endsWith('.svg') ? `${base}${d.image}` : undefined}>
   <article class="recipe">
     <div class="container recipe__inner">
-      <a id="back-link" class="back-link" href={`${base}/`}>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        Back to the library
-      </a>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a id="back-link" href={`${base}/#recipes`}>Recipes</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.title}</span>
+      </nav>
 
       <div class="recipe__top">
-      <header class="recipe__header--solo">
-        <div class="recipe__eyebrow">
-          <span class="codeword recipe__codeword">{d.id}</span>
-          <span class={`pill ${PROV_CLASS[prov] ? 'pill--' + PROV_CLASS[prov] : ''}`}>{prov}</span>
-          {d.verification && <span class={`pill ${VCLASS[d.verification] ? 'pill--' + VCLASS[d.verification] : ''}`} title={VLABEL[d.verification]}>Source {d.verification}</span>}
-        </div>
-        <h1 class="recipe__title">{d.title}</h1>
-        {d.description && <p class="recipe__desc">{d.description}</p>}
+        <header class="recipe__header">
+          {(d.meal || d.cuisine) && <p class="kicker">{[d.meal, d.cuisine].filter(Boolean).join(' · ')}</p>}
+          <h1 class="recipe__title">{d.title}</h1>
+          {d.description && <p class="recipe__desc">{d.description}</p>}
 
-        {isEstimated && (
-          <p class="disclaimer">
-            <strong>Working version.</strong> This includes estimated quantities or steps added for usability because
-            the original reel didn't provide a complete written recipe. See <a href="#source-notes">source &amp; accuracy notes</a>.
-          </p>
-        )}
-        {isIncomplete && (
-          <p class="disclaimer disclaimer--warn">
-            <strong>Incomplete record.</strong> {en?.inferred ?? 'The original reel did not provide a usable written recipe, and the dish could not be reconstructed responsibly.'}
-          </p>
-        )}
+          {facts.length > 0 && (
+            <dl class="facts">
+              {facts.map((f) => (
+                <div class="facts__item">
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}{f.est && <abbr class="facts__est" title="Our estimate">est.</abbr>}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
-        {facts.length > 0 && (
-          <dl class="facts">
-            {facts.map((f) => (<div class="facts__item"><dt>{f.label}</dt><dd>{f.value}</dd></div>))}
-          </dl>
+          {diets.length > 0 && <p class="recipe__diets">{diets.map((t) => <span class="pill">{DIET_LABEL[t]}</span>)}</p>}
+
+          <div class="recipe__actions">
+            <a class="btn btn--primary" href="#method">Start cooking</a>
+            <a class="btn-link" href="#ingredients">Jump to ingredients</a>
+          </div>
+        </header>
+
+        {d.image && (
+          <figure class="plate">
+            <img class="plate__img" src={`${base}${d.image}`} alt={`${d.title}, served`} width="800" height="800" fetchpriority="high" />
+            <span class="plate__board" aria-hidden="true"></span>
+          </figure>
         )}
-        {d.source && (
-          <p class="recipe__source">
-            <a href={d.source} target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-              View original reel
-            </a>
-          </p>
-        )}
-      </header>
-      {d.image && <img class="recipe__hero" src={`${base}${d.image}`} alt="" width="800" height="800" />}
       </div>
 
-      {metaRows.length > 0 && (
-        <div class="metatags">
-          {metaRows.map(([label, value]) => (
-            <div class="metatags__row"><span class="metatags__label">{label}</span><span class="metatags__value">{value}</span></div>
-          ))}
-        </div>
-      )}
+      {d.intro && <div class="recipe__intro"><p>{d.intro}</p></div>}
 
-      <hr class="perforation recipe__rule" />
+      <aside class="ad-slot" data-ad-slot="recipe-top" aria-label="Advertisement"></aside>
 
       <div class="recipe__cols">
         <aside class="recipe__aside">
-          {displayIngredients.length > 0 ? (
-            <IngredientsPanel client:load ingredients={displayIngredients} baseServings={d.servings ?? 1} yieldUnit={d.yieldUnit} />
-          ) : (
-            <div class="ingredients"><h2 class="section-title">Ingredients</h2><p class="ingredients__hint">No ingredient list was recovered for this record.</p></div>
+          {ingredients.length > 0 && <IngredientsPanel client:load ingredients={ingredients} baseServings={d.servings ?? 1} yieldUnit={d.yieldUnit} />}
+
+          {(calNum || macros.length > 0) && (
+            <section class="nutrition" aria-labelledby="nutrition-title">
+              <h2 class="nutrition__title" id="nutrition-title">Nutrition <span class="nutrition__serving">{d.yieldUnit && d.yieldUnit !== 'servings' ? `per ${d.yieldUnit.replace(/s$/, '')}` : 'per serving'}</span></h2>
+              <div class="nutrition__grid">
+                {calNum && <div class="nutrition__cell nutrition__cell--cal"><span class="nutrition__num">{calNum}</span><span class="nutrition__lab">kcal</span></div>}
+                {macros.map(([label, value]) => (<div class="nutrition__cell"><span class="nutrition__num">{value}</span><span class="nutrition__lab">{label}</span></div>))}
+              </div>
+              <p class="nutrition__status">
+                {d.caloriesEstimated
+                  ? 'Estimated from the ingredient list with standard USDA nutrition values. Brands and portion sizes change the numbers.'
+                  : 'As stated by the recipe creator and checked against the ingredient list.'}
+                {d.nutritionNote && <> {d.nutritionNote}</>}
+              </p>
+            </section>
+          )}
+        </aside>
+
+        <section class="method" aria-labelledby="method">
+          <h2 class="section-title" id="method">Method</h2>
+          <ol class="steps">{steps.map((s) => (<li class="step"><div class="step__text">{s}</div></li>))}</ol>
+
+          {d.substitutions && d.substitutions.length > 0 && (
+            <div class="tips">
+              <h3 class="tips__title">Swaps that work</h3>
+              <ul>{d.substitutions.map((s) => <li>{s}</li>)}</ul>
+            </div>
           )}
 
           {d.storage && (d.storage.fridge || d.storage.freezer || d.storage.reheat) && (
-            <div class="storage">
-              <h3 class="storage__title">Storage</h3>
-              <ul class="storage__list">
+            <div class="tips">
+              <h3 class="tips__title">Storing and reheating</h3>
+              <ul>
                 {d.storage.fridge && <li><strong>Fridge:</strong> {d.storage.fridge}</li>}
                 {d.storage.freezer && <li><strong>Freezer:</strong> {d.storage.freezer}</li>}
                 {d.storage.reheat && <li><strong>Reheat:</strong> {d.storage.reheat}</li>}
-                {d.storage.bestFresh && <li><em>Best eaten fresh.</em></li>}
+                {d.storage.bestFresh && <li>Best eaten the day it is made.</li>}
               </ul>
             </div>
           )}
 
-          {(cal || macros.length > 0) && (
-            <div class="nutrition">
-              <h3 class="nutrition__title">Nutrition {nut?.basis ? <span class="nutrition__serving">· {nut.basis}</span> : d.nutrition?.serving ? <span class="nutrition__serving">· {d.nutrition.serving}</span> : null}</h3>
-              <div class="nutrition__grid">
-                {cal && <div class="nutrition__cell nutrition__cell--cal"><span class="nutrition__num">{cal.replace(/^~?/, '~')}</span><span class="nutrition__lab">calories</span></div>}
-                {macros.map(([label, value]) => (<div class="nutrition__cell"><span class="nutrition__num">{value}</span><span class="nutrition__lab">{label}</span></div>))}
-              </div>
-              <p class="nutrition__status">{d.nutritionBasis ? 'Calculated from the editorial working recipe — an estimate.' : d.nutrition?.status ? `${labelize(d.nutrition.status)} values.` : ''}</p>
-            </div>
-          )}
-        </aside>
-
-        <section class="method">
-          {steps.length > 0 && (
-            <>
-              <h2 class="section-title">Method</h2>
-              <ol class="steps">{steps.map((s) => (<li class="step"><div class="step__text">{s}</div></li>))}</ol>
-            </>
+          {about.length > 0 && (
+            <dl class="metatags">
+              {about.map(([label, value]) => (<div class="metatags__row"><dt class="metatags__label">{label}</dt><dd class="metatags__value">{value}</dd></div>))}
+            </dl>
           )}
 
-          {d.substitutions && d.substitutions.length > 0 && (
-            <div class="subs">
-              <h3 class="subs__title">Substitutions</h3>
-              <ul class="subs__list">{d.substitutions.map((s) => <li>{s}</li>)}</ul>
-            </div>
-          )}
-
-          {displayIngredients.length > 0 && (
-            <section class="card-surface tools__card rcheck" aria-labelledby="rcheck-title">
-              <h2 class="section-title" id="rcheck-title">Ingredient check</h2>
-              {flaggedIngredients.length ? (
-                <ul class="ingr">
-                  {flaggedIngredients.map((f) => {
-                    const r = riskClass(f.score, f.carc);
-                    const page = scannerToPage.get(f.name);
-                    return (
-                      <li class={`ingr__row ingr__row--${r}`}>
-                        <span class={`ingr__dot risk--${r}`} aria-hidden="true" />
-                        <div>
-                          <div class="ingr__name">{page ? <a href={`${base}/ingredients/${page}/`} style="color:inherit">{f.name}</a> : f.name} <span class="ingr__raw">{f.items.map((i) => `“${i}”`).join(', ')}</span></div>
-                          {f.carc && <span class={`pill ingr__carc ingr__carc--${f.carc}`}>{f.carc === 'classified' ? 'Classified carcinogen' : 'Cancer link (weaker evidence)'}</span>}
-                          <div class="ingr__why">{f.why}</div>
-                        </div>
-                        <span class="ingr__score">{f.score}/100</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <p class="notice notice--green">Nothing in this recipe is flagged by the ingredient database.</p>
-              )}
-              <p class="rcheck__foot">Same database as the Scan page. Ingredients scoring 75 or more are not listed, and a 0 means a cancer link exists in the evidence, not that this dish is dangerous.</p>
+          {notes.length > 0 && (
+            <section class="inotes" aria-labelledby="inotes-title">
+              <h2 class="section-title" id="inotes-title">About some of these ingredients</h2>
+              <p class="inotes__lede">General notes from our ingredient database, with the source each is based on. They describe the ingredient in general, not the amount in this dish.</p>
+              <ul class="inotes__list">
+                {notes.map((n) => (
+                  <li class="inotes__row">
+                    <span class={`inotes__dot band--${n.band}`} aria-hidden="true"></span>
+                    <div>
+                      <p class="inotes__name">{n.page ? <a href={`${base}/ingredients/${n.page}/`}>{n.name}</a> : n.name} <span class="inotes__band">{n.bandLabel}</span></p>
+                      <p class="inotes__why">{n.why}</p>
+                      <p class="inotes__src">Source: {n.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url} rel="noopener noreferrer" target="_blank">{s.org}: {s.title}</a></>))}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 
-          {hasSourceNotes && (
-            <details class="source-notes" id="source-notes">
-              <summary>Source &amp; accuracy notes</summary>
-              <div class="source-notes__body">
-                {en?.fromSource && <p><strong>From the creator:</strong> {en.fromSource}</p>}
-                {en?.addedForUsability && <p><strong>Added for usability:</strong> {en.addedForUsability}</p>}
-                {en?.inferred && !isIncomplete && <p><strong>Inferred:</strong> {en.inferred}</p>}
-                {d.nutritionBasis && <p><strong>Nutrition:</strong> {d.nutritionBasis.toLowerCase().includes('calculated') ? 'recalculated from the working recipe (estimate).' : d.nutritionBasis}</p>}
-                {usingWorking && d.sourceIngredients && d.sourceIngredients.length > 0 && (
-                  <details class="source-notes__sub"><summary>Original source ingredients ({d.sourceIngredients.length})</summary>
-                    <ul>{d.sourceIngredients.map((i) => <li>{[i.amount, i.unit, i.item].filter(Boolean).join(' ')}{i.note ? ` — ${i.note}` : ''}</li>)}</ul>
-                  </details>
-                )}
-                {usingWorking && d.sourceInstructions && d.sourceInstructions.length > 0 && (
-                  <details class="source-notes__sub"><summary>Original source method ({d.sourceInstructions.length} steps)</summary>
-                    <ol>{d.sourceInstructions.map((s) => <li>{s}</li>)}</ol>
-                  </details>
-                )}
-                {d.verification && <p><strong>Source verification:</strong> Level {d.verification} — {VLABEL[d.verification]}.</p>}
-                {d.nutrition?.calories && <p><strong>Creator-stated nutrition:</strong> {[d.nutrition.calories && `${d.nutrition.calories} cal`, d.nutrition.protein && `${d.nutrition.protein} protein`].filter(Boolean).join(', ')} {d.nutrition.status ? `(${d.nutrition.status.toLowerCase()})` : ''}.</p>}
-              </div>
-            </details>
-          )}
+          <section class="credit" aria-label="About this recipe">
+            {d.editorNote && <p><strong>How we wrote this recipe.</strong> {d.editorNote}</p>}
+            {d.source && <p>Inspired by a recipe video on {host(d.source) === 'instagram.com' ? 'Instagram' : host(d.source)}. <a href={d.source} target="_blank" rel="noopener noreferrer">Watch the original</a>.</p>}
+          </section>
         </section>
       </div>
+
+      <aside class="ad-slot" data-ad-slot="recipe-bottom" aria-label="Advertisement"></aside>
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related-title" data-reveal>
+          <h2 class="section-title" id="related-title">More recipes like this</h2>
+          <div class="related__grid">
+            {related.map((r) => (
+              <a class="related__card" href={`${base}/${r.slug}/`}>
+                {r.image && <img src={thumb(r.image)} alt="" width="480" height="480" loading="lazy" />}
+                <span class="related__title">{r.title}</span>
+                <span class="related__meta">{[r.totalTimeMin ? `${r.totalTimeMin} min` : '', r.nutrition?.calories ? `${r.nutrition.calories.replace(/[^\d]/g, '')} kcal` : ''].filter(Boolean).join(' · ')}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </article>
 
   <script define:vars={{ base }}>
-    const params = new URLSearchParams(window.location.search);
-    const from = params.get('from');
-    if (from) { const link = document.getElementById('back-link'); if (link) link.setAttribute('href', `${base}/?${from}`); }
+    const from = new URLSearchParams(window.location.search).get('from');
+    if (from) { const link = document.getElementById('back-link'); if (link) link.setAttribute('href', `${base}/?${from}#recipes`); }
   </script>
 </Base>

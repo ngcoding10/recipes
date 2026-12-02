@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/recursive/casl.css';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
 
@@ -19,16 +18,22 @@ const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site).href;
 const shareImage = image ? (image.startsWith('http') ? image : new URL(image, site).href) : `${site}${base}/og.jpg`;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const rel = path.startsWith(base) ? path.slice(base.length) : path;
-const current = (href: string) => (rel === href || (href === '' && rel === '') || (href === '/products' && rel.startsWith('/ingredients')) ? 'page' : undefined);
+const current = (href: string) => (rel === href || (href === '' && rel === '') || (href === '/ingredients' && rel.startsWith('/ingredients/')) ? 'page' : undefined);
 
 // Five destinations: the header on desktop, the tab bar on phones. Account sits in the header.
 const NAV = [
-  { href: '', label: 'Library', short: 'Library', icon: 'book' },
-  { href: '/pantry', label: 'Cook', short: 'Cook', icon: 'basket' },
-  { href: '/new', label: 'New recipe', short: 'New', icon: 'spark' },
-  { href: '/scan', label: 'Scan', short: 'Scan', icon: 'camera' },
+  { href: '', label: 'Recipes', short: 'Recipes', icon: 'book' },
+  { href: '/pantry', label: 'Cook from pantry', short: 'Cook', icon: 'basket' },
+  { href: '/scan', label: 'Check a label', short: 'Scan', icon: 'camera' },
   { href: '/products', label: 'Products', short: 'Products', icon: 'barcode' },
+  { href: '/ingredients', label: 'Ingredients', short: 'Ingredients', icon: 'flask' },
 ];
+// Footer links to the info pages only when those pages exist in this build (no broken links).
+const pageFiles = Object.keys(import.meta.glob('../pages/*.astro'));
+const hasPage = (name: string) => pageFiles.some((f) => f.endsWith(`/${name}.astro`));
+const INFO = [
+  ['about', 'About'], ['contact', 'Contact'], ['privacy', 'Privacy'], ['terms', 'Terms'],
+].filter(([p]) => hasPage(p));
 ---
 
 <!doctype html>
@@ -37,12 +42,13 @@ const NAV = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e6" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1915" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111827" />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
       // One-time cleanup: the site no longer takes a personal API key, so remove any saved on this device.
       try { localStorage.removeItem('pantry.anthropicKey'); } catch (e) {}
+      document.documentElement.classList.add('js');
       // Apply a saved light/dark choice before first paint (no flash). "system" = follow the device.
       try { var t = localStorage.getItem('pantry.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
@@ -53,7 +59,7 @@ const NAV = [
         var NAME = 'recipe-photo';
         var path = function (u) { try { return new URL(u, location.href).pathname.replace(/\/?$/, '/'); } catch (e) { return ''; } };
         var cardImg = function (p) { return p ? document.querySelector('a[href="' + p + '"] .card__media img, a[href="' + p.replace(/\/$/, '') + '"] .card__media img') : null; };
-        var hero = function () { return document.querySelector('.recipe__hero'); };
+        var hero = function () { return document.querySelector('.plate__img'); };
         var mark = function (el, vt) { if (!el || !vt) return; el.style.viewTransitionName = NAME; vt.finished.finally(function () { el.style.viewTransitionName = ''; }); };
         addEventListener('pageswap', function (e) {
           if (!e.viewTransition || !e.activation || !e.activation.entry) return;
@@ -96,6 +102,7 @@ const NAV = [
       <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
       <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 6v12"/><path d="M7 6v12"/><path d="M11 6v12"/><path d="M14 6v12"/><path d="M18 6v12"/><path d="M20 6v12"/><path d="M2 4h2M20 4h2M2 20h2M20 20h2"/></symbol>
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-4.6 2.2L12 17l-2.4-5.1L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></symbol>
       <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
       <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
     </svg>
@@ -129,11 +136,42 @@ const NAV = [
     </main>
 
     <footer class="app-footer">
-      <div class="container">The Pantry · <a href={`${base}/privacy/`}>Privacy</a> · <a href={`${base}/terms/`}>Terms</a> · <a href={`${base}/ingredients/`}>Ingredient scores</a> · <a href="https://github.com/ngcoding10/recipes/issues">Feedback</a><span id="from-ascoding" hidden> · <a href="https://ascoding11.github.io/">Back to ASCoding</a></span><br />Scores are informational, not medical advice. Ingredient data includes Open Food Facts (ODbL) and USDA FoodData Central.</div>
+      <div class="container app-footer__grid">
+        <div class="app-footer__about">
+          <p class="app-footer__brand">The Pantry</p>
+          <p>Free home recipes with times and calories per serving, plus a label checker that explains every ingredient and links to the FDA, EFSA, WHO or IARC source behind each rating.</p>
+          <p class="app-footer__fine">Ingredient ratings are general information, not medical or dietary advice. Calories and some times are estimates and are marked as such. Product data: USDA FoodData Central and Open Food Facts (ODbL).</p>
+        </div>
+        <nav class="app-footer__col" aria-label="Recipes and tools">
+          <p class="app-footer__h">Use it</p>
+          <a href={`${base}/`}>All recipes</a>
+          <a href={`${base}/pantry/`}>Cook from your pantry</a>
+          <a href={`${base}/scan/`}>Check a label</a>
+          <a href={`${base}/products/`}>Search products</a>
+          <a href={`${base}/ingredients/`}>Ingredient database</a>
+        </nav>
+        <nav class="app-footer__col" aria-label="About the site">
+          <p class="app-footer__h">The site</p>
+          <a href={`${base}/#how-it-works`}>How it works</a>
+          <a href={`${base}/#faq`}>Questions</a>
+          {INFO.map(([p, label]) => <a href={`${base}/${p}/`}>{label}</a>)}
+          <a href="https://github.com/ngcoding10/recipes/issues">Send feedback</a>
+          <span id="from-ascoding" hidden><a href="https://ascoding11.github.io/">Back to ASCoding</a></span>
+        </nav>
+      </div>
     </footer>
 
     <script is:inline>
       // The same build is also served at ascoding11.github.io/recipes/; there, offer a way back.
+      // Scroll reveal: mark sections as they enter the viewport. No observer = everything shows.
+      (function () {
+        var els = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('is-in'); }); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
       if (location.hostname === 'ascoding11.github.io') ['from-ascoding', 'from-ascoding-top'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = false; });
     </script>
 

@@ -1,0 +1,225 @@
+/* =========================================================================
+   Home: hero scene, sections, the close-up, about + FAQ
+   Light comes from the top left everywhere (see --lx/--ly in global.css):
+   cast shadows fall down-right, highlights sit on top-left edges.
+   ========================================================================= */
+
+/* ---------------- hero ---------------- */
+.hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem); overflow-x: clip; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.hero__kicker { margin-bottom: 1rem; }
+.hero__title { font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: 0.98; letter-spacing: -0.035em; }
+.hero__lede { margin-top: 1.25rem; font-size: clamp(1.02rem, 1.5vw, 1.18rem); color: var(--ink-soft); max-width: 38rem; }
+.hero__actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.hero__cta { min-height: 54px; padding: 0 1.5rem; font-size: 1.04rem; }
+.hero__cta svg { transition: transform var(--dur) var(--ease-out); }
+.hero__cta:hover svg { transform: translateY(3px); }
+.hero__second { color: var(--ink-soft); font-weight: 650; text-underline-offset: 4px; }
+.hero__second:hover { color: var(--primary-strong); }
+
+/* entrance: copy first, then the scene settles layer by layer (far, mid, close) */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes hero-drop { from { opacity: 0; transform: translateY(-14px) rotate(-6deg); } }
+@keyframes hero-fade { from { opacity: 0; } }
+.hero__copy > * { animation: hero-rise 700ms var(--ease-out) both; }
+.hero__copy > :nth-child(2) { animation-delay: 60ms; }
+.hero__copy > :nth-child(3) { animation-delay: 120ms; }
+.hero__copy > :nth-child(4) { animation-delay: 180ms; }
+
+/* ---------------- the scene ---------------- */
+.scene {
+  position: relative; width: 100%; max-width: 620px; justify-self: end;
+  aspect-ratio: 1 / 0.95; container-type: inline-size;
+  border-radius: var(--r-xl); overflow: hidden; isolation: isolate;
+  box-shadow: var(--shadow-lg);
+  animation: hero-fade 600ms var(--ease-out) both;
+}
+/* far: a tiled wall, cool glaze, lit from the top-left window */
+.scene__wall {
+  position: absolute; inset: 0 0 34% 0;
+  background:
+    radial-gradient(70% 90% at 0% 0%, oklch(100% 0 0 / 0.55), transparent 65%),
+    linear-gradient(oklch(85% 0.015 250) 1.5px, transparent 1.5px) 0 0 / 100% 12.5cqw,
+    linear-gradient(90deg, oklch(85% 0.015 250) 1.5px, transparent 1.5px) 0 0 / 12.5cqw 100%,
+    oklch(94.5% 0.012 245);
+}
+.scene__window {
+  position: absolute; left: -8%; top: -10%; width: 60%; height: 70%;
+  background: linear-gradient(135deg, oklch(100% 0 0 / 0.45), transparent 60%);
+  transform: skewX(-18deg); pointer-events: none; z-index: 1;
+}
+/* mid: the counter. A pale stone top (lighter at the back, toward the light) and a darker front edge. */
+.scene__counter { position: absolute; inset: 66% 0 0 0; z-index: 1; }
+.scene__counter-top {
+  position: absolute; inset: 0 0 32% 0;
+  background:
+    radial-gradient(circle at 20% 30%, oklch(70% 0.01 250 / 0.25) 0 1px, transparent 1.5px) 0 0 / 14px 11px,
+    radial-gradient(circle at 70% 60%, oklch(60% 0.02 250 / 0.2) 0 1.2px, transparent 1.7px) 0 0 / 23px 17px,
+    linear-gradient(180deg, oklch(91% 0.008 250), oklch(86.5% 0.01 250));
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.8);
+}
+.scene__counter-edge {
+  position: absolute; inset: 68% 0 0 0;
+  background: linear-gradient(180deg, oklch(66% 0.02 255), oklch(56% 0.025 258));
+  box-shadow: inset 0 2px 0 oklch(96% 0.008 250 / 0.9);
+}
+
+/* mid subject: a recipe card standing on a little stand, against the wall */
+.scene__card {
+  position: absolute; z-index: 2; left: 50%; width: 38%; bottom: 27%;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: oklch(99.6% 0.002 250); color: oklch(23% 0.045 262); text-decoration: none;
+  border-radius: 6px; border: 1px solid oklch(88% 0.01 250);
+  transform: perspective(900px) rotateY(-7deg); transform-origin: bottom center;
+  /* cast shadow onto the wall: down-right, soft */
+  box-shadow: var(--highlight), 2cqw 2.4cqw 3.6cqw -1cqw hsl(var(--shadow-color) / 0.3);
+  transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out);
+  animation: hero-rise 800ms 200ms var(--ease-out) both;
+}
+.scene__card:hover { transform: perspective(900px) rotateY(-2deg) translateY(-1.5%); box-shadow: var(--highlight), 2.6cqw 3.4cqw 4.4cqw -1cqw hsl(var(--shadow-color) / 0.32); }
+.scene__card img { width: 100%; height: auto; aspect-ratio: 1 / 0.86; object-fit: cover; }
+.scene__card-body { display: grid; gap: 0.3cqw; padding: 2.2cqw 2.6cqw 2.6cqw; }
+.scene__card-kicker { font-family: var(--font-mono); font-size: max(9px, 1.9cqw); text-transform: uppercase; letter-spacing: 0.06em; color: oklch(41% 0.19 264); }
+.scene__card-title { font-family: var(--font-display); font-variation-settings: 'CASL' 1; font-weight: 800; font-size: max(12px, 3.1cqw); line-height: 1.12; letter-spacing: -0.01em; }
+.scene__card-meta { font-size: max(10px, 2.1cqw); color: oklch(40% 0.035 260); font-weight: 600; }
+/* the stand and its contact shadow on the counter (shadow falls right of the light) */
+.scene__card-stand {
+  position: absolute; z-index: 2; left: 54%; width: 30%; bottom: 25.2%; height: 2.4%;
+  border-radius: 2px; background: linear-gradient(180deg, oklch(45% 0.03 258), oklch(33% 0.035 260));
+  box-shadow: 1.2cqw 1.4cqw 1.6cqw -0.4cqw hsl(var(--shadow-color) / 0.35);
+  animation: hero-rise 800ms 200ms var(--ease-out) both;
+}
+
+/* close: the label-check slip, lying on the counter's front edge, nearest the viewer */
+.ticket {
+  margin: 0; background: oklch(99.4% 0.003 95); color: oklch(23% 0.045 262);
+  border-radius: 4px; padding: 3cqw 3.2cqw 2.6cqw;
+  font-size: max(10.5px, 2.25cqw);
+  /* a torn receipt bottom */
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 0.9cqw, #000 0.95cqw) 0 0 / 2.6cqw 100% repeat-x;
+          mask: radial-gradient(circle at 50% 100%, transparent 0.9cqw, #000 0.95cqw) 0 0 / 2.6cqw 100% repeat-x;
+}
+.scene__ticket {
+  position: absolute; z-index: 3; left: 4%; width: 49%; bottom: 3%;
+  transform: rotate(-4deg);
+  filter: drop-shadow(1.6cqw 2.2cqw 1.8cqw hsl(250 45% 18% / 0.28));
+  animation: hero-drop 900ms 380ms var(--ease-out) both;
+}
+.ticket__head { display: grid; gap: 0.2em; padding-bottom: 0.7em; border-bottom: 1.5px dashed oklch(80% 0.015 250); }
+.ticket__kicker { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78em; color: oklch(48% 0.2 263); }
+.ticket__product { font-weight: 750; font-size: 1.12em; }
+.ticket__score { display: flex; align-items: center; gap: 0.7em; padding: 0.7em 0; }
+.ticket__num {
+  display: grid; place-items: center; min-width: 2.6em; height: 2.6em; border-radius: 0.6em;
+  font-family: var(--font-display); font-variation-settings: 'CASL' 1; font-weight: 850; font-size: 1.5em;
+  color: oklch(23% 0.045 262); background: oklch(87% 0.17 128); box-shadow: inset 1px 1px 0 oklch(100% 0 0 / .6);
+}
+.ticket__num--excellent { background: oklch(82% 0.14 150); }
+.ticket__num--poor { background: oklch(84% 0.12 70); }
+.ticket__num--bad { background: oklch(80% 0.1 25); }
+.ticket__grade { font-weight: 750; line-height: 1.2; }
+.ticket__grade small { font-weight: 500; color: oklch(45% 0.03 258); font-size: 0.82em; }
+.ticket__rows { list-style: none; margin: 0; padding: 0.5em 0 0; border-top: 1.5px dashed oklch(80% 0.015 250); display: grid; gap: 0.45em; }
+.ticket__row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 0.55em; }
+.ticket__dot { width: 0.7em; height: 0.7em; border-radius: 50%; }
+.ticket__name { font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ticket__src { font-family: var(--font-mono); font-size: 0.78em; padding: 0.1em 0.45em; border-radius: 4px; background: oklch(93.5% 0.035 262); color: oklch(36% 0.17 264); }
+.ticket__val { font-family: var(--font-mono); font-weight: 600; min-width: 1.8em; text-align: right; }
+.ticket__foot { margin-top: 0.75em; font-size: 0.8em; color: oklch(45% 0.03 258); padding-bottom: 0.6em; }
+
+/* closest: a rosemary sprig, a little out of focus because it sits nearer than the focal plane */
+.scene__herb {
+  position: absolute; z-index: 4; right: -4%; bottom: -3%; width: 44%;
+  filter: blur(1.2px) drop-shadow(1.4cqw 1.8cqw 1.2cqw hsl(250 45% 18% / 0.3));
+  transform: rotate(-6deg);
+  animation: hero-fade 900ms 560ms var(--ease-out) both;
+}
+
+/* rating colours shared by the slip, the close-up and lists */
+.band--low { background: var(--green); }
+.band--limited { background: var(--amber); }
+.band--moderate { background: var(--orange); }
+.band--higher { background: var(--red); }
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .scene { justify-self: stretch; max-width: 560px; margin-inline: auto; }
+}
+
+/* ---------------- sections ---------------- */
+.home-section { padding-block: clamp(2rem, 5vw, 4rem); scroll-margin-top: calc(var(--nav-h) + 0.5rem); }
+.section-head { display: grid; gap: 0.6rem; margin-bottom: 1.5rem; max-width: 52rem; }
+.section-head__title { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+.section-head__lede { color: var(--ink-soft); font-size: 1.04rem; max-width: 46rem; }
+.section-head__lede em { font-style: normal; font-weight: 700; color: var(--ink); }
+
+/* ---------------- how it works ---------------- */
+.how { --on-ink: oklch(97% 0.006 250); background: oklch(21% 0.045 262); color: var(--on-ink); margin-top: 1rem; }
+:root[data-theme="dark"] .how { background: oklch(14% 0.03 262); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .how { background: oklch(14% 0.03 262); } }
+.how .section-head__title, .how h3 { color: var(--on-ink); }
+.how .kicker { color: var(--accent); }
+.how__steps { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.how__steps li { padding: 1.25rem; border-radius: var(--r-lg); background: color-mix(in oklch, var(--on-ink), transparent 94%); border: 1px solid color-mix(in oklch, var(--on-ink), transparent 88%); }
+.how__steps h3 { font-size: 1.1rem; margin: 0.6rem 0 0.4rem; }
+.how__steps p { color: color-mix(in oklch, var(--on-ink), transparent 22%); font-size: 0.95rem; }
+.how__n { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: oklch(23% 0.045 262); font-family: var(--font-mono); font-weight: 700; }
+
+/* the close-up: one real result row, enlarged, with numbered call-outs */
+.zoom { margin: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.zoom__stage { position: relative; padding: clamp(1rem, 3vw, 2rem); border-radius: var(--r-xl); background: oklch(94.5% 0.012 245); box-shadow: var(--shadow-lg); }
+.zoom__row {
+  display: grid; grid-template-columns: auto 1fr; gap: clamp(0.9rem, 2.5vw, 1.5rem); align-items: start;
+  padding: clamp(1.1rem, 3vw, 1.75rem); border-radius: var(--r-lg); background: oklch(99.6% 0.002 250); color: oklch(23% 0.045 262);
+  box-shadow: inset 1px 1px 0 #fff, 3px 5px 10px -4px hsl(250 45% 18% / 0.18), 10px 16px 30px -14px hsl(250 45% 18% / 0.3);
+}
+.zoom__score { display: grid; place-items: center; width: clamp(4.5rem, 10vw, 6.5rem); aspect-ratio: 1; border-radius: 22%; color: oklch(23% 0.045 262); box-shadow: inset 1px 1px 0 oklch(100% 0 0 / .5); }
+.zoom__score b { font-family: var(--font-display); font-variation-settings: 'CASL' 1; font-weight: 850; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; }
+.zoom__score small { font-family: var(--font-mono); font-size: 0.8rem; margin-top: -0.6rem; }
+.zoom__name { font-family: var(--font-display); font-variation-settings: 'CASL' 1; font-weight: 800; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.1; }
+.zoom__raw { display: block; font-family: var(--font-mono); font-variation-settings: normal; font-weight: 500; font-size: 0.8rem; color: oklch(45% 0.03 258); margin-top: 0.3rem; }
+.zoom__band { margin-top: 0.5rem; font-weight: 750; }
+.zoom__why { margin-top: 0.35rem; color: oklch(38% 0.035 260); }
+.zoom__src { margin-top: 0.75rem; font-size: 0.92rem; padding-top: 0.75rem; border-top: 1.5px dashed oklch(82% 0.015 250); }
+.zoom__src a { color: oklch(41% 0.19 264); font-weight: 650; }
+.zoom__pin {
+  position: absolute; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--accent); color: oklch(23% 0.045 262); font-family: var(--font-mono); font-weight: 700; font-size: 0.9rem;
+  box-shadow: 2px 3px 6px -2px hsl(250 45% 18% / .4);
+}
+.zoom__pin--1 { left: 0.6rem; top: 0.6rem; }
+.zoom__pin--2 { right: 0.6rem; top: 42%; }
+.zoom__pin--3 { right: 0.6rem; bottom: 0.9rem; }
+.zoom__notes { display: grid; gap: 0.9rem; justify-items: start; }
+.zoom__notes p { color: color-mix(in oklch, var(--on-ink), transparent 18%); }
+.zoom__notes ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.55rem; color: color-mix(in oklch, var(--on-ink), transparent 18%); }
+.zoom__notes strong { color: var(--on-ink); }
+.how .btn--outline { background: transparent; color: var(--on-ink); border-color: color-mix(in oklch, var(--on-ink), transparent 60%); }
+.how .btn--outline:hover { border-color: var(--on-ink); }
+.how a:not(.btn) { color: var(--accent); }
+.how .zoom__src a { color: oklch(41% 0.19 264); }
+
+/* ---------------- about + faq ---------------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+.about__intro { display: grid; gap: 1rem; }
+.about__intro p { color: var(--ink-soft); font-size: 1.02rem; }
+.faq__title { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+  padding: 1rem 0.25rem; font-weight: 700; font-size: 1.02rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-family: var(--font-mono); font-size: 1.3rem; color: var(--primary); transition: transform var(--dur) var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0.25rem 1.1rem; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .how__steps { grid-template-columns: 1fr; }
+  .zoom { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__copy > *, .scene, .scene__card, .scene__card-stand, .scene__ticket, .scene__herb { animation: none; }
+}

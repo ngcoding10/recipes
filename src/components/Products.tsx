@@ -1,3 +1,4 @@
+import { evidenceLabel, sourcesForFlag } from '../lib/sources';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FEW, fuzzyOver, withFuzzy } from '../lib/search';
 
@@ -293,16 +294,17 @@ function ProductItem({ p, flags, base, isOpen, onToggle }: { p: ProductRow; flag
                     <>
                       <span className={`ingr__dot risk--${r}`} aria-hidden="true" />
                       <div>
-                        <div className="ingr__name">{f[0]}</div>
-                        {f[2] && <span className={`pill ingr__carc ingr__carc--${f[2] === 'C' ? 'classified' : 'linked'}`}>{f[2] === 'C' ? 'Classified carcinogen' : 'Cancer link (weaker evidence)'}</span>}
+                        <div className="ingr__name">{f[5] ? <a href={`${base}/ingredients/${f[5]}/`} style={{ color: 'inherit' }}>{f[0]}</a> : f[0]}</div>
+                        {f[2] && <span className={`pill ingr__carc ingr__carc--${f[2] === 'C' ? 'classified' : 'linked'}`}>{evidenceLabel(f[2] === 'C' ? 'classified' : 'linked', f[4])}</span>}
                         {f[4] && <div className="ingr__why">{f[4]}</div>}
+                        <div className="ingr__src">Source:{' '}{sourcesForFlag(f[0], f[3], f[4]).slice(0, 2).map((s, j) => <span key={s.url}>{j > 0 && ' · '}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.org}: {s.title}</a></span>)}</div>
                       </div>
                       <span className="ingr__score">{f[1]}/100</span>
                     </>
                   );
                   return (
                     <li key={i} className={`ingr__row ingr__row--${r}`}>
-                      {f[5] ? <a className="ingr__link" href={`${base}/ingredients/${f[5]}/`} style={{ display: 'contents' }}>{inner}</a> : inner}
+                      {inner}
                     </li>
                   );
                 })}

@@ -1,35 +1,41 @@
 ---
 id: "R0075"
 codeword: "R0075"
-title: "Viral Air-Fryer Rice-Paper Sausage Rolls"
-description: "Rice-paper rolls soaked in egg for crispness and filled with a savory garlic-and-vegetable mixture before air frying."
-sourceIngredients: [{"item": "rice paper wrappers", "amount": 6, "unit": "wraps"}, {"item": "egg", "note": "Beaten for soaking"}, {"item": "cooking oil"}, {"item": "garlic", "note": "Crushed"}, {"item": "mixed vegetables", "note": "Prepared for filling"}, {"item": "tamari"}, {"item": "unverified filling protein"}]
-sourceInstructions: ["Heat a nonstick pan with oil. Add crushed garlic, the vegetables and tamari; fry for 3-5 minutes.", "Prepare the remaining filling exactly as shown in the original reel. Public copies did not reliably establish the protein or full quantities.", "Soften or soak the rice papers in beaten egg; the caption states that this helps them crisp in the air fryer.", "Fill and roll the rice papers, then air-fry until crisp using the reel’s original temperature and time, which were not publicly recovered.", "Serve fresh. Storage and reheating guidance were not available."]
-provenance: "Creator-stated"
-editorialCompletionStatus: "original"
-confidenceLevel: "high"
-storage: {"fridge": "Refrigerate leftovers in an airtight container, typically 3–4 days."}
-ingredients: [{"item": "rice paper wrappers", "amount": 6, "unit": "wraps"}, {"item": "egg", "note": "Beaten for soaking"}, {"item": "cooking oil"}, {"item": "garlic", "note": "Crushed"}, {"item": "mixed vegetables", "note": "Prepared for filling"}, {"item": "tamari"}, {"item": "unverified filling protein"}]
+title: "Air-Fryer Rice Paper Sausage Rolls"
+description: "Sausage meat and garlicky vegetables wrapped in egg-soaked rice paper and air-fried until crisp and golden."
+intro: "These sausage rolls swap puff pastry for rice paper dipped in beaten egg, which turns golden, crackly and chewy in the air fryer. The filling is pork sausage meat mixed with carrot and onion that has been briefly fried with garlic and tamari, adding savory depth and a little extra veg. Make sure the vegetables have cooled before mixing them into the raw sausage meat, and roll the wrappers snugly with the seam underneath so they hold together. Serve with ketchup, sweet chili sauce or mustard."
 servings: 6
-servingSize: "Not established"
-totalTimeText: "Not recovered"
+workingYield: 6
+yieldUnit: "rolls"
+servingSize: "1 roll"
+workingPrepTime: 25
+workingCookTime: 20
+workingTotalTime: 45
+totalTimeMin: 45
+timeEstimated: true
 cuisine: "Asian-inspired fusion"
-meal: "Snack / Lunch"
-mealTags: ["lunch", "snack"]
-protein: ": Unverified; public copies conflictSECONDARY PROTEINS: EggMAIN CARBOHYDRATE: Rice paperVEGETABLES: Mixed vegetables; garlicFRUITS: None identifiedDAIRY INGREDIENTS: None identifiedCHEESES: None identified"
-proteinTags: ["egg"]
+meal: "Snack or lunch"
+mealTags: ["snack", "lunch"]
+protein: "Pork sausage"
+proteinTags: ["sausage", "pork", "egg"]
 difficulty: "Medium"
-difficultyText: "Intermediate (inferred)"
 cost: "$"
-dietary: ": Gluten-free-style if tamari is certified; high-protein claim not verifiedVEGETARIAN / VEGAN: Unavailable due unknown fillingGLUTEN-FREE: Potentially, with certified tamari; filling unknownDAIRY-FREE: Likely from visible items; filling unknownNUT-FREE: UnknownHIGH-PROTEIN: Not establishedLOW-CARB: No / not establishedALLERGENS: Egg; soy; filling allergens unknown"
-dietaryTags: ["high-protein", "vegetarian", "vegan", "gluten-free", "dairy-free", "low-carb"]
-equipment: "Skillet + air fryer + bowl"
-cookingMethod: "Stovetop + air-fry"
-flavor: ": Savory, garlicky, umamiTEXTURE: Crispy wrapper, savory fillingSPICE LEVEL: UnknownSWEETNESS LEVEL: Low / unknown"
-mealPrep: ": Shape ahead; cook fresh (inferred)FREEZER SUITABILITY: Not establishedLEFTOVER QUALITY: Best freshSTORAGE LIFE: Not provided by creatorREHEATING METHOD: Air fryer likely; not creator-statedKID-FRIENDLY: Depends on fillingBEGINNER-FRIENDLY: Moderate due rice-paper handling"
+dietaryTags: ["dairy-free", "nut-free"]
+tags: ["air-fryer", "savory", "crispy", "hot", "kid-friendly", "dairy-free", "nut-free"]
+allergens: "Egg, soy (tamari); some sausages contain wheat, so check the label"
+equipment: "Skillet, air fryer, shallow dish, mixing bowl, instant-read thermometer"
+cookingMethod: "Pan-fry filling, then air-fry"
+flavor: "Savory, garlicky"
+texture: "Crispy, chewy wrapper with juicy filling"
 source: "https://www.instagram.com/reel/DT7K3iRk72Y/"
-nutrition: {"calories": "Unavailable"}
-keywords: ["asian-inspired fusion", "garlicky", "lunch", "snack", "soy", "unknown", "with certified tamari"]
-tags: ["air-fryer", "budget", "dairy-free", "freezer-friendly", "gluten-free", "high-protein", "hot", "kid-friendly", "low-carb", "sweet", "vegan", "vegetarian"]
+ingredients: [{"amount": 1, "unit": "tbsp", "item": "neutral oil"}, {"amount": 2, "unit": "clove", "item": "garlic", "note": "crushed"}, {"amount": 80, "unit": "g", "us": "1 small", "item": "carrot", "note": "finely grated"}, {"amount": 60, "unit": "g", "us": "1/2 small", "item": "onion", "note": "finely diced"}, {"amount": 1, "unit": "tbsp", "item": "tamari"}, {"amount": 300, "unit": "g", "us": "about 2/3 lb", "item": "pork sausage meat", "note": "or sausages with the casings removed"}, {"amount": 2, "item": "large eggs", "note": "beaten, for soaking"}, {"amount": 6, "item": "rice paper wrappers", "note": "about 8.5 in / 22 cm"}, {"item": "cooking spray"}]
+workingInstructions: ["Heat the oil in a nonstick pan over medium heat. Add the garlic, carrot and onion and fry for 3 to 5 minutes, until softened. Stir in the tamari, then transfer to a bowl and let it cool for 10 minutes.", "Add the sausage meat to the cooled vegetables and mix well with your hands. Divide into 6 equal portions and shape each into a log about 4 inches (10 cm) long.", "Beat the eggs in a shallow dish wide enough to hold a rice paper. Dip one wrapper into the egg for 20 to 30 seconds, turning once, until soft and pliable, then lay it flat on a board.", "Place a sausage log near the bottom edge, fold in the sides and roll it up tightly. Put it seam-side down and repeat with the remaining wrappers and filling.", "Heat the air fryer to 380°F (195°C). Spray the basket and the rolls lightly with oil and arrange them in a single layer, not touching.", "Air-fry for 14 to 16 minutes, turning halfway, until golden and crisp. The filling must reach 160°F (71°C) in the center.", "Rest for 3 minutes before serving, as the filling will be very hot."]
+substitutions: ["Chicken or turkey sausage meat for pork (cook to 165°F / 74°C)", "Soy sauce for tamari (tamari is usually wheat-free; soy sauce is not)", "Finely chopped mushrooms or zucchini for the carrot", "Use gluten-free sausages to keep the whole recipe gluten-free"]
+storage: {"fridge": "Refrigerate cooked rolls for up to 2 days.", "reheat": "Re-crisp in the air fryer at 350°F (175°C) for 4 to 5 minutes.", "bestFresh": true}
+nutrition: {"serving": "1 roll", "calories": "225", "protein": "10 g", "carbs": "11 g", "fat": "16 g"}
+workingNutrition: {"calories": "225", "protein": "10 g", "carbs": "11 g", "fat": "16 g", "basis": "per roll"}
+caloriesEstimated: true
+editorNote: "The rice paper, egg soak, garlic, vegetables and tamari come from the creator's reel; the sausage filling, quantities, air-fryer settings and nutrition are our estimates."
+keywords: ["rice paper sausage rolls", "air fryer sausage rolls", "rice paper rolls", "pastry free sausage rolls", "viral rice paper recipe", "crispy rice paper", "party food", "sausage roll recipe"]
 image: "/images/r0075-viral-air-fryer-rice-paper-sausage-rolls.jpg"
 ---
