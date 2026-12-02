@@ -1,0 +1,40 @@
+---
+id: "R0115"
+codeword: "R0115"
+title: "Chipotle Steak Bowl"
+description: "Ribeye marinated in chipotle peppers and adobo, seared and intended for a smoky steak bowl with unrecovered accompaniments."
+sourceIngredients: [{"item": "1 ribeye steak", "unit": "SUBSTITUTION", "note": "1"}, {"item": "Chipotle peppers in adobo sauce", "unit": "Sirloin could lower cost, but is not creator-stated"}, {"item": "Bowl base and toppings were not visible", "unit": "Chipotle paste only after adjusting strength"}]
+editorialCompletionStatus: "culinary-reconstruction"
+provenance: "Culinary reconstruction"
+confidenceLevel: "medium"
+workingIngredients: [{"item": "ribeye steak", "amount": 340, "unit": "g", "us": "1 steak (about 12 oz)"}, {"item": "chipotle peppers in adobo, minced", "amount": 30, "unit": "g", "us": "2 chipotle peppers", "note": "from a can"}, {"item": "adobo sauce (from the can)", "amount": 30, "unit": "ml", "us": "2 tbsp", "estimated": true}, {"item": "garlic, minced", "amount": 9, "unit": "clove", "us": "3 cloves", "estimated": true}, {"item": "olive oil", "amount": 30, "unit": "ml", "us": "2 tbsp", "estimated": true}, {"item": "lime juice", "amount": 15, "unit": "ml", "us": "1 tbsp", "estimated": true}, {"item": "ground cumin", "amount": 3, "unit": "tsp", "us": "1 1/2 tsp", "estimated": true}, {"item": "kosher salt", "amount": 5, "unit": "g", "us": "1 tsp", "estimated": true}, {"item": "black pepper", "amount": 2, "unit": "g", "us": "1/2 tsp", "estimated": true}, {"item": "cooked white or brown rice", "amount": 370, "unit": "g", "us": "2 cups cooked", "note": "bowl base", "estimated": true}, {"item": "cilantro, chopped", "amount": 10, "unit": "g", "us": "handful", "note": "for the rice and garnish", "estimated": true}, {"item": "black beans, drained and rinsed, warmed", "amount": 255, "unit": "g", "us": "1 can (15 oz)", "estimated": true}, {"item": "corn kernels (fresh, frozen, or charred)", "amount": 150, "unit": "g", "us": "1 cup", "estimated": true}, {"item": "avocado", "amount": 150, "unit": "g", "us": "1 avocado, sliced", "estimated": true}, {"item": "cherry tomatoes, halved (or pico de gallo)", "amount": 120, "unit": "g", "us": "3/4 cup", "estimated": true}, {"item": "sour cream or crema", "amount": 30, "unit": "ml", "us": "2 tbsp", "note": "optional, to drizzle", "estimated": true}, {"item": "lime, cut into wedges", "amount": 1, "us": "1 lime", "note": "to serve", "estimated": true}]
+workingInstructions: ["Make the marinade: stir together the minced chipotle peppers, adobo sauce, garlic, olive oil, lime juice, cumin, salt and pepper in a small bowl. Pat the ribeye dry, coat it all over with the marinade, and let it sit at room temperature 30 minutes (or refrigerate up to 4 hours, then bring to room temperature before cooking).", "While the steak marinates, prepare the bowl components: cook the rice, toss it with the chopped cilantro and a squeeze of lime, warm the black beans, and char or warm the corn. Slice the avocado and halve the tomatoes.", "Heat a cast-iron or heavy skillet (or grill pan) over medium-high until very hot, about 2 minutes. Add a thin film of oil, then sear the ribeye 3 to 4 minutes per side for medium-rare, spooning any marinade in the pan over the top. Cook to an internal temperature of 130 to 135 F (54 to 57 C) for medium-rare or 140 F (60 C) for medium; the sugars in the adobo brown fast, so lower the heat if it chars.", "Transfer the steak to a board and rest 5 to 10 minutes (internal temperature rises about 5 F), then slice thinly against the grain.", "Build the bowls: divide the cilantro-lime rice between two bowls and arrange the black beans, corn, tomatoes and avocado on top. Fan the sliced steak over each, drizzle with sour cream or crema if using, and serve with lime wedges."]
+workingYield: 2
+yieldUnit: "bowls"
+workingPrepTime: 20
+workingCookTime: 15
+workingTotalTime: 65
+substitutions: ["Sirloin for ribeye to lower cost (not creator-stated; leaner, so avoid overcooking)", "Chipotle paste in place of canned peppers, adjusted to taste for strength", "Cauliflower rice or a greens base to lower carbs", "Pinto beans for black beans; Greek yogurt for sour cream"]
+storage: {"fridge": "Store components separately in airtight containers up to 3 to 4 days; keep avocado and any crema aside and add fresh.", "freezer": "Cooked steak and rice freeze up to 2 months; freeze avocado, tomato and crema are not recommended.", "reheat": "Warm rice, beans and sliced steak gently in the microwave or a covered pan just until hot; avoid overheating the steak so it stays tender. Add fresh avocado and toppings after reheating.", "bestFresh": true}
+workingNutrition: {"calories": "~720", "protein": "42 g", "carbs": "58 g", "fat": "38 g", "basis": "per bowl"}
+nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
+editorialNotes: {"fromSource": "Verified core: one ribeye steak marinated in chipotle peppers in adobo sauce, seared, intended for a smoky steak bowl; skillet/grill-pan equipment.", "inferred": "The bowl base and toppings were not visible, so a sensible chipotle steak bowl was reconstructed with cilantro-lime rice, black beans, corn, avocado, tomato and crema; marinade supporting quantities (garlic, oil, lime, cumin, salt) and searing temperatures/times are editorial estimates.", "addedForUsability": "Full marinade ratios and marinate time, skillet sear method with safe internal temperatures and rest time, component prep, bowl assembly, and storage guidance; servings set to 2.", "nutritionRecalculated": true}
+ingredients: [{"item": "ribeye steak", "amount": 340, "unit": "g", "us": "1 steak (about 12 oz)"}, {"item": "chipotle peppers in adobo, minced", "amount": 30, "unit": "g", "us": "2 chipotle peppers", "note": "from a can"}, {"item": "adobo sauce (from the can)", "amount": 30, "unit": "ml", "us": "2 tbsp", "estimated": true}, {"item": "garlic, minced", "amount": 9, "unit": "clove", "us": "3 cloves", "estimated": true}, {"item": "olive oil", "amount": 30, "unit": "ml", "us": "2 tbsp", "estimated": true}, {"item": "lime juice", "amount": 15, "unit": "ml", "us": "1 tbsp", "estimated": true}, {"item": "ground cumin", "amount": 3, "unit": "tsp", "us": "1 1/2 tsp", "estimated": true}, {"item": "kosher salt", "amount": 5, "unit": "g", "us": "1 tsp", "estimated": true}, {"item": "black pepper", "amount": 2, "unit": "g", "us": "1/2 tsp", "estimated": true}, {"item": "cooked white or brown rice", "amount": 370, "unit": "g", "us": "2 cups cooked", "note": "bowl base", "estimated": true}, {"item": "cilantro, chopped", "amount": 10, "unit": "g", "us": "handful", "note": "for the rice and garnish", "estimated": true}, {"item": "black beans, drained and rinsed, warmed", "amount": 255, "unit": "g", "us": "1 can (15 oz)", "estimated": true}, {"item": "corn kernels (fresh, frozen, or charred)", "amount": 150, "unit": "g", "us": "1 cup", "estimated": true}, {"item": "avocado", "amount": 150, "unit": "g", "us": "1 avocado, sliced", "estimated": true}, {"item": "cherry tomatoes, halved (or pico de gallo)", "amount": 120, "unit": "g", "us": "3/4 cup", "estimated": true}, {"item": "sour cream or crema", "amount": 30, "unit": "ml", "us": "2 tbsp", "note": "optional, to drizzle", "estimated": true}, {"item": "lime, cut into wedges", "amount": 1, "us": "1 lime", "note": "to serve", "estimated": true}]
+servings: 2
+servingSize: "2 bowls"
+totalTimeMin: 65
+cuisine: "Mexican-inspired"
+meal: "Lunch / dinner"
+mealTags: ["dinner", "lunch"]
+protein: "Ribeye steak"
+proteinTags: ["beef"]
+difficulty: "Medium"
+difficultyText: "Intermediate"
+equipment: "Skillet / grill pan"
+cookingMethod: "Marinate + sear"
+source: "https://www.instagram.com/reel/DXzU2wdxq1Y/"
+verification: "B"
+keywords: ["dinner", "intermediate", "lunch", "mexican-inspired", "ribeye steak"]
+tags: ["grill", "hot"]
+image: "/images/r0115-chipotle-steak-bowl.jpg"
+---

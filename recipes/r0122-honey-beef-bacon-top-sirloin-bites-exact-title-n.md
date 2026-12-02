@@ -1,0 +1,40 @@
+---
+id: "R0122"
+codeword: "R0122"
+title: "Honey Beef-Bacon Top-Sirloin Bites (Exact Title Not Recovered)"
+description: "Top sirloin seasoned with salt, pepper and garlic powder, paired with beef bacon and honey, then baked at 350°F for 10–12 minutes."
+sourceIngredients: [{"item": "Top sirloin (amount not visible)", "unit": "SUBSTITUTION"}, {"item": "Beef bacon — 8 strips | 224 g", "unit": "Another quick-cooking steak cut; not creator-stated", "note": "8 / 224"}, {"item": "Honey — 4 tbsp | 84 g", "unit": "Turkey bacon changes fat and cooking behavior", "note": "4 / 84"}, {"item": "Salt", "unit": "Maple syrup changes flavor and glaze consistency"}, {"item": "Pepper", "unit": "None"}, {"item": "Garlic powder", "unit": "None"}]
+editorialCompletionStatus: "culinary-reconstruction"
+provenance: "Culinary reconstruction"
+confidenceLevel: "medium"
+workingIngredients: [{"item": "top sirloin steak, trimmed and cut into 1-inch (2.5 cm) cubes", "amount": 450, "unit": "g", "us": "1 lb", "note": "Source amount was not visible; ~1 lb pairs cleanly with 8 strips of bacon for roughly 16-18 bites.", "estimated": true}, {"item": "beef bacon, strips halved crosswise", "amount": 224, "unit": "g", "us": "8 strips", "note": "Each half-strip wraps one sirloin cube."}, {"item": "honey", "amount": 84, "unit": "tbsp", "us": "4 tbsp", "note": "For drizzling/glazing before and after baking."}, {"item": "fine salt", "amount": 6, "unit": "tsp", "us": "1 tsp", "note": "Season lightly; beef bacon is already salty.", "estimated": true}, {"item": "black pepper, freshly ground", "amount": 2, "unit": "tsp", "us": "1/2 tsp", "estimated": true}, {"item": "garlic powder", "amount": 3, "unit": "tsp", "us": "1 tsp", "estimated": true}]
+workingInstructions: ["Position a rack in the upper third of the oven and preheat to 350°F (175°C). Line a rimmed baking tray with foil and set a wire rack on top if you have one, so the bacon fat drains and the bottoms crisp.", "Pat the top sirloin cubes very dry with paper towels, then toss in a bowl with the salt, black pepper and garlic powder until evenly coated.", "Cut each beef-bacon strip in half crosswise. Wrap one half-strip snugly around each seasoned sirloin cube and secure with a toothpick. Arrange the bites seam-side down on the rack, spaced about 1 inch apart.", "Drizzle or brush about half the honey (2 tbsp) over the bites. Bake at 350°F (175°C) for 10-12 minutes, until the beef reaches your preferred doneness: 130-135°F (54-57°C) at the center for medium-rare, or 140-145°F (60-63°C) for medium. Check with an instant-read thermometer inserted into a cube's center.", "For crisper bacon, switch the oven to broil (or transfer to a 400°F/205°C air fryer) for a final 2-4 minutes, watching closely, until the bacon edges are browned and rendered. The bacon should be crisp and the honey lightly caramelized.", "Drizzle the remaining honey (2 tbsp) over the hot bites, then let rest 3-5 minutes before serving so juices redistribute. Serve warm as an appetizer or over rice/salad as a main."]
+workingYield: 4
+yieldUnit: "servings (about 16-18 bites)"
+workingPrepTime: 15
+workingCookTime: 15
+workingTotalTime: 30
+substitutions: ["P", "o", "r", "k", " ", "b", "a", "c", "o", "n", " ", "o", "r", " ", "t", "u", "r", "k", "e", "y", " ", "b", "a", "c", "o", "n", " ", "c", "a", "n", " ", "r", "e", "p", "l", "a", "c", "e", " ", "b", "e", "e", "f", " ", "b", "a", "c", "o", "n", " ", "(", "a", "d", "j", "u", "s", "t", " ", "b", "a", "k", "e", " ", "t", "i", "m", "e", ";", " ", "t", "u", "r", "k", "e", "y", " ", "b", "a", "c", "o", "n", " ", "n", "e", "e", "d", "s", " ", "n", "o", " ", "r", "e", "n", "d", "e", "r", "i", "n", "g", " ", "f", "a", "t", " ", "a", "n", "d", " ", "c", "r", "i", "s", "p", "s", " ", "l", "e", "s", "s", ")", ".", " ", "S", "w", "a", "p", " ", "t", "o", "p", " ", "s", "i", "r", "l", "o", "i", "n", " ", "f", "o", "r", " ", "a", "n", "o", "t", "h", "e", "r", " ", "q", "u", "i", "c", "k", "-", "c", "o", "o", "k", "i", "n", "g", " ", "c", "u", "t", " ", "s", "u", "c", "h", " ", "a", "s", " ", "f", "l", "a", "t", " ", "i", "r", "o", "n", ",", " ", "t", "r", "i", "-", "t", "i", "p", " ", "o", "r", " ", "t", "e", "n", "d", "e", "r", "l", "o", "i", "n", " ", "t", "i", "p", "s", ".", " ", "M", "a", "p", "l", "e", " ", "s", "y", "r", "u", "p", " ", "o", "r", " ", "a", " ", "h", "o", "t", "-", "h", "o", "n", "e", "y", " ", "b", "l", "e", "n", "d", " ", "c", "a", "n", " ", "s", "t", "a", "n", "d", " ", "i", "n", " ", "f", "o", "r", " ", "p", "l", "a", "i", "n", " ", "h", "o", "n", "e", "y", " ", "(", "f", "l", "a", "v", "o", "r", " ", "a", "n", "d", " ", "g", "l", "a", "z", "e", " ", "t", "h", "i", "c", "k", "n", "e", "s", "s", " ", "w", "i", "l", "l", " ", "d", "i", "f", "f", "e", "r", ")", ".", " ", "S", "m", "o", "k", "e", "d", " ", "p", "a", "p", "r", "i", "k", "a", " ", "o", "r", " ", "o", "n", "i", "o", "n", " ", "p", "o", "w", "d", "e", "r", " ", "c", "a", "n", " ", "e", "x", "t", "e", "n", "d", " ", "t", "h", "e", " ", "s", "e", "a", "s", "o", "n", "i", "n", "g", "."]
+storage: {"fridge": "Store cooled bites in an airtight container up to 3 days.", "freezer": "Freeze cooked, cooled bites up to 2 months; thaw overnight in the fridge before reheating.", "reheat": "Reheat in a 350°F (175°C) oven or air fryer for 4-6 minutes until hot and the bacon re-crisps; avoid the microwave, which softens the bacon.", "bestFresh": true}
+workingNutrition: {"calories": "~330", "protein": "33 g", "carbs": "17 g", "fat": "15 g", "basis": "per serving"}
+nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
+editorialNotes: {"fromSource": "Creator-stated core: top sirloin seasoned with salt, pepper and garlic powder; beef bacon (8 strips / 224 g); honey (4 tbsp / 84 g); baked at 350°F for 10-12 minutes.", "inferred": "Sirloin quantity (~1 lb) inferred to balance 8 bacon strips into wrappable bites. Wrapping method, toothpick securing, honey applied in two stages, and doneness temperatures are editorial estimates consistent with the stated ingredients and bake.", "addedForUsability": "Added 1-inch cube size, seasoning amounts, upper-rack/wire-rack setup, medium-rare and medium internal temps (54-57°C / 130-135°F and 60-63°C / 140-145°F), an optional broil/air-fry step to crisp the bacon (350°F baking alone may leave it soft), and a rest step. Title standardized because the exact original title was not recovered.", "nutritionRecalculated": true}
+ingredients: [{"item": "top sirloin steak, trimmed and cut into 1-inch (2.5 cm) cubes", "amount": 450, "unit": "g", "us": "1 lb", "note": "Source amount was not visible; ~1 lb pairs cleanly with 8 strips of bacon for roughly 16-18 bites.", "estimated": true}, {"item": "beef bacon, strips halved crosswise", "amount": 224, "unit": "g", "us": "8 strips", "note": "Each half-strip wraps one sirloin cube."}, {"item": "honey", "amount": 84, "unit": "tbsp", "us": "4 tbsp", "note": "For drizzling/glazing before and after baking."}, {"item": "fine salt", "amount": 6, "unit": "tsp", "us": "1 tsp", "note": "Season lightly; beef bacon is already salty.", "estimated": true}, {"item": "black pepper, freshly ground", "amount": 2, "unit": "tsp", "us": "1/2 tsp", "estimated": true}, {"item": "garlic powder", "amount": 3, "unit": "tsp", "us": "1 tsp", "estimated": true}]
+servings: 4
+servingSize: "4 servings (about 16-18 bites)"
+totalTimeMin: 30
+cuisine: "American"
+meal: "Dinner / appetizer"
+mealTags: ["dinner"]
+protein: "Top sirloin"
+proteinTags: ["beef", "bacon"]
+difficulty: "Medium"
+difficultyText: "Intermediate"
+equipment: "Oven + baking tray"
+cookingMethod: "Bake"
+source: "https://www.instagram.com/reel/DW2CsnAElmj/"
+verification: "B"
+keywords: ["american", "appetizer", "dinner", "honey", "intermediate", "top sirloin"]
+tags: ["hot", "low-calorie"]
+image: "/images/r0122-honey-beef-bacon-top-sirloin-bites-exact-title-n.jpg"
+---

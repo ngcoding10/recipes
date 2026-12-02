@@ -2,54 +2,19 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import RecipeLibrary from '../components/RecipeLibrary.tsx';
-import type { RecipeData } from '../lib/types';
-import { scorer } from '../lib/scorer';
+import { toRecipeData } from '../lib/collection';
 import '../styles/library.css';
-import '../styles/data.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entries = await getCollection('recipes');
-
-const recipes: RecipeData[] = entries.map((entry) => {
-  const d = entry.data;
-  const check = scorer.scoreItems(d.ingredients.map((i) => i.item));
-  return {
-    slug: entry.id,
-    title: d.title,
-    codeword: d.codeword,
-    servings: d.servings,
-    prepTime: d.prepTime,
-    cookTime: d.cookTime,
-    totalTime: d.prepTime + d.cookTime,
-    ingredients: d.ingredients,
-    cuisine: d.cuisine,
-    mealType: d.mealType,
-    protein: d.protein,
-    dietary: d.dietary,
-    difficulty: d.difficulty,
-    spiceLevel: d.spiceLevel,
-    season: d.season,
-    occasion: d.occasion,
-    equipment: d.equipment,
-    source: d.source,
-    rating: d.rating,
-    dateAdded: d.dateAdded ? d.dateAdded.toISOString() : undefined,
-    tags: d.tags,
-    image: d.image ? `${base}${d.image}` : undefined,
-    ingredientScore: check.score,
-    flagged: check.flagged.map((h) => h.name),
-  };
-});
+const recipes = entries.map((e) => toRecipeData(e, base));
 ---
 
-<Base title="The Pantry — my recipe library">
-  <section class="hero container">
-    <p class="hero__eyebrow">The Pantry</p>
-    <h1 class="hero__title">Everything I cook, <em>by codeword</em>.</h1>
-    <p class="hero__lede">
-      A personal library of {recipes.length} recipes. Search a nickname, filter by what's in
-      the fridge and how much time you've got, and cook.
-    </p>
+<Base title="The Pantry — recipes, a new-recipe maker and a label scanner" description="91 recipes searchable by ingredient or codeword, a tool that writes new recipes from what you have, and a scanner that scores every ingredient on a label.">
+  <section class="page-head container">
+    <p class="page-head__eyebrow">The Pantry</p>
+    <h1 class="page-head__title">Recipes <em>by codeword</em>.</h1>
+    <p class="page-head__lede">{recipes.length} recipes, searchable by ingredient, codeword or tag. Pick a meal, add a keyword, and cook.</p>
   </section>
 
   <div class="container">

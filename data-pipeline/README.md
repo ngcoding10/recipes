@@ -1,32 +1,27 @@
-# Ingredient data pipeline
+# Product and ingredient database pipeline
 
-These Python scripts built the ingredient database behind the Ingredients, Products and Check a label pages. The site does not run them. It only reads what they export:
+Builds the data behind the Products and Ingredients pages. The site does not run these scripts. It only reads their output:
 
 | File | What it is |
 |---|---|
-| `src/data/ingredients.json` | every scored ingredient (one page each) |
-| `src/data/ingredients-lite.json` | id, name, score, type, for client-side lookups |
-| `src/data/scoring.json` | the scoring rules and label parser patterns, so the site scores labels exactly like the pipeline |
-| `public/data/brands.json` | brand index |
-| `public/data/p/*.json` | products, grouped by brand, loaded on demand |
+| `public/data/brands.json` | brand index: name, key, product count, file, average score |
+| `public/data/p/*.json` | 416,454 products grouped by brand, loaded one brand at a time |
+| `public/data/flags.json` | every distinct flagged ingredient, referenced by the product files |
 | `public/data/upc/*.json` | barcode to product file |
+| `src/data/ingredient-db.json` | 552 ingredients with regulatory research and their scanner score |
+| `src/data/product-stats.json` | counts shown on the pages |
 
-## Changing a score
+## How it was built (November 2026)
 
-Every score is one line in `rules.txt`: `name | type | score | pattern | evidence note`. To change one:
+1. `s5_build.py` and `s7_site_export.py` parse USDA FoodData Central branded food labels (newest label per barcode) plus 158 labels checked on brand and retailer pages, and collect the ingredient research (IARC, Prop 65, NTP, FDA, state laws, EU and EFSA).
+2. `score_memo.ts` scores every product with **the site's own scanner** (`src/lib/label.ts`, food mode, evidence scoring), so a product's score here matches what the Scan page gives for the same label. It runs on a copy of `label.ts` whose matchers cache their results. The output is identical but runs about 8 times faster.
+3. `fix.ts` re-scores labels the scanner could not read because the word "ingredients" appears inside the list. 84 are still unreadable and show as not scored.
+4. `post.ts` writes the files above and gives each ingredient its scanner score.
 
-1. Edit the line in `rules.txt`.
-2. Rerun `s5_build.py`, then `s7_site_export.py`.
-3. Rebuild the site.
+## Re-scoring after a score change
 
-The scripts use absolute paths from the machine that built them (`/home/claude/...`) and need the raw USDA FoodData Central branded foods table and the Open Food Facts taxonomies, which are too large to keep in this repo. Update the paths at the top of each script if you rerun them.
+Run `npm run build:products` (`data-pipeline/rescore.mjs`). It needs nothing outside this repo: every product shard keeps its label text, so the script re-runs the current scanner over all 416,454 labels (about two minutes) and rewrites the product shards, flags, brand averages, ingredient-page scores and stats. Run it after `npm run build:data` whenever scores or the matcher change, so Products, Ingredients and Scan agree. The original build scripts below (`score_memo.ts`, `fix.ts`, `post.ts`) are kept for reference; they used paths on the machine that first built the data.
 
-## Checking the site scorer
+Scores therefore follow the scanner's rule in `scripts/build-scores.py`: any cancer link scores 0. To change a score, edit that script and `src/data/additives.ts` as before, then rerun steps 2 to 4.
 
-`parity-test.ts` scores a sample of labels with the TypeScript scorer (`src/lib/scoring.ts`) and compares the result with the pipeline's. The last run matched on 40,154 of 40,158 labels.
-
-```bash
-node --experimental-strip-types data-pipeline/parity-test.ts sample.json
-```
-
-`sample.json` is an array of `[ingredient text, [expected flagged ingredient ids]]`.
+The scripts use absolute paths from the machine that built them, and need the raw USDA data, which is too large for this repo.

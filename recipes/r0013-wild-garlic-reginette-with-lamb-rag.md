@@ -1,0 +1,48 @@
+---
+id: "R0013"
+codeword: "R0013"
+title: "Wild-Garlic Reginette with Lamb Ragù"
+description: "Fresh wild-garlic pasta shaped into reginette and paired with a slow, savory lamb ragù."
+sourceIngredients: [{"item": "Wild garlic pasta dough - full formula not visible"}, {"item": "Lamb ragù - full meat, aromatic, liquid and seasoning quantities not visible"}]
+sourceInstructions: ["Prepare a fresh pasta dough incorporating wild garlic.", "Roll and cut the dough into reginette, creating a rough surface that holds sauce.", "Cook the lamb ragù until the meat is tender and the sauce concentrated.", "Boil the pasta and finish it in the ragù with enough pasta water to emulsify."]
+editorialCompletionStatus: "culinary-reconstruction"
+provenance: "Culinary reconstruction"
+confidenceLevel: "medium"
+workingIngredients: [{"item": "\"00\" flour (or all-purpose)", "amount": 200, "unit": "g", "us": "1 1/2 cups", "note": "for the pasta dough", "estimated": true}, {"item": "semolina flour", "amount": 100, "unit": "g", "us": "3/4 cup", "note": "adds bite; extra for dusting", "estimated": true}, {"item": "eggs", "amount": 2, "us": "2 large", "estimated": true}, {"item": "egg yolks", "amount": 2, "us": "2 large", "estimated": true}, {"item": "wild garlic (ramson) leaves", "amount": 40, "unit": "g", "us": "1 packed cup", "note": "blanched and finely puréed; sub 30 g spinach + 1 grated garlic clove", "estimated": true}, {"item": "olive oil", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "for the dough", "estimated": true}, {"item": "boneless lamb shoulder", "amount": 600, "unit": "g", "us": "1 1/3 lb", "note": "cut into 2 cm cubes or coarsely minced", "estimated": true}, {"item": "onion", "amount": 1, "us": "1 medium", "note": "finely diced", "estimated": true}, {"item": "carrot", "amount": 1, "us": "1 medium", "note": "finely diced", "estimated": true}, {"item": "celery", "amount": 1, "us": "1 stalk", "note": "finely diced", "estimated": true}, {"item": "garlic", "amount": 3, "unit": "clove", "us": "3 cloves", "note": "minced", "estimated": true}, {"item": "tomato paste", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "dry red wine", "amount": 240, "unit": "ml", "us": "1 cup", "estimated": true}, {"item": "canned crushed tomatoes", "amount": 400, "unit": "g", "us": "1 can (14 oz)", "estimated": true}, {"item": "lamb or beef stock", "amount": 480, "unit": "ml", "us": "2 cups", "note": "warm; add more as needed", "estimated": true}, {"item": "rosemary", "amount": 1, "us": "1 sprig", "estimated": true}, {"item": "thyme", "amount": 2, "us": "2 sprigs", "estimated": true}, {"item": "olive oil", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "for browning", "estimated": true}, {"item": "salt and black pepper", "us": "to taste", "estimated": true}, {"item": "Pecorino Romano or Parmesan", "amount": 40, "unit": "g", "us": "1/2 cup", "note": "finely grated, for finishing", "estimated": true}]
+workingInstructions: ["Make the dough: blanch the wild-garlic leaves in boiling water for 15 seconds, shock in ice water, squeeze very dry, then purée with the eggs, yolks and olive oil until vivid green. Mound the \"00\" and semolina flours, make a well, add the green egg mixture, and bring together into a stiff dough. Knead 8-10 minutes until smooth and elastic. Wrap and rest at room temperature 30-45 minutes.", "Start the ragù while the dough rests. Pat the lamb dry and season with salt and pepper. Heat 2 tbsp olive oil in a Dutch oven (about 5-6 qt / 24 cm) over medium-high. Brown the lamb in batches, 6-8 minutes per batch, until deeply colored; remove and set aside.", "Lower heat to medium, add the onion, carrot and celery, and cook 6-8 minutes until softened. Add garlic and tomato paste and cook 1-2 minutes until the paste darkens.", "Pour in the red wine, scrape up the browned bits, and simmer 3-4 minutes until reduced by half. Return the lamb with the crushed tomatoes, stock, rosemary and thyme. Bring to a gentle simmer.", "Cover partly and cook on low, 2 to 2 1/2 hours, stirring occasionally and adding a splash of stock if it looks dry, until the lamb is fork-tender and shreds easily (safe well beyond the 145°F/63°C mark for lamb; braising takes it to fall-apart). Shred any large pieces, adjust salt and pepper, and keep warm. The finished sauce should be thick and glossy.", "Roll the pasta: divide dough into 4 pieces. Working one at a time (keep the rest wrapped), roll through a pasta machine down to the second-thinnest setting, then cut into wide ribbons about 2 cm across with a fluted (rippled) wheel to make reginette. Dust with semolina and hold on a tray. (Fresh pasta cooks fast, so have the ragù hot first.)", "Bring a large pot of well-salted water to a rolling boil. Cook the reginette 2-3 minutes until just al dente, reserving 240 ml (1 cup) pasta water before draining.", "Transfer the pasta directly into the ragù with a ladle of pasta water. Toss over medium heat 1-2 minutes, loosening with more pasta water until the sauce clings and emulsifies. Off heat, fold in half the cheese. Serve topped with the remaining cheese."]
+workingYield: 4
+yieldUnit: "servings"
+workingPrepTime: 60
+workingCookTime: 150
+workingTotalTime: 210
+substitutions: ["No wild garlic: use 30 g blanched spinach plus 1 grated raw garlic clove for color and aroma.", "Lamb shoulder: lamb leg or a mix of ground lamb and beef both work.", "Reginette: any wide ribbon like pappardelle or fettuccine, fresh or dried.", "Red wine: replace with extra stock plus 1 tsp red wine vinegar for non-alcoholic."]
+storage: {"fridge": "Sauce keeps 3-4 days airtight; cooked pasta best kept separate 1-2 days.", "freezer": "Ragù freezes well up to 3 months; freeze uncooked cut pasta on a tray then bag up to 1 month.", "reheat": "Warm ragù gently on the stove with a splash of stock or water; cook frozen pasta straight from frozen, adding 1 minute.", "bestFresh": true}
+workingNutrition: {"calories": "~720", "protein": "38 g", "carbs": "68 g", "fat": "30 g", "basis": "per serving"}
+nutritionBasis: "CALCULATED FROM EDITORIAL WORKING RECIPE"
+editorialNotes: {"fromSource": "Wild-garlic fresh pasta cut into reginette and a slow lamb ragù, pasta finished in the sauce with pasta water.", "inferred": "Full dough formula (flour blend, eggs/yolks, wild-garlic quantity) and the ragù's meat cut, soffritto, wine, tomato, stock and aromatics were not visible and are editorial estimates for a balanced 4-serving dish.", "addedForUsability": "Added quantities, blanching method for the herb, browning and braise times/temperatures, doneness cues, rolling settings and finishing technique.", "nutritionRecalculated": true}
+ingredients: [{"item": "\"00\" flour (or all-purpose)", "amount": 200, "unit": "g", "us": "1 1/2 cups", "note": "for the pasta dough", "estimated": true}, {"item": "semolina flour", "amount": 100, "unit": "g", "us": "3/4 cup", "note": "adds bite; extra for dusting", "estimated": true}, {"item": "eggs", "amount": 2, "us": "2 large", "estimated": true}, {"item": "egg yolks", "amount": 2, "us": "2 large", "estimated": true}, {"item": "wild garlic (ramson) leaves", "amount": 40, "unit": "g", "us": "1 packed cup", "note": "blanched and finely puréed; sub 30 g spinach + 1 grated garlic clove", "estimated": true}, {"item": "olive oil", "amount": 1, "unit": "tbsp", "us": "1 tbsp", "note": "for the dough", "estimated": true}, {"item": "boneless lamb shoulder", "amount": 600, "unit": "g", "us": "1 1/3 lb", "note": "cut into 2 cm cubes or coarsely minced", "estimated": true}, {"item": "onion", "amount": 1, "us": "1 medium", "note": "finely diced", "estimated": true}, {"item": "carrot", "amount": 1, "us": "1 medium", "note": "finely diced", "estimated": true}, {"item": "celery", "amount": 1, "us": "1 stalk", "note": "finely diced", "estimated": true}, {"item": "garlic", "amount": 3, "unit": "clove", "us": "3 cloves", "note": "minced", "estimated": true}, {"item": "tomato paste", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "estimated": true}, {"item": "dry red wine", "amount": 240, "unit": "ml", "us": "1 cup", "estimated": true}, {"item": "canned crushed tomatoes", "amount": 400, "unit": "g", "us": "1 can (14 oz)", "estimated": true}, {"item": "lamb or beef stock", "amount": 480, "unit": "ml", "us": "2 cups", "note": "warm; add more as needed", "estimated": true}, {"item": "rosemary", "amount": 1, "us": "1 sprig", "estimated": true}, {"item": "thyme", "amount": 2, "us": "2 sprigs", "estimated": true}, {"item": "olive oil", "amount": 2, "unit": "tbsp", "us": "2 tbsp", "note": "for browning", "estimated": true}, {"item": "salt and black pepper", "us": "to taste", "estimated": true}, {"item": "Pecorino Romano or Parmesan", "amount": 40, "unit": "g", "us": "1/2 cup", "note": "finely grated, for finishing", "estimated": true}]
+servings: 4
+totalTimeMin: 210
+totalTimeText: "Likely long; not stated"
+cuisine: "Italian"
+meal: "Dinner"
+mealTags: ["dinner"]
+protein: "Lamb"
+proteinTags: ["lamb"]
+difficulty: "Hard"
+difficultyText: "Advanced"
+cost: "$$$"
+allergens: "Wheat/gluten; likely egg"
+equipment: "Pasta tools + Dutch oven"
+cookingMethod: "Fresh pasta + braise"
+flavor: "Herbaceous, rich, savory"
+texture: "Silky sauce, ridged pasta"
+mealPrep: "Ragù: excellent"
+freezer: "Ragù: yes"
+source: "https://www.instagram.com/reel/DJzTppuIIl0/"
+verification: "C"
+nutrition: {"serving": ""}
+keywords: ["advanced", "dinner", "dinner party", "fresh pasta", "herbaceous", "italian", "lamb", "lamb ragu", "reginette", "rich", "ridged pasta", "savory", "silky sauce", "weekend cooking", "weekend project", "wild garlic"]
+tags: ["hot"]
+image: "/images/r0013-wild-garlic-reginette-with-lamb-rag.jpg"
+---
