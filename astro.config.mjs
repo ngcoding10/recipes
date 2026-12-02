@@ -1,13 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import { SITE_URL } from './site.config.mjs';
 
-// NOTE: `site` and `base` are set for GitHub Pages project-site deployment.
-// The site will live at https://<user>.github.io/recipes/
-// If you deploy to a custom domain or a user/organization page, set base to '/'.
+// `site` and `base` both come from SITE_URL in site.config.mjs; change the address there only.
+const url = new URL(SITE_URL);
+
 export default defineConfig({
-  site: 'https://ngcoding10.github.io',
-  base: '/recipes',
+  site: url.origin,
+  base: url.pathname.replace(/\/$/, '') || '/',
   trailingSlash: 'ignore',
   integrations: [react()],
   build: {
