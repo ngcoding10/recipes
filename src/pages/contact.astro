@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CONTACT_EMAIL, FEEDBACK_URL } from '../config/site';
+import { CONTACT_EMAIL, FEEDBACK_URL, HAS_CONTACT_EMAIL } from '../config/site';
 import '../styles/tools.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Base title="Contact — The Pantry" description="How to reach The Pantry: questions, corrections, privacy requests and recipe takedown requests.">
@@ -14,8 +15,14 @@ import '../styles/tools.css';
   <div class="container container--narrow tools prose">
     <div class="card-surface tools__card">
       <h2 class="section-title">Email</h2>
-      <p class="tools__muted" style="margin-top:0"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      <p class="tools__muted">For privacy requests (a copy or deletion of your data), say which Google account you signed in with. Signed-in visitors can also delete their data themselves from the Account page.</p>
+      {HAS_CONTACT_EMAIL ? (
+        <>
+          <p class="tools__muted" style="margin-top:0"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p class="tools__muted">For privacy requests (a copy or deletion of your data), say which Google account you signed in with. Signed-in visitors can also delete their data themselves from the Account page.</p>
+        </>
+      ) : (
+        <p class="tools__muted" style="margin-top:0">Email is not set up yet. Until it is, use the issue tracker below. Signed-in visitors can delete their data themselves from the <a href={`${base}/account/`}>Account page</a>.</p>
+      )}
     </div>
 
     <div class="card-surface tools__card">
