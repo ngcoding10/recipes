@@ -41,6 +41,9 @@ const INFO = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Narrow on purpose: blocks plugins (<object>/<embed>), <base> tag hijacking and forms posting to other sites,
+         without limiting scripts, images or connections (sign-in, ads, analytics and the AI calls keep working). -->
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa" />
