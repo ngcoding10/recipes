@@ -75,7 +75,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
 const thumb = (img?: string) => (img && img.endsWith('.jpg') ? img.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp') : img);
 // schema.org/Recipe for search engines. The share/structured-data image is the original JPEG.
 const pageUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
-const jsonLd = recipeJsonLd(entry, pageUrl, d.image && !d.image.endsWith('.svg') ? new URL(`${base}${d.image}`, Astro.site).href : undefined);
+const jsonLd = recipeJsonLd(entry, pageUrl, d.image && !d.image.endsWith('.svg') ? new URL(`${base}${d.image}`, Astro.site).href : undefined, new URL(`${base}/about/`, Astro.site).href);
 ---
 
 <Base title={`${d.title} — The Pantry`} description={d.description ?? d.title} image={d.image && !d.image.endsWith('.svg') ? `${base}${d.image}` : undefined}>

@@ -24,11 +24,19 @@ function ingredientLine(i: Ingredient): string {
   return [qty, i.item].filter(Boolean).join(' ') + (i.note ? `, ${i.note}` : '');
 }
 
-export function recipeJsonLd(entry: CollectionEntry<'recipes'>, pageUrl: string, imageUrl?: string): string {
+/**
+ * @param aboutUrl The site's About page: the recipe write-ups are The Pantry's own (each one credits the
+ *                 creator's original video in `isBasedOn`), so The Pantry is the author.
+ */
+export function recipeJsonLd(entry: CollectionEntry<'recipes'>, pageUrl: string, imageUrl?: string, aboutUrl?: string): string {
   const d = entry.data;
   const ingredients: Ingredient[] = d.ingredients ?? [];
   const steps = (d.workingInstructions?.length ? d.workingInstructions : d.sourceInstructions) ?? [];
   const yieldCount = d.workingYield ?? d.servings;
+  // Google reads the number of servings as a plain number, and the nutrition below is per serving. A recipe
+  // that makes countable things ("Makes 8 bites", nutrition per bite) adds that wording as a second yield.
+  const itemUnit = d.yieldUnit && d.yieldUnit !== 'servings' ? d.yieldUnit : undefined;
+  const recipeYield = yieldCount ? (itemUnit ? [String(yieldCount), `${yieldCount} ${itemUnit}`] : String(yieldCount)) : undefined;
   const nut = d.workingNutrition ?? d.nutrition;
   const calories = num(d.workingNutrition?.calories ?? d.nutrition?.calories);
   const grams = (s?: string) => (num(s) ? `${num(s)} g` : undefined);
@@ -49,6 +57,7 @@ export function recipeJsonLd(entry: CollectionEntry<'recipes'>, pageUrl: string,
     name: d.title,
     description: d.description,
     image: imageUrl ? [imageUrl] : undefined,
+    author: { '@type': 'Organization', name: 'The Pantry', url: aboutUrl },
     url: pageUrl,
     recipeCategory: d.mealTags?.length ? d.mealTags.join(', ') : d.meal,
     recipeCuisine: d.cuisine,
@@ -56,7 +65,7 @@ export function recipeJsonLd(entry: CollectionEntry<'recipes'>, pageUrl: string,
     prepTime: duration(d.workingPrepTime),
     cookTime: duration(d.workingCookTime),
     totalTime: duration(d.workingTotalTime ?? d.totalTimeMin),
-    recipeYield: yieldCount ? `${yieldCount} ${d.yieldUnit ?? (yieldCount === 1 ? 'serving' : 'servings')}` : undefined,
+    recipeYield,
     recipeIngredient: ingredients.length ? ingredients.map(ingredientLine) : undefined,
     recipeInstructions: steps.length ? steps.map((text) => ({ '@type': 'HowToStep', text })) : undefined,
     nutrition,
