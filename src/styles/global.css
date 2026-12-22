@@ -401,7 +401,8 @@ main { flex: 1; }
   border-radius: 999px; font-size: 0.85rem; font-weight: 700; line-height: 1.4;
 }
 .ktoken--green { background: var(--primary); }
-.ktoken__x { border: 0; background: transparent; color: var(--on-ink); font-size: 1.05rem; line-height: 1; padding: 0 0.3rem; opacity: 0.8; border-radius: 50%; }
+/* A 24 px tap target; the negative margins keep the token the same size as before. */
+.ktoken__x { display: grid; place-items: center; min-width: 24px; min-height: 24px; margin: -4px -2px; border: 0; background: transparent; color: var(--on-ink); font-size: 1.05rem; line-height: 1; padding: 0; opacity: 0.8; border-radius: 50%; }
 .ktoken__x:hover { opacity: 1; background: color-mix(in oklch, var(--on-ink), transparent 80%); }
 
 /* choice chips */
@@ -411,7 +412,7 @@ main { flex: 1; }
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 .choice:hover { border-color: var(--ink-faint); color: var(--ink); }
-.choice--on { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.choice--on, .choice--on:hover { background: var(--ink); border-color: var(--ink); color: var(--on-ink); } /* hover must not dim a picked chip's text */
 /* a spelling suggestion for something already in the list: "brocoli → broccoli", with a way to keep it as typed */
 .choice--fix { display: inline-flex; align-items: center; padding: 0; border-color: var(--primary, var(--ink-faint)); color: var(--ink); }
 .choice--fix s { color: var(--ink-faint); }

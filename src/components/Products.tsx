@@ -12,7 +12,16 @@ interface Shard { b: string[]; p: ProductRow[] }
 
 const compact = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const PAGE = 50;
-const SUGGEST = ['DORITOS', 'SKITTLES', 'REESES', 'COREPOWER', 'DAVID', 'COCACOLA', 'GATORADE', 'TAKIS', 'OREO', 'CELSIUS', 'CHOMPS', 'CHEEZIT'];
+/**
+ * Example brands offered before any search: [key in brands.json, name as shown]. The names are written
+ * here rather than looked up, so the buttons are in the page's HTML before the brand index (about 1.4 MB)
+ * arrives and the page does not jump when it does.
+ */
+const SUGGEST: Array<[string, string]> = [
+  ['DORITOS', 'Doritos'], ['SKITTLES', 'Skittles'], ['REESES', "Reese's"], ['COREPOWER', 'Core Power'],
+  ['DAVID', 'David'], ['COCACOLA', 'Coca-Cola'], ['GATORADE', 'Gatorade'], ['TAKIS', 'Takis'],
+  ['OREO', 'Oreo'], ['CELSIUS', 'Celsius'], ['CHOMPS', 'Chomps'], ['CHEEZIT', 'Cheez-It'],
+];
 const grade = (s: number) => (s < 0 ? 'none' : s >= 75 ? 'excellent' : s >= 50 ? 'good' : s >= 25 ? 'poor' : 'bad');
 const shown = (s: number) => (s < 0 ? '–' : String(s));
 const GRADE_LABEL: Record<string, string> = { excellent: 'Excellent', good: 'Good', poor: 'Poor', bad: 'Bad', none: 'Not scored' };
@@ -163,7 +172,8 @@ export default function Products({ base }: { base: string }) {
     return list;
   }, [shard, brand, brandProducts, productFuzzy, filter, sort, open, limit]);
 
-  const suggestions = useMemo(() => SUGGEST.map((k) => brandByKey.get(k)).filter(Boolean) as BrandRow[], [brandByKey]);
+  // All of them until the index arrives; after that, only brands that are really in it.
+  const suggestions = useMemo(() => (brands ? SUGGEST.filter(([k]) => brandByKey.has(k)) : SUGGEST), [brands, brandByKey]);
 
   return (
     <div>
@@ -181,13 +191,14 @@ export default function Products({ base }: { base: string }) {
       </form>
 
       {notice && <p className="notice notice--amber" style={{ marginTop: '0.85rem' }} role="status">{notice}</p>}
-      {!brands && !notice && <p className="tools__hint"><span className="spinner spinner--dark" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '0.4rem' }} />Loading the product index…</p>}
+      {/* Only while someone is waiting for the index: the starting view below needs nothing from it. */}
+      {!brands && !notice && (q.trim() !== '' || brandKey !== '') && <p className="tools__hint"><span className="spinner spinner--dark" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '0.4rem' }} />Loading the product index…</p>}
 
-      {brands && !q.trim() && !brand && (
+      {!q.trim() && (brands ? !brand : !brandKey && !notice) && (
         <div style={{ marginTop: '1rem' }}>
           <div className="chips">
-            {suggestions.map((b) => (
-              <button key={b[1]} type="button" className="pill pill--green" style={{ border: 0, cursor: 'pointer' }} onClick={() => pick(b[1])}>{b[0]}</button>
+            {suggestions.map(([key, name]) => (
+              <button key={key} type="button" className="pill pill--green" style={{ border: 0, cursor: 'pointer' }} onClick={() => pick(key)}>{name}</button>
             ))}
           </div>
           <p className="tools__hint">Type a brand ("doritos", "core power"), add words to narrow to one product ("takis fuego"), or enter the barcode digits.</p>

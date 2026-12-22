@@ -39,6 +39,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The label-scoring and search tests. If one fails, the run stops here and the live site
+      # keeps its last good version instead of publishing the broken change.
+      - name: Run the tests
+        run: npm test
+
       - name: Build site
         run: npm run build
 

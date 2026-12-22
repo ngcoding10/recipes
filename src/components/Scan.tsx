@@ -197,8 +197,8 @@ export default function Scan({ base }: Props) {
           {stage === 'error' && <p className="notice notice--red" style={{ marginTop: '0.75rem' }}>{status} You can still paste the text below.</p>}
           {(stage === 'ready' || stage === 'error' || pasteMode) && (
             <div className="field" style={{ marginTop: '0.9rem' }}>
-              <span className="field__label">{stage === 'ready' ? 'Text we read (fix any mistakes and the score updates)' : 'Ingredient list'}</span>
-              <textarea className="input scan__ocr" value={text} onChange={(e) => setText(e.target.value)} placeholder="Ingredients: sugar, wheat flour, palm oil, cocoa, emulsifier (soy lecithin), E102, salt…  or  Aqua, Glycerin, Parfum, Phenoxyethanol…" />
+              <label className="field__label" htmlFor="scan-text">{stage === 'ready' ? 'Text we read (fix any mistakes and the score updates)' : 'Ingredient list'}</label>
+              <textarea id="scan-text" className="input scan__ocr" value={text} onChange={(e) => setText(e.target.value)} placeholder="Ingredients: sugar, wheat flour, palm oil, cocoa, emulsifier (soy lecithin), E102, salt…  or  Aqua, Glycerin, Parfum, Phenoxyethanol…" />
               {pasteMode && !file && <div className="tools__row"><button className="btn-link" onClick={() => setPasteMode(false)}>Use a photo instead</button></div>}
             </div>
           )}
@@ -211,10 +211,10 @@ export default function Scan({ base }: Props) {
           <div className="card-surface tools__card">
             <div className="scan__modes">
               <div className="scan__mode">
-                <span className="field__label">Product</span>
-                <div className="segmented">
+                <span className="field__label" id="scan-kind">Product</span>
+                <div className="segmented" role="group" aria-labelledby="scan-kind">
                   {(['auto', 'food', 'cosmetic', 'household'] as KindChoice[]).map((k) => (
-                    <button key={k} type="button" className={`segmented__btn${kind === k ? ' segmented__btn--on' : ''}`} onClick={() => setKind(k)}>
+                    <button key={k} type="button" className={`segmented__btn${kind === k ? ' segmented__btn--on' : ''}`} aria-pressed={kind === k} onClick={() => setKind(k)}>
                       {k === 'auto' ? `Auto (${KIND_LABEL[analysis.detectedKind]})` : KIND_LABEL[k]}
                     </button>
                   ))}

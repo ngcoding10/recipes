@@ -5,7 +5,7 @@ scanner that scores every ingredient. Static site on GitHub Pages; Google sign-i
 the AI features run on a shared Firebase backend that lives in another repository.
 
 - **Live site:** https://ngcoding10.github.io/recipes/ (also served at https://ascoding11.github.io/recipes/, same accounts; see [`docs/ASCODING.md`](docs/ASCODING.md))
-- **Built with:** [Astro](https://astro.build) + React islands, Fraunces + Manrope, no CSS framework.
+- **Built with:** [Astro](https://astro.build) + React islands, the Recursive font (self-hosted through Fontsource), no CSS framework.
 - **Backend (sign-in, database, AI):** [`docs/BACKEND.md`](docs/BACKEND.md)
 - **How ingredients are scored:** [`docs/SCORING.md`](docs/SCORING.md)
 
@@ -15,7 +15,7 @@ the AI features run on a shared Firebase backend that lives in another repositor
 
 | Page | What it does |
 |---|---|
-| **Library** (`/`) | All 91 recipes. Meal tabs, keyword chips, typo-tolerant search, filters for time, protein, tags, difficulty, cost and source level. Filter state lives in the URL. |
+| **Library** (`/`) | All 88 recipes. Meal tabs, keyword chips, typo-tolerant search, filters for time, protein, tags, difficulty, cost and source level. Filter state lives in the URL. |
 | **Recipe** (`/r0001-…/`) | Servings scaler, edit-any-amount scaling, session-only tick boxes, storage, nutrition, substitutions, an ingredient check, and *Source & accuracy notes* with provenance badges. |
 | **Cook** (`/pantry/`) | Type what you have; the library is ranked by how many of those ingredients each recipe uses. |
 | **New** (`/new/`) | Pick Breakfast, Lunch, Dinner, Snack or Dessert, servings, time and diet, and Claude writes a complete recipe from your ingredients. Optionally only what you listed, and away from anything this site scores 0. The result is checked against the ingredient database and can be saved, copied or printed. |

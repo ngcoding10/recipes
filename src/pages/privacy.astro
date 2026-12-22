@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CONTACT_EMAIL } from '../config/site';
+import { CONTACT_EMAIL, HAS_CONTACT_EMAIL } from '../config/site';
 import '../styles/tools.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -78,7 +78,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <div class="card-surface tools__card">
       <h2 class="section-title">Questions or removal requests</h2>
-      <p class="tools__muted" style="margin-top:0">Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or see the <a href={`${base}/contact/`}>contact page</a>. Creators who want a recipe taken down can ask there too.</p>
+      <p class="tools__muted" style="margin-top:0">{HAS_CONTACT_EMAIL ? <>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or see</> : 'See'} the <a href={`${base}/contact/`}>contact page</a>. Creators who want a recipe taken down can ask there too.</p>
     </div>
   </div>
 </Base>
