@@ -14,7 +14,7 @@ if (isMainThread) {
   for (const l of rows) {
     const r = JSON.parse(l); const { sh, count, produce } = E.features(E.analyze('Ingredients: ' + r.t, { kind: 'food' }).items); if (!sh.size) continue;
     const pt = L.nutriPoints({ kcal: r.kcal, satFat: r.sat, sugar: r.sug, sodium: r.na, fiber: r.fib, protein: r.pro, fat: r.fat }, r.type, produce).points;
-    out.push(JSON.stringify({ y: L.pointsToScore(pt, r.type === 'drink'), ty: r.type, n: count, f: +r.fold, s: [...sh].map(([a, b]) => [a, +b.toFixed(4)]) }));
+    out.push(JSON.stringify({ y: L.pointsToScore(pt, r.type === 'drink'), ty: r.type, n: count, f: +r.fold, s: [...sh].map(([a, b]) => [a, +b.toFixed(4)]), v: [r.kcal, r.sug, r.sat, r.na, r.fib, r.pro] }));
   }
   parentPort.postMessage(out.join('\n'));
 }

@@ -8,7 +8,9 @@
 // (category, note) pair), every ingredient page and every distinct product flag gets 1–4 sources,
 // all from the registry in src/lib/sources.ts and all on an allowed host.
 // Links: every registry URL is fetched (browser User-Agent, redirects followed). HTTP 200 is
-// required; 403 is accepted only from EFSA and its Wiley journal host, which block bots.
+// required. Hosts that refuse scripts are checked another way: EUR-Lex documents against the EU
+// Publications Office, journal articles against the DOI register. 403 is otherwise accepted only
+// from EFSA and its Wiley journal host.
 import { readFileSync, mkdtempSync } from 'node:fs';
 import { execFileSync, execFile } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -115,14 +117,20 @@ if (VERBOSE) {
 if (!OFFLINE) {
   const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
   const BOT_BLOCKERS = /^(www\.)?efsa\.europa\.eu$|^efsa\.onlinelibrary\.wiley\.com$|^onlinelibrary\.wiley\.com$/;
-  const fetchStatus = (url) => new Promise((resolve) => {
+  const fetchStatus = (url, accept = 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8') => new Promise((resolve) => {
     execFile('curl', ['-s', '-o', '/dev/null', '-L', '--max-redirs', '10', '--max-time', '45', '-A', UA,
-      '-H', 'Accept: text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8', '-H', 'Accept-Language: en',
+      '-H', `Accept: ${accept}`, '-H', 'Accept-Language: en',
       '-w', '%{http_code} %{url_effective}', url], (err, stdout) => {
       const [code, final] = (stdout || '000 ').split(' ');
       resolve({ url, code: Number(code), final: final || url });
     });
   });
+  /** For pages that answer scripts with a robot check: does the official register know this document? */
+  const registered = async (url) => {
+    const eli = url.match(/eur-lex\.europa\.eu\/eli\/(reg|dir|dec|reg_impl|reg_del)\/(\d{4})\/(\d+)\//);
+    const api = eli ? `https://publications.europa.eu/resource/celex/3${eli[2]}${eli[1].startsWith('reg') ? 'R' : eli[1] === 'dir' ? 'L' : 'D'}${eli[3].padStart(4, '0')}` : url.startsWith('https://doi.org/') ? url.replace('doi.org/', 'doi.org/api/handles/') : null;
+    return api ? (await fetchStatus(api, eli ? 'application/rdf+xml' : 'application/json')).code === 200 : false;
+  };
   const ids = Object.keys(S.REGISTRY);
   const results = [];
   const queue = [...ids];
@@ -142,8 +150,9 @@ if (!OFFLINE) {
     const r = results.find((x) => x.id === id);
     const host = new URL(r.final).host;
     const blocked = /unblock\.federalregister\.gov|captcha/i.test(r.final);
-    const ok = !blocked && (r.code === 200 || (r.code === 403 && BOT_BLOCKERS.test(host)));
-    console.log(`  ${ok ? 'ok ' : 'BAD'} ${r.code} ${id.padEnd(14)} ${r.url}${r.final !== r.url ? `  → ${r.final}` : ''}`);
+    const viaRegister = !blocked && (r.code === 202 || r.code === 403) && !BOT_BLOCKERS.test(host) && (await registered(r.url));
+    const ok = !blocked && (r.code === 200 || viaRegister || (r.code === 403 && BOT_BLOCKERS.test(host)));
+    console.log(`  ${ok ? (viaRegister ? 'reg' : 'ok ') : 'BAD'} ${r.code} ${id.padEnd(14)} ${r.url}${r.final !== r.url ? `  → ${r.final}` : ''}`);
     if (!ok) problems.push(`link ${id}: HTTP ${r.code} ${r.url}${blocked ? ' (bot-block page)' : ''}`);
   }
 }

@@ -37,5 +37,20 @@ mae=float(np.abs(p-y[te]).mean()); print('exported model MAE',round(mae,2),'same
 Xd=X.copy(); Xd[:,-2]=0
 g=H(max_iter=60,max_leaf_nodes=15,learning_rate=0.15,min_samples_leaf=40).fit(Xd[tr],100.0*d[tr]); td=trees(g); bd=float(g._baseline_prediction[0][0]); q=run(td,bd,Xd[te])>=50
 print('drink precision',round(d[te][q].mean(),3),'recall',round(q[d[te]].mean(),3))
+# ---- one small model per nutrient, for the "Sugar / Calories / Salt" rows when only ingredients are given ----
+# Each predicts Nutri-Score points (0-10, or 0-5 for fibre and protein); the site shows four bands.
+V=np.array([r['v'] for r in R],np.float64); kj=V[:,0]*4.184
+def steps(v,c): return (v[:,None]>np.array(c)).sum(1)
+E=[335*i for i in range(1,11)]; S=[4.5,9,13.5,18,22.5,27,31,36,40,45]
+P={'energy':np.where(d,steps(kj,[0,30,60,90,120,150,180,210,240,270]),steps(kj,E)),'sugar':np.where(d,steps(V[:,1],[0,1.5,3,4.5,6,7.5,9,10.5,12,13.5]),steps(V[:,1],S)),
+   'satFat':steps(V[:,2],range(1,11)),'sodium':steps(V[:,3],[90*i for i in range(1,11)]),'fiber':steps(V[:,4],[.9,1.9,2.8,3.7,4.7]),'protein':steps(V[:,5],[1.6,3.2,4.8,6.4,8])}
+band=lambda k,p: np.digitize(p,[1.5,3.5] if k in('fiber','protein') else [1.5,3.5,6.5])
+N={}
+for k,t in P.items():
+    h=H(max_iter=50,max_leaf_nodes=20,learning_rate=0.18,min_samples_leaf=80,l2_regularization=1.0,max_bins=64).fit(X[tr],t[tr].astype(float)); q=trees(h); b0=float(h._baseline_prediction[0][0]); e=run(q,b0,X[te])
+    A,B=band(k,e),band(k,t[te]); c=np.bincount(B)/len(B)
+    N[k]={'base':round(b0,3),'trees':q,'exact':round(100*float((A==B).mean())),'near':round(100*float((abs(A-B)<=1).mean()))}
+    print(k,'right band %d%%, within one band %d%% (always guessing the most common band: %d%%)'%(N[k]['exact'],N[k]['near'],100*c.max()))
 json.dump({'targets':T,'base':round(b,3),'mae':round(mae,1),'trees':ts,'drink':{'targets':T,'base':round(bd,3),'mae':0,'trees':td}},open('data/db/nutrition-model.json','w'),separators=(',',':'))
+json.dump({'targets':T,'rows':N},open('data/db/nutrient-model.json','w'),separators=(',',':'))
 print('labels: train',tr.sum(),'test',te.sum())

@@ -31,7 +31,8 @@ const PRODUCE = new Set(['=Vegetables', '=Fruit', '=Dried fruit', '=Legumes', '=
 export function producePct(s: Map<Target, number>): number { let p = 0; for (const [t, x] of s) if (PRODUCE.has(t)) p += x; return Math.round(p * 100); }
 
 export interface Tree { f: number[]; t: number[]; l: number[]; r: number[]; v: number[] }
-export interface NutritionModel { targets: Target[]; base: number; trees: Tree[]; mae: number }
+export interface Forest { base: number; trees: Tree[] }
+export interface NutritionModel extends Forest { targets: Target[]; mae: number }
 
 /** Features: share per target, then position-free facts. Must match train-nutrition.py. */
 export function vector(s: Map<Target, number>, targets: Target[], drink: boolean, count: number): Float32Array {
@@ -40,12 +41,13 @@ export function vector(s: Map<Target, number>, targets: Target[], drink: boolean
   x[targets.length] = drink ? 1 : 0; x[targets.length + 1] = count;
   return x;
 }
-/** Estimated Yuka-style nutrition score, 0–100. */
-export function estimate(m: NutritionModel, x: Float32Array): number {
+export function run(m: Forest, x: Float32Array): number {
   let y = m.base;
   for (const t of m.trees) { let i = 0; while (t.f[i] >= 0) i = x[t.f[i]] <= t.t[i] ? t.l[i] : t.r[i]; y += t.v[i]; }
-  return Math.max(0, Math.min(100, y));
+  return y;
 }
+/** Estimated Yuka-style nutrition score, 0–100. */
+export const estimate = (m: NutritionModel, x: Float32Array): number => Math.max(0, Math.min(100, run(m, x)));
 
 const WATERY = /^(?:=Water|=Fruit juice|=Tea|=Coffee|=Plant milks|=Packaging gases)$/;
 /** Guess whether a list is a drink: a watery first ingredient and nothing starchy or meaty after it. */

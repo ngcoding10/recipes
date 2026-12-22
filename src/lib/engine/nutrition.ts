@@ -48,3 +48,22 @@ export function pointsToScore(points: number, drink: boolean): number {
 export function nutriGrade(points: number, drink: boolean): 'A' | 'B' | 'C' | 'D' | 'E' {
   return drink ? (points <= 1 ? 'B' : points <= 5 ? 'C' : points <= 9 ? 'D' : 'E') : points <= -1 ? 'A' : points <= 2 ? 'B' : points <= 10 ? 'C' : points <= 18 ? 'D' : 'E';
 }
+
+// ---- the rows shown under the score ----
+export type FactId = 'sugar' | 'energy' | 'satFat' | 'sodium' | 'fiber' | 'protein';
+/** level: 0 best … 3 worst for sugar, calories, fat and salt; 0 little, 1 some, 2 lots for fibre and protein. */
+export interface Fact { id: FactId; level: number; points: number; good: boolean; text: string; estimated: boolean }
+const WORDS: Record<FactId, string[]> = {
+  sugar: ['Low sugar', 'A little sugar', 'Quite sweet', 'Way too sweet'],
+  energy: ['Low in calories', 'Calories are okay', 'A bit heavy on calories', 'Very high in calories'],
+  satFat: ['Low saturated fat', 'Some saturated fat', 'Quite fatty', 'Loaded with saturated fat'],
+  sodium: ['Low salt', 'Salt is okay', 'Quite salty', 'Way too salty'],
+  fiber: ['Not much fibre', 'Some fibre', 'Lots of fibre'],
+  protein: ['Not much protein', 'Some protein', 'Lots of protein'],
+};
+const isBonus = (id: FactId) => id === 'fiber' || id === 'protein';
+/** Nutri-Score points → one of four levels (three for fibre and protein). Same cuts as train-nutrition.py. */
+export const levelOf = (id: FactId, p: number): number => (isBonus(id) ? [1.5, 3.5] : [1.5, 3.5, 6.5]).filter((c) => p >= c).length;
+export function fact(id: FactId, points: number, estimated: boolean): Fact {
+  const level = levelOf(id, points); return { id, level, points, estimated, good: isBonus(id) ? level > 0 : level < 2, text: WORDS[id][level] };
+}

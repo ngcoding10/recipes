@@ -1,5 +1,7 @@
 /**
- * Yuka-style risk tiers for the reviewed entries in additives.ts.
+ * Yuka-style risk tiers for the reviewed entries in additives.ts: the second, softer grading
+ * profile. The default (no-risk) profile ignores the overrides below for anything with a cancer
+ * link and always calls it high risk; see src/lib/engine/grade.ts.
  *
  * Tier: 0 green (risk-free) · 1 yellow (limited) · 2 orange (moderate) · 3 red (high risk).
  *

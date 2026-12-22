@@ -28,7 +28,7 @@ export interface Vocab {
   rules?: Array<[RegExp, Target]>;
 }
 
-const PROCESS = /\b(?:dried|juice|concentrate|sugar|oil|syrup|pickled|candied|extract|sauce|flavor|jam|powder|smoked|salted|marinated|breaded|fried|cured|sweetened|glazed|chip|butter|milk|cheese|broth|stock|soup|vinegar|wine|flour|starch|protein|color|seasoning|salt)\b/;
+const PROCESS = /\b(?:dried|juice|concentrate|sugar|oil|syrup|pickled|candied|extract|sauce|flavor|jam|powder|smoked|salted|marinated|breaded|fried|cured|sweetened|glazed|chip|butter|milk|cheese|broth|stock|soup|vinegar|wine|flour|starch|protein|color|seasoning|salt|fiber|gum)\b/;
 const TAIL = /\s(?:puree|paste|powder|pulp|peel|zest|rind|leaf|root|stalk|stem|floret|segment|wedge|ring|cube|slice|flake|granule|crumble|meat|flesh|sprout|shoot|bulb|skin|heart|spear|tip|half|piece|bit|dice|coin|stick|shred|blend|mix|medley|filet|fillet|loin|portion|bean|berry|kernel|seed|fruit|vegetable|solid|green|top|crown|cut|strip|chunk|particle)$/;
 const FOODISH = new Set(['=Vegetables', '=Fruit', '=Herbs and spices', '=Nuts and seeds', '=Legumes', '=Fish and seafood', 'mushroom', 'seaweed', 'petal', '=Whole grains', '=Poultry']);
 

@@ -2,7 +2,7 @@
 //
 // In  (data/db, see data/db/README.md): names.tsv (every ingredient name counted on real labels),
 //     taxonomy.json (Open Food Facts), fda.json (FDA Substances Added to Food), inci.json and
-//     annex.json (EU cosmetics inventory and annexes), nutrition-model.json.
+//     annex.json (EU cosmetics inventory and annexes), nutrition-model.json, nutrient-model.json.
 // Out (public/data/db): core.json + model.json (what the scanner needs), cosmetics.json,
 //     f/*.json and c/*.json (browse and search, by the first two letters of any word), t/*.json
 //     (words in other languages, by first letter), stats.json.
@@ -37,14 +37,12 @@ const src = (refs) => refs.map((r) => {
   if (i === undefined) { let o = orgs.indexOf(r.org); if (o < 0) o = orgs.push(r.org) - 1; i = sources.push([o, r.title, r.url]) - 1; srcIx.set(id, i); }
   return i;
 });
-const pages = new Map(); for (const p of readJson('src/data/ingredient-db.json')) if (p.scanner && !pages.has(p.scanner.name)) pages.set(p.scanner.name, p.id);
-for (const p of readJson('src/data/ingredient-db.json')) if (p.scanner && (p.name === p.scanner.name)) pages.set(p.scanner.name, p.id);
 const SERIOUS = /carcino|cancer|endocrin|hormon|reproducti|\bDNA\b|genotox/i;
 const rows = new Map();
 for (const r of L.allRatings()) {
   const refs = r.entry ? L.sourcesForAdditive(r.entry) : L.sourcesForFlag(r.name, r.cat, r.why);
   const flags = (r.additive ? 1 : 0) | (L.isTrace(r.id) ? 2 : 0) | (r.published ? 4 : 0) | (r.basis === 'reviewed' ? 8 : 0) | (r.carc || SERIOUS.test(r.why + r.evidence) ? 16 : 0);
-  rows.set(r.id, [r.id, r.name, r.cat, r.tier, r.score, r.strict, r.why, r.evidence, r.e ?? '', flags, r.carc === 'classified' ? 1 : r.carc ? 2 : 0, src(refs), pages.get(r.name) ?? '']);
+  rows.set(r.id, [r.id, r.name, r.cat, r.score, r.yuka, r.why, r.evidence, r.e ?? '', flags, r.carc?.level === 'classified' ? 1 : r.carc ? 2 : 0, r.carc?.why ?? '', src(refs), r.plain ? [r.plain.tags.join(), r.plain.sure, r.plain.is, r.plain.deal] : 0]);
 }
 const pack = (map, reviewed, ids) => { // key lists per rating
   const out = [{}, {}]; const ix = new Map(ids.map((id, i) => [id, i]));
@@ -86,7 +84,7 @@ const cosmeticFirst = [...L.ADDITIVES].filter(skin).sort((a, b) => Number(!a.dom
 for (const a of cosmeticFirst) { cset(L.key(a.name.replace(/\(.*?\)/g, '')), '=' + a.name, true); for (const al of a.aliases) if (!al.endsWith('-')) cset(L.key(al), '=' + a.name, true); }
 const annex = readJson(IN + 'annex.json'); const inci = readJson(IN + 'inci.json');
 const hair = new Set(inci.filter((x) => x[1] === 'hair-dyeing').map((x) => L.key(x[0]))); const ckey = (n) => L.key(n);
-const crow = new Map(Object.entries(L.COSMETIC_GROUPS).map(([id, f]) => [id, [id, f.label, f.cat, L.tierOf(f.score), f.score, f.score, f.why, '', '', 1 | (id === 'c:banned' ? 16 : 0), 0, src([{ org: 'EU', title: 'CosIng: cosmetic ingredient database', url: 'https://ec.europa.eu/growth/tools-databases/cosing/' }]), '']]));
+const crow = new Map(Object.entries(L.COSMETIC_GROUPS).map(([id, f]) => [id, [id, f.label, f.cat, f.score, f.score, f.why, '', '', 1 | (id === 'c:banned' ? 16 : 0), 0, '', src([{ org: 'EU', title: 'CosIng: cosmetic ingredient database', url: 'https://ec.europa.eu/growth/tools-databases/cosing/' }]), 0]]));
 const byRule = (k) => L.COSMETIC_RULES.find(([re]) => re.test(k))?.[1];
 const cosEntries = new Map(); const cadd = (name, to, basis) => { const id = ckey(name); if (id && !cosEntries.has(id)) cosEntries.set(id, { name: pretty(name), to, basis }); };
 for (const [a, to] of [['II', 'c:banned'], ['VI', 'c:uv'], ['V', 'c:preservative'], ['III', 'c:restricted'], ['IV', 'c:colorant']]) for (const n of annex[a]) {
@@ -108,8 +106,9 @@ const cosRows = [...new Set([...cmap.values(), ...L.COSMETIC_RULES.map((r) => r[
   if (crow.has(id)) return crow.get(id);
   const r = [...rows.get(id)]; const a = L.rating(id).entry; const t = a?.topical;
   if (t && !a.yuka) {
-    r[10] = t.carc ? (t.carc.level === 'classified' ? 1 : 2) : 0; r[3] = t.carc ? (t.carc.level === 'classified' ? 3 : 2) : L.tierOf(t.score); r[4] = t.carc ? (r[3] === 3 ? 15 : 37) : t.score; r[5] = t.score;
-    r[6] = t.carc ? t.carc.why : t.score >= 75 ? 'No concern identified for use on skin.' : r[6]; r[7] = t.carc ? r[7] : ''; r[9] = (r[9] & ~16) | (t.carc ? 16 : 0);
+    const c = t.carc?.level === 'classified';
+    r[3] = t.carc ? L.carcScore(t.carc) : t.score; r[4] = t.carc ? (c ? 15 : 37) : t.score; r[5] = t.carc ? t.carc.why : t.score >= 75 ? 'No concern identified for use on skin.' : r[5];
+    r[6] = t.carc ? r[6] : ''; r[8] = (r[8] & ~16) | (t.carc ? 16 : 0); r[9] = t.carc ? (c ? 1 : 2) : 0; r[10] = t.carc?.why ?? ''; r[12] = 0; // the plain words are about eating it
   }
   return r;
 });
@@ -119,7 +118,7 @@ const cosIds = cosRows.map((r) => r[0]); const cosIx = new Map(cosIds.map((id, i
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(join(OUT, 'f'), { recursive: true }); mkdirSync(join(OUT, 'c')); mkdirSync(join(OUT, 't'));
 const built = new Date().toISOString().slice(0, 10); const sizes = {};
 const file = (rs, map, rev) => { const [reviewed, foods] = pack(map, rev, rs.map((r) => r[0])); const used = [...new Set(rs.flatMap((r) => r[11]))]; const ix = new Map(used.map((s, i) => [s, i])); return { built, orgs, sources: used.map((i) => sources[i]), ratings: rs.map((r) => [...r.slice(0, 11), r[11].map((i) => ix.get(i)), r[12]]), reviewed, foods }; };
-sizes.core = put('core.json', file(foodRows, vocab.map, vocab.reviewed)); sizes.cosmetics = put('cosmetics.json', file(cosRows, cmap, crev)); sizes.model = put('model.json', readJson(IN + 'nutrition-model.json'));
+sizes.core = put('core.json', file(foodRows, vocab.map, vocab.reviewed)); sizes.cosmetics = put('cosmetics.json', file(cosRows, cmap, crev)); sizes.model = put('model.json', { ...readJson(IN + 'nutrition-model.json'), rows: readJson(IN + 'nutrient-model.json').rows });
 function shards(dir, list, ix) {
   const by = new Map();
   for (const e of list) { const row = [e.name, ix.get(e.to), e.n ?? 0, e.basis]; for (const p of new Set(L.fold(e.name).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map((w) => w.slice(0, 2)))) (by.get(p) ?? by.set(p, []).get(p)).push(row); }
@@ -131,9 +130,9 @@ sizes.f = shards('f', list, foodIx); sizes.c = shards('c', [...cosEntries.values
 const letters = {}; for (const [k, en] of synonyms) (letters[/^[a-z]/.test(k) ? k[0] : '0'] ??= {})[k] = en;
 sizes.t = Object.entries(letters).map(([l, m]) => put(`t/${l}.json`, m)).reduce((a, b) => a + b, 0);
 const top = list.filter((e) => e.n > 0).sort((a, b) => b.n - a.n).slice(0, 400).map((e) => [e.name, foodIx.get(e.to), e.n, e.basis]); sizes.top = put('top.json', top);
-const tierCount = (l, rs, ix) => [0, 1, 2, 3].map((t) => l.filter((e) => rs[ix.get(e.to)][3] === t).length);
+const tierCount = (l, rs, ix) => [0, 1, 2, 3].map((t) => l.filter((e) => L.tierOf(rs[ix.get(e.to)][3]) === t).length);
 const basisCount = (l) => [0, 1, 2].map((b) => l.filter((e) => e.basis === b).length);
-const stats = { built, words: synonyms.size, languages: readJson(IN + 'translations.json').langs.length, food: list.length, cosmetics: cosEntries.size, names: seenNames.size, wholeFoods: list.filter((e) => e.wf > 0).length, reviewed: foodRows.filter((r) => r[9] & 8).length, foodTiers: tierCount(list, foodRows, foodIx), cosmeticTiers: tierCount([...cosEntries.values()], cosRows, cosIx), foodBasis: basisCount(list), cosmeticBasis: basisCount([...cosEntries.values()]), labels: 1171475, usMentionsRated: +(100 * tally.rated / tally.mentions).toFixed(2), wfMentionsRated: +(100 * tally.wfRated / tally.wf).toFixed(2), wfLabels: 7294 };
+const stats = { built, words: synonyms.size, languages: readJson(IN + 'translations.json').langs.length, food: list.length, cosmetics: cosEntries.size, names: seenNames.size, wholeFoods: list.filter((e) => e.wf > 0).length, reviewed: foodRows.filter((r) => r[8] & 8).length, explained: foodRows.filter((r) => r[12]).length, foodTiers: tierCount(list, foodRows, foodIx), cosmeticTiers: tierCount([...cosEntries.values()], cosRows, cosIx), foodBasis: basisCount(list), cosmeticBasis: basisCount([...cosEntries.values()]), labels: 1171475, usMentionsRated: +(100 * tally.rated / tally.mentions).toFixed(2), wfMentionsRated: +(100 * tally.wfRated / tally.wf).toFixed(2), wfLabels: 7294 };
 put('stats.json', stats); writeFileSync(join(ROOT, 'src/data/db-stats.json'), JSON.stringify(stats, null, 1) + '\n');
 unrated.sort((a, b) => b[1] - a[1]); writeFileSync(join(ROOT, IN, 'unrated.tsv'), 'name\tus_labels\twhole_foods_labels\tas_printed\n' + unrated.map((u) => u.join('\t')).join('\n') + '\n');
 console.log(stats, sizes, { fromLabels, addedByFda: afterFda - fromLabels, addedByVocabulary: entries.size - afterFda, fdaNew, unrated: unrated.length });

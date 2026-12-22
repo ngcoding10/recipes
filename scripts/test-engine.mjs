@@ -37,8 +37,13 @@ test('nested lists, headings, percentages and claims', () => {
 test('names resolve to the right rating', () => {
   for (const [raw, want] of [['modified corn starch', 'Modified starch'], ['peanut butter', 'Nuts and seeds'], ['hydrogenated palm kernel oil', 'Palm oil'], ['partially hydrogenated soybean oil', 'Partially hydrogenated oil (trans fat)'], ['non-hydrogenated shortening', 'Vegetable oil (type not stated)'],
     ['fully hydrogenated cottonseed oil', 'Fully hydrogenated / interesterified fat'], ['caramel color', 'Caramel colour (class not stated)'], ['E150d', 'Caramel IV (sulphite ammonia caramel)'], ['INS 330', 'Citric acid / citrates'], ['organic freeze-dried diced strawberries', 'Fruit'], ['honey smoked turkey breast', 'Processed meat'],
-    ['thiamine mononitrate', 'Added vitamins and minerals'], ['thiamine mono-nitrate', 'Added vitamins and minerals'], ['pregelatinized wheat starch', 'Starches (unmodified)'], ['vanilla extract', 'Alcohol-based flavour extracts'], ['glucono delta-lactone', 'Gluconates'], ['hearts of palm', 'Vegetables'], ['cane sugar vinegar', 'Acetic acid / vinegar / acetates'],
+    ['thiamine mononitrate', 'Added vitamins and minerals'], ['thiamine mono-nitrate', 'Added vitamins and minerals'], ['pregelatinized wheat starch', 'Starches (unmodified)'], ['vanilla extract', 'Alcohol-based flavour extracts'], ['glucono delta-lactone', 'Gluconates'], ['hearts of palm', 'Vegetables'], ['cane sugar vinegar', 'Vinegar'], ['sodium diacetate', 'Acetate preservatives'], ['vanilla bean', 'Herbs and spices'],
     ['uncured bacon', 'Processed meat'], ['disodium EDTA', 'Calcium disodium EDTA'], ['sucarlose', 'Sucralose'], ['tartrazlne', 'Tartrazine (Yellow 5)']]) eq(name(raw), want, raw);
+});
+test('protein, diet and sugar-free label names', () => {
+  for (const [raw, want] of [['guarana seed extract', 'Caffeine (added)'], ['maltitol syrup', 'Maltitol'], ['hydrogenated starch hydrolysate', 'Lactitol / isomalt / polyglycitol'], ['hydrolyzed whey protein isolate', 'Whey / milk proteins'], ['hydrolyzed soy protein', 'Hydrolysed vegetable protein'], ['vitamin E acetate', 'Added vitamins and minerals'],
+    ['monkfruit extract', 'Monk fruit'], ['modified plant-based oil (EPG)', 'Esterified propoxylated glycerol (EPG)'], ['epg', 'Esterified propoxylated glycerol (EPG)'], ['reb', 'Steviol glycosides (stevia)'], ['reb m', 'Steviol glycosides (stevia)'], ['bovine collagen peptides', 'Collagen peptides'], ['medium chain triglycerides', 'MCT oil'], ['MCT oil powder', 'MCT oil'],
+    ['isomalto-oligosaccharides', 'Isomalto-oligosaccharides (IMO)'], ['isomalt', 'Lactitol / isomalt / polyglycitol'], ['allulose syrup', 'Allulose'], ['L-carnitine L-tartrate', 'L-carnitine'], ['creatine monohydrate', 'Creatine'], ['acesulfame potassium', 'Acesulfame K'], ['resistant maltodextrin', 'Dietary fibres (inulin, psyllium)'], ['gum base', 'Gum base'], ['bitter orange peel', 'Fruit']]) eq(name(raw), want, raw);
 });
 test('sodium citrate is never read as nitrite', () => { eq(name('sodium citrate'), 'Citric acid / citrates'); eq(name('sodium nitrite'), 'Sodium nitrite'); });
 test('nonsense is left unrated, not guessed', () => { for (const x of ['zzqqplonk', 'blorptastic', 'processed with alkali', '2%']) eq(name(x), undefined, x); const a = E.analyze('Ingredients: water, blorptastic'); eq(a.unrated.length, 1); eq(a.rated, 1); });
@@ -53,13 +58,18 @@ test('weights, red cap and organic points', () => {
   const facts = { kcal: 60, satFat: 0, sugar: 3, sodium: 20, fiber: 3, protein: 4 };
   const clean = E.analyze('Ingredients: tomatoes, water, basil', { nutrition: facts }); eq(clean.score, 90); eq(clean.nutrition.estimated, false);
   eq(E.analyze('Ingredients: tomatoes, water, basil', { nutrition: facts, organic: true }).score, 100);
-  eq(E.analyze('Ingredients: tomatoes, water, basil, sucralose', { nutrition: facts }).score, 49, 'one high-risk additive caps at 49');
-  eq(E.analyze('Ingredients: tomatoes, water, basil, xanthan gum', { nutrition: facts }).score, 84, 'limited risk −6');
-  eq(E.analyze('Ingredients: tomatoes, water, basil, phosphoric acid', { nutrition: facts }).score, 75, 'moderate risk −15');
+  const y = (t) => E.analyze(`Ingredients: tomatoes, water, basil, ${t}`, { nutrition: facts, profile: 'yuka' }).score; const r = (t) => E.analyze(`Ingredients: tomatoes, water, basil, ${t}`, { nutrition: facts }).score;
+  eq(y('sucralose'), 49, 'Yuka-style: one high-risk additive caps at 49'); eq(y('xanthan gum'), 84, 'limited risk −6'); eq(y('phosphoric acid'), 75, 'moderate risk −15');
+  eq(r('xanthan gum'), 84); eq(r('phosphoric acid'), 74, 'no-risk: moderate risk can never be Excellent'); eq(r('sucralose'), 24, 'no-risk: one high-risk ingredient is Bad'); eq(r('sucralose, aspartame'), 20, 'each further one costs 4 more');
 });
-test('scores stay in 1–100, and strict is never softer', () => {
+test('any cancer link, even a possible one, is high risk and makes a food Bad', () => {
+  for (const f of ['core', 'cosmetics']) for (const x of readJson(`public/data/db/${f}.json`).ratings) if (x[9]) ok(x[3] < 25, `${f}: ${x[1]} ${x[3]}`);
+  for (const [t, w] of [['aspartame', 'possible'], ['potassium sorbate', 'link'], ['red meat', 'probable'], ['palm oil', 'link'], ['sodium nitrite', 'probable'], ['bacon', 'known']]) { const x = E.lookup(t).rating; ok(x.tags.includes(w), `${t}: ${x.tags}`); ok(E.analyze(`Ingredients: oats, water, ${t}`).score < 25, t); }
+  ok(E.analyze('Ingredients: oats, water, sugar').score > 24, 'plain sugar is judged by nutrition, not capped');
+});
+test('scores stay in 1–100, and no-risk is never softer than Yuka-style', () => {
   for (const t of ['sugar', 'water', 'Ingredients: pork, salt, sodium nitrite', 'Ingredients: oats, almonds, dates, cinnamon', 'Sugar, corn syrup, red 40, yellow 5, titanium dioxide', 'aspartame, acesulfame K, sucralose, BHA, BHT']) {
-    const y = E.analyze(t); const s = E.analyze(t, { profile: 'strict' }); ok(y.score >= 1 && y.score <= 100, t); ok(s.score <= y.score, `${t}: strict ${s.score} > ${y.score}`);
+    const s = E.analyze(t); const y = E.analyze(t, { profile: 'yuka' }); for (const a of [s, y]) ok(a.score >= 1 && a.score <= 100, t); ok(s.score <= y.score, `${t}: ${s.score} > ${y.score}`);
   }
 });
 test('sane order: whole foods beat candy and hot dogs', () => {
@@ -73,11 +83,25 @@ test('cosmetics: a red ingredient keeps it under 25, orange under 50, clean at 5
 });
 
 // ---- database integrity ----
-test('every rating is complete and in its colour band', () => {
-  const band = [[75, 100], [50, 74], [25, 49], [1, 24]];
-  for (const f of ['core', 'cosmetics']) for (const r of readJson(`public/data/db/${f}.json`).ratings) { ok(r[4] >= band[r[3]][0] && r[4] <= band[r[3]][1], `${f}: ${r[1]} tier ${r[3]} score ${r[4]}`); ok(r[6].length > 5, `${r[1]} has no reason`); ok(r[11].length > 0, `${r[1]} has no source`); }
+test('every rating is complete', () => {
+  for (const f of ['core', 'cosmetics']) for (const r of readJson(`public/data/db/${f}.json`).ratings) { ok(r[3] >= 1 && r[3] <= 100 && r[4] >= 1 && r[4] <= 100, `${f}: ${r[1]} ${r[3]} ${r[4]}`); ok(r[5].length > 5, `${r[1]} has no reason`); ok(r[11].length > 0, `${r[1]} has no source`); }
+  for (const r of E.ratings.values()) ok(r.score <= r.yuka, `${r.name}: no-risk ${r.score} is softer than ${r.yuka}`);
 });
-test('Yuka-published tiers are applied as published', () => { for (const a of L.ADDITIVES) if (a.yuka) { const r = E.ratings.get('=' + a.name); if (r) { eq(r.tier, { green: 0, yellow: 1, orange: 2, red: 3 }[a.yuka], a.name); ok(r.published, a.name); } } });
+test('every risky food has a plain explanation, and only cancer links carry a cancer tag', () => {
+  const SKIP = /contaminant|solvent|pesticide|herbicide|fungicide|insecticide|flame|monomer|plasticiser|packaging\b(?! gas)|fuel|industrial|sterilant|metabolite/;
+  const food = (r) => { const d = [].concat(r.entry?.domain ?? 'any'); return d.includes('any') || d.includes('food'); }; const all = L.allRatings(); const names = new Set(all.map((r) => r.name));
+  assert.deepEqual([...L.PLAIN.keys()].filter((k) => !names.has(k)), []);
+  assert.deepEqual(all.filter((r) => food(r) && r.score < 75 && !r.plain && !SKIP.test(r.cat)).map((r) => r.name), []);
+  for (const r of all) if (r.plain) { eq(!!r.carc, r.plain.tags.some((t) => L.CANCER_TAGS.includes(t)), r.name); for (const t of r.plain.tags) ok(L.HAZARDS[t], `${r.name}: unknown tag ${t}`); ok([1, 2, 3].includes(r.plain.sure) && r.plain.is.length > 10 && r.plain.deal.length > 20, r.name); ok((r.plain.is + r.plain.deal).length < 330, `${r.name}: explanation too long`); }
+});
+test('sugar, calories, fat, salt, fibre and protein rows', () => {
+  const f = (t, o) => Object.fromEntries(E.analyze('Ingredients: ' + t, o).facts.map((x) => [x.id, x]));
+  const cola = f('carbonated water, high fructose corn syrup, caramel color, phosphoric acid'); eq(cola.sugar.level, 3); ok(cola.sugar.estimated && !cola.sugar.good);
+  const oats = f('whole grain rolled oats'); eq(oats.sugar.level, 0); ok(oats.fiber.good); eq(Object.keys(oats).length, 6);
+  const real = f('oats, honey', { nutrition: { kcal: 400, satFat: 1, sugar: 30, sodium: 700, fiber: 1, protein: 9 } }); eq(real.sugar.level, 2); eq(real.sodium.level, 3); eq(real.fiber.good, false); eq(real.protein.level, 2); ok(!real.sugar.estimated);
+  for (const x of Object.values(f('water'))) if (x.id !== 'fiber' && x.id !== 'protein') eq(x.level, 0, x.id);
+});
+test('Yuka-published tiers are applied as published in Yuka-style', () => { const band = (s) => (s < 25 ? 3 : s < 50 ? 2 : s < 75 ? 1 : 0); for (const a of L.ADDITIVES) if (a.yuka) { const r = E.ratings.get('=' + a.name); if (r) { eq(band(r.yuka), { green: 0, yellow: 1, orange: 2, red: 3 }[a.yuka], a.name); ok(r.published, a.name); } } });
 test('search shards and stats agree with the build', () => {
   const st = readJson('public/data/db/stats.json'); assert.deepEqual(st, readJson('src/data/db-stats.json')); ok(st.food > 50000 && st.cosmetics > 24000, 'database shrank'); ok(st.usMentionsRated > 99, `coverage ${st.usMentionsRated}`);
   const sh = readJson('public/data/db/f/ca.json'); const max = readJson('public/data/db/core.json').ratings.length; ok(sh.some((r) => r[0] === 'Carrageenan')); ok(sh.every((r) => r.length === 4 && r[1] >= 0 && r[1] < max && r[3] <= 2));
