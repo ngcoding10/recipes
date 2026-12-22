@@ -9,6 +9,7 @@
  *
  * House style: talk like a friend who read the study. Short sentences, no jargon, no scare words
  * the evidence does not back. If something is only flagged because of the no-risk rule, say so.
+ * Names starting with "skin:" are for an ingredient that is also a food but has its own rating on skin.
  * scripts/test-engine.mjs checks that every risky food rating has a line, that every cancer link has
  * a cancer tag, and that nothing else does.
  */
@@ -238,6 +239,95 @@ Carbon monoxide|mystery,eu|2|A gas that keeps packed meat looking fresh and red.
 Prepared food|mystery|1|A ready-made food with its own ingredients.|It's only as good as what's inside it. Check the brackets.
 Sauce or dressing|salt,sugar|1|A sauce with its own recipe.|Usually brings extra salt, sugar or oil.
 Seasoning blend|salt,mystery|1|A spice mix, often mostly salt.|The label rarely says what's in it.
+Benzene|known|3|A solvent found in petrol. Never added on purpose.|It causes leukemia. It has turned up by accident in some spray sunscreens and dry shampoos, which were then recalled.
+1,4-Dioxane|possible|3|A leftover from making gentle, foamy ingredients.|A possible carcinogen that never shows up on the label, because nobody adds it on purpose.
+Ethylene oxide|known|3|A gas used to sterilise spices and medical gear.|It causes cancer in people. Europe pulled a lot of sesame seeds off shelves in 2021 because of it.
+Acrylamide|probable|3|It forms when starchy food gets browned: fries, chips, toast, coffee.|A probable carcinogen. You won't see it on a label. Golden beats dark brown.
+Furan|possible|2|It forms when food is heated in a sealed can or jar.|A possible carcinogen, mostly from coffee and canned food.
+Benzo[a]pyrene / PAHs|known|3|Soot, basically. It forms in smoke and on charred food.|It causes cancer in people. Heavy grilling and smoking are the main ways it gets into food.
+Nitrosamines (NDMA, NDELA)|probable|3|What nitrites turn into in cured meat.|The reason bacon has a bad name. They cause cancer in animals and probably in us.
+3-MCPD and glycidyl esters|probable|2|They form when vegetable oil is refined at high heat.|Palm oil has the most. One is a probable carcinogen, the other a possible one.
+Aflatoxins / mycotoxins|known,liver|3|Poisons made by mold on nuts and grains.|One of the strongest natural causes of liver cancer. Food makers have to test for it.
+Bisphenol A (BPA)|hormone,repro|3|A plastic chemical used in can linings.|It acts like estrogen. Europe banned it from touching food in 2025.
+Phthalates (DEHP, DINP, BBP)|possible,hormone,repro|3|They make plastic bendy, and they leak into fatty food.|They mess with hormones and fertility, and several are possible carcinogens.
+Vinyl chloride|known,liver|3|What PVC plastic is made from.|It causes a rare liver cancer. Only tiny traces are allowed in finished plastic.
+Styrene|probable|2|What foam cups and trays are made from.|A probable carcinogen. Hot or fatty food pulls a little out of the foam.
+Acrylonitrile|known|3|A building block of some plastics and gloves.|It was moved up to known carcinogen in 2024.
+Trichloroethylene|known,kidney|3|A degreaser and spot remover.|It causes kidney cancer. The US moved to ban it in 2024.
+Tetrachloroethylene (perc)|probable|3|Dry-cleaning fluid.|A probable carcinogen that's being phased out.
+Dichloromethane (methylene chloride)|probable|3|Paint stripper.|A probable carcinogen, and the fumes have killed people in small rooms.
+Chloroform|possible|2|It forms when chlorine cleans tap water and pools.|A possible carcinogen. The amounts in tap water are kept low by law.
+Carbon tetrachloride|possible,liver|3|An old cleaning solvent.|Very hard on the liver and a possible carcinogen. It's gone from shops.
+Naphthalene / paradichlorobenzene (mothballs)|possible|3|The classic mothballs in grandma's closet.|Both kinds are possible carcinogens, and you breathe them in every time you open the closet.
+Chlorinated flame retardants (TCPP, TDCPP)|probable|2|Flame proofing in sofa and car-seat foam.|It ends up in house dust. One type is a probable carcinogen.
+Brominated flame retardants (PBDEs, HBCD)|probable,hormone,build|2|Flame proofing in electronics and foam.|They stay in your body for years and get in the way of the thyroid.
+Glyphosate|probable|2|The world's most used weedkiller. Traces end up on oats and beans.|The WHO's cancer agency says probable carcinogen. US and European regulators disagree. We side with caution.
+Atrazine|probable|2|A weedkiller used on corn.|Moved up to probable carcinogen in 2025. Europe has banned it since 2004.
+Alachlor|probable|2|A weedkiller.|Rated a probable carcinogen in 2025 and banned in Europe.
+Vinclozolin|possible,hormone|2|A mold killer for crops.|It blocks male hormones and was rated a possible carcinogen in 2025.
+Chlorpyrifos and organophosphates|probable,brain|3|Bug killers used on crops.|Linked to harm in children's developing brains. Two of the family are probable carcinogens.
+MTBE / ETBE (fuel additives)|possible|2|Petrol additives.|Rated possible carcinogens in 2025. They can get into groundwater.
+Butyraldehyde / cumyl hydroperoxide|possible|2|Factory chemicals.|Rated possible carcinogens in 2026. Mostly a worry for the people who work with them.
+Acetaldehyde|possible|3|A fruity flavor chemical. It's also what alcohol turns into in your body.|A possible carcinogen on its own, and part of why drinking causes cancer.
+Pentachlorophenol / dioxins|known,build|3|Old industrial pollution that collects in animal fat and fish.|They cause cancer and stay in the body for years.
+Formaldehyde-releasing preservatives|link,allergy|3|Preservatives that slowly let out formaldehyde to kill germs.|Formaldehyde causes cancer when you breathe it. On skin, the everyday problem is allergic rashes.
+Methylisothiazolinone / methylchloroisothiazolinone|allergy,skin|3|A strong preservative in shampoo and wipes.|It set off a wave of skin allergies in the 2010s. Europe banned it from anything you leave on your skin.
+Phenoxyethanol|skin|1|The usual replacement for parabens.|Fine for most people in small amounts. France says to keep it off the diaper area.
+Triclosan|link,hormone|2|A germ killer once in every hand soap.|It gets in the way of the thyroid and helps germs become resistant. The US took it out of hand soap in 2016.
+Triclocarban|hormone2|2|A germ killer from bar soap.|Out of US hand soaps since 2016. Hormone worries, and plain soap works just as well.
+Oxybenzone (benzophenone-3)|link,hormone,planet|2|A common sunscreen filter.|It soaks in, shows up in most people's urine and acts on hormones. Hawaii banned it to protect coral.
+Benzophenone|possible|2|A UV filter. It also forms as some sunscreens get old.|A possible carcinogen. Throw out last year's sunscreen.
+Homosalate|hormone2|2|A sunscreen filter.|Hormone worries made Europe cut how much is allowed and keep it to the face.
+Octinoxate (ethylhexyl methoxycinnamate)|hormone2,planet|1|A sunscreen filter.|Weak hormone effects in animals. Hawaii banned it for coral.
+Isoamyl p-methoxycinnamate|hormone2|1|A sunscreen filter.|There are open questions about hormones, and not much testing.
+Octocrylene|link|2|A sunscreen filter.|As the bottle ages it breaks down into benzophenone, a possible carcinogen. Buy it fresh.
+Octisalate (ethylhexyl salicylate)|hormone2|1|A sunscreen filter.|Early hormone questions. Nothing proven.
+4-Methylbenzylidene camphor (enzacamene)|hormone,eucos|3|A sunscreen filter.|It disrupts hormones. Europe banned it in 2025.
+PABA / padimate O|allergy|2|An old-school sunscreen filter.|It gave a lot of people rashes. PABA itself is banned in Europe.
+Titanium dioxide (cosmetic)|possible|2|White pigment and mineral sunscreen.|On skin it's fine. Breathing it in is the problem, so skip loose powders and sprays, and watch lip products.
+Lilial (butylphenyl methylpropional)|repro,eucos|3|A floral perfume ingredient.|Europe classed it as harmful to fertility and banned it in 2022.
+HICC (Lyral)|allergy,eucos|3|A lily-like perfume ingredient.|It caused so many allergies that Europe banned it in 2021.
+Synthetic musks|link,build|2|The clean laundry smell.|They collect in body fat and breast milk. One of them is banned in Europe over cancer worries.
+Hydroquinone|link,skin,eucos|2|Skin-bleaching cream.|It gave rats kidney tumors, and long use can leave dark patches that don't go away.
+Mercury compounds|brain,kidney|3|Mercury, still found in some illegal whitening creams.|It poisons the brain and kidneys. If you find it on a label, throw it out.
+Lead acetate|probable,brain,eucos|3|Slow-acting dye for gray hair.|It's lead. Banned in Europe and the US.
+p-Phenylenediamine (PPD)|allergy|3|The dark color in permanent hair dye.|One of the strongest skin allergens there is. Never let it near a "black henna" tattoo.
+Resorcinol|hormone2|2|A helper in hair dye.|It can slow the thyroid. Europe limits how much goes in.
+Toluene|brain,repro|3|Nail-polish thinner.|The fumes get to your nerves and aren't safe in pregnancy. Open a window.
+Dibutyl phthalate (DBP)|possible,repro,eucos|3|It keeps nail polish from chipping.|Harmful to fertility and, since 2026, a possible carcinogen. Look for polish without it.
+Triphenyl phosphate|hormone2|2|A flame retardant that ended up in nail polish.|It gets into the body through the nails and acts on hormones.
+TPO (trimethylbenzoyl diphenylphosphine oxide)|repro,eucos|3|It makes gel polish harden under the lamp.|Europe classed it as harmful to fertility and banned it in September 2025.
+Dimethyltolylamine|possible,eucos|3|It speeds up the hardening of fake nails.|A possible carcinogen, banned in Europe in 2025.
+HEMA and acrylate monomers|allergy|3|The sticky part of gel nails and lash glue.|They can set off an allergy that lasts for life, and it can carry over to dental fillings.
+Glyoxylic acid and glyoxyloyl derivatives|kidney|2|A "formaldehyde-free" hair straightener.|A handful of people got kidney damage after salon treatments. Europe is looking into it.
+Melamine|possible,kidney|3|A plastic ingredient.|A possible carcinogen. It's what poisoned baby milk in China in 2008.
+Theophylline|stim|1|Caffeine's cousin, used in cellulite creams.|A real asthma drug that acts on the heart. There's no good reason to rub it on.
+Pentetic acid / pentasodium pentetate (DTPA)|repro|1|It grabs metals so products don't go off.|High doses harmed unborn animals. What's in a shampoo is far less.
+Kojic acid|link,hormone2|2|A skin brightener made by fungi.|It caused thyroid tumors in mice. Europe caps it at 1%.
+Cocamide DEA|possible|3|It makes shampoo foam.|A possible carcinogen, and California requires a warning for it. There are easy replacements.
+Ethanolamines (DEA, TEA, MEA)|link,skin|2|They balance the pH in creams and soaps.|They can turn into nitrosamines, which cause cancer in animals.
+Ethoxylated surfactants (SLES, laureth, ceteareth, PEGs)|link|2|The gentle foam in shampoo and body wash.|Fine by themselves. The way they're made can leave traces of a possible carcinogen, and the label won't tell you if it was cleaned out.
+Cyclotetrasiloxane (D4)|repro,planet|3|A slippery silicone.|Europe classes it as harmful to fertility, and it hangs around in nature for years.
+Cyclopentasiloxane (D5) / cyclomethicone|link,planet|2|The silky silicone in hair serum and primer.|Rats breathing it for two years got tumors. On skin the risk is low, but it lingers in nature.
+Synthetic isoparaffins|build|1|Man-made oils that work like mineral oil.|Cleaner than mineral oil, but the body is slow to get rid of them.
+Aluminium salts (antiperspirant)|untested|2|What stops you sweating.|No proven breast-cancer link, and European experts call normal use safe. Skip it right after shaving.
+Talc (cosmetic)|probable|2|Soft rock powder.|A probable carcinogen since 2024, linked to ovarian cancer. Some talc also has asbestos in it.
+PFAS / fluorinated ingredients|known,build,planet|3|Forever chemicals, used for a smooth, waterproof feel.|They never break down. One of the family is a known carcinogen.
+Microplastics / synthetic polymers|link,plastic,planet|1|Plastic, as beads or a clear film.|They can carry traces of cancer-causing leftovers. The bigger problem is that they never leave the ocean.
+Carbon black (cosmetic)|possible|2|The black in mascara and eyeliner.|A possible carcinogen when it's breathed in as dust. Stuck in mascara, the risk is small.
+Coal tar|known,eucos|3|Tar for dandruff and psoriasis.|A known carcinogen that's still sold in US dandruff shampoo.
+Coal-tar / D&C dyes|allergy|1|Man-made colors for makeup.|Low worry. They're tested for metals, though some people react.
+Nanomaterials (labelled [nano])|untested|1|An ingredient ground up incredibly small.|Fine on healthy skin. Sprays are the open question.
+Arbutin|link|1|A skin brightener.|It slowly lets out hydroquinone, which gave rats kidney tumors.
+Selenium sulfide|probable|2|A dandruff fighter.|US health officials expect it causes cancer when it's swallowed. In shampoo, you rinse it off.
+2-Butoxyethanol|link,skin|1|A solvent in glass cleaner.|It caused liver tumors in mice. Open a window when you use it.
+Zinc pyrithione|repro,eucos|2|The classic dandruff-shampoo ingredient.|Europe banned it in 2022 as harmful to fertility. It's still sold in the US.
+Benzophenone-1, -2 and -4|hormone2|2|UV filters that keep products from fading.|The first two act on hormones. The last one mostly stays out of the body.
+Quaternary ammonium disinfectants and conditioners|allergy,skin|2|Germ killers in wipes, and softeners in conditioner.|Cleaning sprays with them are linked to asthma. In a conditioner you rinse out, it's a smaller deal.
+Methanol|brain|3|Wood alcohol.|Drinking it can blind you. Keep it far away from kids.
+Banned in EU cosmetics|eucos|3|On Europe's list of things that can't go in cosmetics.|We don't have the details on this one yet. Being on that list is enough for a red.
+Restricted hair dye|allergy|2|A hair-dye color.|Europe limits it, and a lot of these cause skin allergies. Do the patch test.
+skin:Vitamin A (retinol and retinyl esters)|link,skin|1|The wrinkle cream vitamin.|Mice got skin tumors faster when it was mixed with UV light. Use it at night, and wear sunscreen.
 `;
 
 export const PLAIN = new Map<string, Plain>(LINES.trim().split('\n').map((l) => {

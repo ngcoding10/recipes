@@ -17,7 +17,7 @@
 datasets. wholefoodsmarket.com itself was not crawled: its terms point to Amazon's Conditions of Use, which
 exclude robots and collecting product listings.
 
-**What "rated" means.** 328 food ratings are reviewed one by one with sources. Most names are rated as
+**What "rated" means.** 343 food ratings are reviewed one by one with sources. Most names are rated as
 part of a group ("organic diced carrots" as Vegetables), and the site says so. In a hand check of 250
 random names, 10 (4%) had landed in the wrong colour; those were fixed, so expect similar mistakes among rare
 names. Weighted by how often names appear on labels it was about 1 in 230.

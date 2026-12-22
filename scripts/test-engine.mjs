@@ -89,8 +89,10 @@ test('every rating is complete', () => {
 });
 test('every risky food has a plain explanation, and only cancer links carry a cancer tag', () => {
   const SKIP = /contaminant|solvent|pesticide|herbicide|fungicide|insecticide|flame|monomer|plasticiser|packaging\b(?! gas)|fuel|industrial|sterilant|metabolite/;
-  const food = (r) => { const d = [].concat(r.entry?.domain ?? 'any'); return d.includes('any') || d.includes('food'); }; const all = L.allRatings(); const names = new Set(all.map((r) => r.name));
-  assert.deepEqual([...L.PLAIN.keys()].filter((k) => !names.has(k)), []);
+  const food = (r) => { const d = [].concat(r.entry?.domain ?? 'any'); return d.includes('any') || d.includes('food'); }; const all = L.allRatings(); const names = new Set([...all.map((r) => r.name), ...Object.values(L.COSMETIC_GROUPS).map((g) => g.label)]);
+  assert.deepEqual([...L.PLAIN.keys()].filter((k) => !names.has(k.replace(/^skin:/, ''))), []);
+  assert.deepEqual(readJson('public/data/db/cosmetics.json').ratings.filter((r) => r[3] < 50 && !r[12]).map((r) => r[1]), [], 'a risky cosmetic without a plain explanation');
+  for (const r of readJson('public/data/db/cosmetics.json').ratings) if (r[12]) eq(!!r[9], r[12][0].split(',').some((t) => L.CANCER_TAGS.includes(t)), `cosmetic: ${r[1]}`);
   assert.deepEqual(all.filter((r) => food(r) && r.score < 75 && !r.plain && !SKIP.test(r.cat)).map((r) => r.name), []);
   for (const r of all) if (r.plain) { eq(!!r.carc, r.plain.tags.some((t) => L.CANCER_TAGS.includes(t)), r.name); for (const t of r.plain.tags) ok(L.HAZARDS[t], `${r.name}: unknown tag ${t}`); ok([1, 2, 3].includes(r.plain.sure) && r.plain.is.length > 10 && r.plain.deal.length > 20, r.name); ok((r.plain.is + r.plain.deal).length < 330, `${r.name}: explanation too long`); }
 });

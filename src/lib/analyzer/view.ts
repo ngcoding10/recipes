@@ -28,7 +28,7 @@ export function cardOf(r: Rating, tier: Tier = r.tier, score = r.score): Card {
   return { id: r.id, name: r.name, e: r.e, cat: r.cat, icon: iconFor(r.cat, r.name), tier, score, additive: r.additive, cancer: !!r.carc, tags: byWeight(r.tags), sure: r.sure, is: r.is, deal: r.deal, why: r.carcWhy ? `${r.carcWhy}. ${r.why}` : r.why, evidence: r.evidence, sources: r.sources.slice(0, 3) };
 }
 
-const ACRONYM = /^(?:bht|bha|tbhq|msg|epg|edta|bcaa|dha|epa|mct|imo|dl|[a-z]?\d+|e\d+|ii?i?|iv|fd&c|d&c)$/i;
+const ACRONYM = /^(?:bht|bha|tbhq|msg|epg|edta|bcaa|dha|epa|mct|imo|dl|ci|peg|ppg|bpa|[a-z]?\d+|e\d+|ii?i?|iv|fd&c|d&c)$/i;
 /** "SODIUM NITRITE" → "Sodium nitrite" */
 function tidy(s: string): string {
   const t = s.trim().split(/\s+/).map((w) => (ACRONYM.test(w) ? w.toUpperCase() : w.toLowerCase())).join(' '); return t ? t[0].toUpperCase() + t.slice(1) : t;
@@ -58,7 +58,7 @@ export function toView(a: Analysis, nutrition?: { serving?: number; ml?: boolean
   const segs = a.items.map(seg);
   // Call an ingredient what the label calls it, unless that is already in our name for it.
   const said = new Map<string, Set<string>>(); for (const i of a.flat) if (i.rating && cards[i.rating.id]) (said.get(i.rating.id) ?? said.set(i.rating.id, new Set()).get(i.rating.id)!).add(tidy(i.node.name));
-  for (const [id, names] of said) { const c = cards[id]; const list = [...names]; if (list.some((n) => fold(c.name).includes(fold(n)) || fold(n).includes(fold(c.name)))) continue; c.group = c.name; c.name = list.length > 2 ? `${list.slice(0, 2).join(', ')} and ${list.length - 2} more` : list.join(' and '); if (c.name.length > 60) { c.name = c.group; c.group = undefined; } } const reds = a.concerns.filter((i) => i.tier === 3);
+  for (const [id, names] of said) { const c = cards[id]; const list = [...names]; if (!c.name.includes(' / ') && list.some((n) => fold(c.name).includes(fold(n)) || fold(n).includes(fold(c.name)))) continue; c.group = c.name; c.name = list.length > 2 ? `${list.slice(0, 2).join(', ')} and ${list.length - 2} more` : list.join(' and '); if (c.name.length > 60) { c.name = c.group; c.group = undefined; } } const reds = a.concerns.filter((i) => i.tier === 3);
   return {
     kind: a.kind, profile: a.profile.id, score: a.score, grade: a.grade.id, label: a.grade.label, headline: headline(a, reds),
     facts: a.facts, serving: nutrition?.serving, ml: nutrition?.ml, estimated: !!a.nutrition?.estimated, produce: Math.round(a.produce), organic: a.organic, segs, cards,

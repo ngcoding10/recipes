@@ -46,7 +46,7 @@ numeral at 120. Phones step down to 34 and 44 for the two largest headings. Line
 ## Components
 
 - **Buttons:** primary (cobalt, one per view), outline, text. 48px tall. Violet focus ring, 3px. Disabled at 50%.
-- **Label box:** a real textarea. After grading it becomes the marked-up label, still editable.
+- **Label box:** a real textarea. After grading, the marked-up label opens the result beside or below it.
 - **Highlight:** ingredient in wash and ink of its tier. It is a button and opens its reason and source.
 - **Score:** the numeral, the word (Excellent, Good, Poor, Bad), then the three parts as bars with figures.
 - **Row:** name, reason, number at the right. Used by results, search and the database.

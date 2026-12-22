@@ -88,7 +88,8 @@ const cosmeticFirst = [...L.ADDITIVES].filter(skin).sort((a, b) => Number(!a.dom
 for (const a of cosmeticFirst) { cset(L.key(a.name.replace(/\(.*?\)/g, '')), '=' + a.name, true); for (const al of a.aliases) if (!al.endsWith('-')) cset(L.key(al), '=' + a.name, true); }
 const annex = readJson(IN + 'annex.json'); const inci = readJson(IN + 'inci.json');
 const hair = new Set(inci.filter((x) => x[1] === 'hair-dyeing').map((x) => L.key(x[0]))); const ckey = (n) => L.key(n);
-const crow = new Map(Object.entries(L.COSMETIC_GROUPS).map(([id, f]) => [id, [id, f.label, f.cat, f.score, f.score, f.why, '', '', 1 | (id === 'c:banned' ? 16 : 0), 0, '', src([{ org: 'EU', title: 'CosIng: cosmetic ingredient database', url: 'https://ec.europa.eu/growth/tools-databases/cosing/' }]), 0]]));
+const plainRow = (p) => (p ? [p.tags.join(), p.sure, p.is, p.deal] : 0);
+const crow = new Map(Object.entries(L.COSMETIC_GROUPS).map(([id, f]) => [id, [id, f.label, f.cat, f.score, f.score, f.why, '', '', 1 | (id === 'c:banned' ? 16 : 0), 0, '', src([{ org: 'EU', title: 'CosIng: cosmetic ingredient database', url: 'https://ec.europa.eu/growth/tools-databases/cosing/' }]), plainRow(L.PLAIN.get(f.label))]]));
 const byRule = (k) => L.COSMETIC_RULES.find(([re]) => re.test(k))?.[1];
 const cosEntries = new Map(); const cadd = (name, to, basis) => { const id = ckey(name); if (id && !cosEntries.has(id)) cosEntries.set(id, { name: pretty(name), to, basis }); };
 for (const [a, to] of [['II', 'c:banned'], ['VI', 'c:uv'], ['V', 'c:preservative'], ['III', 'c:restricted'], ['IV', 'c:colorant']]) for (const n of annex[a]) {
@@ -112,7 +113,7 @@ const cosRows = [...new Set([...cmap.values(), ...L.COSMETIC_RULES.map((r) => r[
   if (t && !a.yuka) {
     const c = t.carc?.level === 'classified';
     r[3] = t.carc ? L.carcScore(t.carc) : t.score; r[4] = t.carc ? (c ? 15 : 37) : t.score; r[5] = t.carc ? t.carc.why : t.score >= 75 ? 'No concern identified for use on skin.' : r[5];
-    r[6] = t.carc ? r[6] : ''; r[8] = (r[8] & ~16) | (t.carc ? 16 : 0); r[9] = t.carc ? (c ? 1 : 2) : 0; r[10] = t.carc?.why ?? ''; r[12] = 0; // the plain words are about eating it
+    r[6] = t.carc ? r[6] : ''; r[8] = (r[8] & ~16) | (t.carc ? 16 : 0); r[9] = t.carc ? (c ? 1 : 2) : 0; r[10] = t.carc?.why ?? ''; r[12] = plainRow(L.PLAIN.get('skin:' + a.name)); // the usual plain words are about eating it
   }
   return r;
 });

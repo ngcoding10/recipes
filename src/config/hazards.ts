@@ -38,6 +38,9 @@ export const HAZARDS = {
   untested: { label: 'Not enough testing', kind: 'info' },
   eu: { label: 'Not allowed in EU food', kind: 'info' },
   us: { label: 'Not allowed in US food', kind: 'info' },
+  eucos: { label: 'Banned in EU cosmetics', kind: 'info' },
+  skin: { label: 'Can irritate skin', kind: 'info' },
+  planet: { label: 'Lingers in nature', kind: 'info' },
 } satisfies Record<string, Hazard>;
 export type HazardId = keyof typeof HAZARDS;
 export const CANCER_TAGS: HazardId[] = ['known', 'probable', 'possible', 'link'];

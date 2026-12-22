@@ -40,14 +40,25 @@ This site is not affiliated with Yuka.
 The worst ingredient sets the range: a high-risk one means 0–24, a moderate one 0–49, otherwise 50 or more.
 The others then take points off: 2 to 12 each, more when the concern is cancer or hormones.
 
+## What Yuka shows after a scan, and what we show
+
+Yuka: product name, a colored dot with the score and one word, then **Negatives** and **Positives**. Each row has an icon, a name,
+a short verdict ("Too sugary"), the amount and a colored dot. Tapping an additive tells you its job, why it is a concern, and sources.
+
+This site keeps that idea in its own words and design: the score, the label with every ingredient colored, "Watch out for",
+"Not a big deal" and "The good stuff", and for each risky ingredient a card with a tag such as "Endocrine disruptor", a body
+figure showing where it acts, two or three plain sentences, how sure the science is, and the sources one tap away.
+
 ## What this site does differently
+
+- **Its default is stricter.** Any cancer link, even a possible one, is high risk and caps the product at 24. Yuka-style is one tap away.
 
 - **It works without nutrition facts.** Yuka refuses to score a product without them. Here nutrition is
   *estimated* from the ingredient list and labelled as an estimate. On brands the model had never seen it is
   off by 12.5 points out of 100 on average (about 7 points of the final score), and that nutrition score lands on the right side of
   50 for 88 of 100 products. Enter the facts from the packet and the real Nutri-Score is used.
 - Where Yuka has not announced a tier, ours comes from IARC, EFSA, FDA and EU listings. It can differ from Yuka's.
-- `src/config/grading.ts` holds every number, plus a **strict** profile where any cancer link counts as high risk.
+- `src/config/grading.ts` holds every number of both profiles.
 
 ## Making your own grading
 

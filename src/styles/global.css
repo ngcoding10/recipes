@@ -110,6 +110,7 @@
 /* Dark theme: night kitchen. Navy-black, lighter surfaces for elevation. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --hl-top: 6%;
     color-scheme: dark;
     --bg: oklch(18% 0.022 262);
     --bg-glow: oklch(23% 0.04 262);
@@ -154,6 +155,7 @@
   }
 }
 :root[data-theme="dark"] {
+  --hl-top: 6%; /* dark ink needs the whole word on the lime */
   color-scheme: dark;
   --bg: oklch(18% 0.022 262);
   --bg-glow: oklch(23% 0.04 262);
@@ -521,8 +523,8 @@ summary { cursor: pointer; }
 
 /* ---- highlighter: the one herb-green mark per screen ---- */
 .hl {
-  background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%);
-  color: inherit; padding-inline: 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(transparent var(--hl-top, 58%), var(--accent) var(--hl-top, 58%), var(--accent) 92%, transparent 92%);
+  color: oklch(23% 0.045 262); padding-inline: 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 
 /* ---- eyebrow / kicker ---- */
@@ -537,4 +539,3 @@ summary { cursor: pointer; }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; } }
 .from-ascoding[hidden] { display: none; }
-.hl { color: oklch(23% 0.045 262); }
