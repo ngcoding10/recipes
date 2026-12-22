@@ -1,0 +1,230 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import IngredientsPanel from '../../components/IngredientsPanel.tsx';
+import { recipeIngredientNotes } from '../../lib/scanner-server';
+import { toRecipeData } from '../../lib/collection';
+import { recipeJsonLd } from '../../lib/recipe-schema';
+import '../../styles/recipe.css';
+import '../../styles/tools.css';
+import '../../styles/data.css';
+
+import legacy from '../../data/legacy-slugs.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('recipes');
+  // Old addresses (renamed recipes, removed duplicates) forward to the current page.
+  const moved = Object.entries(legacy as Record<string, string>).map(([from, to]) => ({ params: { slug: from }, props: { redirectTo: to } }));
+  return [...entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: entries } })), ...moved];
+}
+
+const { redirectTo } = Astro.props as { redirectTo?: string };
+if (redirectTo) return Astro.redirect(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${redirectTo}/`, 301);
+const { entry, all } = Astro.props as any;
+const d = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const steps = d.workingInstructions ?? [];
+const ingredients = d.ingredients ?? [];
+const nut = d.workingNutrition ?? d.nutrition;
+const calNum = (nut?.calories ?? '').replace(/[^\d]/g, '');
+
+function mins(n?: number) {
+  if (n == null) return null;
+  return n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ' ' + (n % 60) + ' min' : ''}` : `${n} min`;
+}
+const est = d.timeEstimated;
+const facts = [
+  d.workingPrepTime != null ? { label: 'Prep', value: mins(d.workingPrepTime), est } : null,
+  d.workingCookTime != null ? { label: 'Cook', value: d.workingCookTime === 0 ? 'No cook' : mins(d.workingCookTime), est } : null,
+  (d.workingTotalTime ?? d.totalTimeMin) != null ? { label: 'Total', value: mins(d.workingTotalTime ?? d.totalTimeMin), est } : null,
+  d.servings ? { label: d.yieldUnit && d.yieldUnit !== 'servings' ? 'Makes' : 'Serves', value: d.yieldUnit && d.yieldUnit !== 'servings' ? `${d.servings} ${d.yieldUnit}` : String(d.servings) } : null,
+  calNum ? { label: d.yieldUnit && d.yieldUnit !== 'servings' ? `Calories each` : 'Calories / serving', value: calNum, est: d.caloriesEstimated } : null,
+].filter(Boolean) as Array<{ label: string; value: string; est?: boolean }>;
+
+const macros = [['Protein', nut?.protein], ['Carbs', nut?.carbs], ['Fat', nut?.fat]].filter(([, v]) => v) as Array<[string, string]>;
+
+const about = [
+  ['Meal', d.meal], ['Cuisine', d.cuisine], ['Difficulty', d.difficulty], ['Equipment', d.equipment],
+  ['Method', d.cookingMethod], ['Flavour', d.flavor], ['Allergens', d.allergens],
+].filter(([, v]) => v) as Array<[string, string]>;
+
+const DIET_LABEL: Record<string, string> = {
+  vegetarian: 'Vegetarian', vegan: 'Vegan', pescatarian: 'Pescatarian', 'gluten-free': 'Gluten-free', 'dairy-free': 'Dairy-free',
+  'nut-free': 'Nut-free', 'high-protein': 'High protein', 'low-carb': 'Low carb', 'low-calorie': 'Lower calorie',
+};
+const diets = (d.dietaryTags ?? []).filter((t) => DIET_LABEL[t]);
+
+// Ingredient notes: only ingredients the database has a sourced view on, written calmly, with the source linked.
+const notes = recipeIngredientNotes(ingredients.map((i) => i.item));
+
+// More like this: same meal, then shared main protein; always link real pages.
+const me = toRecipeData(entry, base);
+const related = all
+  .filter((e) => e.id !== entry.id)
+  .map((e) => {
+    const r = toRecipeData(e, base);
+    const score = r.mealTags.filter((m) => me.mealTags.includes(m)).length * 2 + r.proteinTags.filter((p) => me.proteinTags.includes(p) && p !== 'none').length * 3;
+    return { r, score };
+  })
+  .sort((a, b) => b.score - a.score || a.r.title.localeCompare(b.r.title))
+  .slice(0, 3)
+  .map((x) => x.r);
+
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'the original'; } };
+const thumb = (img?: string) => (img && img.endsWith('.jpg') ? img.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp') : img);
+// schema.org/Recipe for search engines. The share/structured-data image is the original JPEG.
+const pageUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const jsonLd = recipeJsonLd(entry, pageUrl, d.image && !d.image.endsWith('.svg') ? new URL(`${base}${d.image}`, Astro.site).href : undefined, new URL(`${base}/about/`, Astro.site).href);
+---
+
+<Base title={`${d.title} — The Pantry`} description={d.description ?? d.title} image={d.image && !d.image.endsWith('.svg') ? `${base}${d.image}` : undefined}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <article class="recipe">
+    <div class="container recipe__inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a id="back-link" href={`${base}/#recipes`}>Recipes</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.title}</span>
+      </nav>
+
+      <div class="recipe__top">
+        <header class="recipe__header">
+          {(d.meal || d.cuisine) && <p class="kicker">{[d.meal, d.cuisine].filter(Boolean).join(' · ')}</p>}
+          <h1 class="recipe__title">{d.title}</h1>
+          {d.description && <p class="recipe__desc">{d.description}</p>}
+
+          {facts.length > 0 && (
+            <dl class="facts">
+              {facts.map((f) => (
+                <div class="facts__item">
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}{f.est && <abbr class="facts__est" title="Our estimate">est.</abbr>}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {diets.length > 0 && <p class="recipe__diets">{diets.map((t) => <span class="pill">{DIET_LABEL[t]}</span>)}</p>}
+
+          <div class="recipe__actions">
+            <a class="btn btn--primary" href="#method">Start cooking</a>
+            <a class="btn-link" href="#ingredients">Jump to ingredients</a>
+          </div>
+        </header>
+
+        {d.image && (
+          <figure class="plate">
+            <img class="plate__img" src={`${base}${d.image.replace(/\.jpg$/, '.webp')}`}
+              srcset={d.image.endsWith('.jpg') ? `${base}${d.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} 480w, ${base}${d.image.replace(/\.jpg$/, '.webp')} 800w` : undefined}
+              sizes="(max-width: 860px) 92vw, 520px" alt={`Illustration of ${d.title}`} width="800" height="800" fetchpriority="high" decoding="async" />
+            <span class="plate__board" aria-hidden="true"></span>
+            <figcaption class="plate__note">AI-generated picture, not a photo of this dish</figcaption>
+          </figure>
+        )}
+      </div>
+
+      {d.intro && <div class="recipe__intro"><p>{d.intro}</p></div>}
+
+      <aside class="ad-slot" data-ad-slot="recipe-top" aria-label="Advertisement (top)"></aside>
+
+      <div class="recipe__cols">
+        <aside class="recipe__aside">
+          {ingredients.length > 0 && <IngredientsPanel client:load ingredients={ingredients} baseServings={d.servings ?? 1} yieldUnit={d.yieldUnit} />}
+
+          {(calNum || macros.length > 0) && (
+            <section class="nutrition" aria-labelledby="nutrition-title">
+              <h2 class="nutrition__title" id="nutrition-title">Nutrition <span class="nutrition__serving">{d.yieldUnit && d.yieldUnit !== 'servings' ? `per ${d.yieldUnit.replace(/s$/, '')}` : 'per serving'}</span></h2>
+              <div class="nutrition__grid">
+                {calNum && <div class="nutrition__cell nutrition__cell--cal"><span class="nutrition__num">{calNum}</span><span class="nutrition__lab">kcal</span></div>}
+                {macros.map(([label, value]) => (<div class="nutrition__cell"><span class="nutrition__num">{value}</span><span class="nutrition__lab">{label}</span></div>))}
+              </div>
+              <p class="nutrition__status">
+                {d.caloriesEstimated
+                  ? 'Estimated from the ingredient list with standard USDA nutrition values. Brands and portion sizes change the numbers.'
+                  : 'As stated by the recipe creator and checked against the ingredient list.'}
+                {d.nutritionNote && <> {d.nutritionNote}</>}
+              </p>
+            </section>
+          )}
+        </aside>
+
+        <section class="method" aria-labelledby="method">
+          <h2 class="section-title" id="method">Method</h2>
+          <ol class="steps">{steps.map((s) => (<li class="step"><div class="step__text">{s}</div></li>))}</ol>
+
+          {d.substitutions && d.substitutions.length > 0 && (
+            <div class="tips">
+              <h3 class="tips__title">Swaps that work</h3>
+              <ul>{d.substitutions.map((s) => <li>{s}</li>)}</ul>
+            </div>
+          )}
+
+          {d.storage && (d.storage.fridge || d.storage.freezer || d.storage.reheat) && (
+            <div class="tips">
+              <h3 class="tips__title">Storing and reheating</h3>
+              <ul>
+                {d.storage.fridge && <li><strong>Fridge:</strong> {d.storage.fridge}</li>}
+                {d.storage.freezer && <li><strong>Freezer:</strong> {d.storage.freezer}</li>}
+                {d.storage.reheat && <li><strong>Reheat:</strong> {d.storage.reheat}</li>}
+                {d.storage.bestFresh && <li>Best eaten the day it is made.</li>}
+              </ul>
+            </div>
+          )}
+
+          {about.length > 0 && (
+            <dl class="metatags">
+              {about.map(([label, value]) => (<div class="metatags__row"><dt class="metatags__label">{label}</dt><dd class="metatags__value">{value}</dd></div>))}
+            </dl>
+          )}
+
+          {notes.length > 0 && (
+            <section class="inotes" aria-labelledby="inotes-title">
+              <h2 class="section-title" id="inotes-title">About some of these ingredients</h2>
+              <p class="inotes__lede">General notes from our ingredient database, with the source each is based on. They describe the ingredient in general, not the amount in this dish.</p>
+              <ul class="inotes__list">
+                {notes.map((n) => (
+                  <li class="inotes__row">
+                    <span class={`inotes__dot band--${n.band}`} aria-hidden="true"></span>
+                    <div>
+                      <p class="inotes__name">{n.page ? <a href={`${base}/ingredients/${n.page}/`}>{n.name}</a> : n.name} <span class="inotes__band">{n.bandLabel}</span></p>
+                      <p class="inotes__why">{n.why}</p>
+                      <p class="inotes__src">Source: {n.sources.map((s, i) => (<>{i > 0 && ' · '}<a href={s.url} rel="noopener noreferrer" target="_blank">{s.org}: {s.title}</a></>))}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section class="credit" aria-label="About this recipe">
+            {d.editorNote && <p><strong>How we wrote this recipe.</strong> {d.editorNote}</p>}
+            {d.source && <p>Inspired by a recipe video on {host(d.source) === 'instagram.com' ? 'Instagram' : host(d.source)}. <a href={d.source} target="_blank" rel="noopener noreferrer">Watch the original</a>.</p>}
+          </section>
+        </section>
+      </div>
+
+      <aside class="ad-slot" data-ad-slot="recipe-bottom" aria-label="Advertisement (bottom)"></aside>
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related-title" data-reveal>
+          <h2 class="section-title" id="related-title">More recipes like this</h2>
+          <div class="related__grid">
+            {related.map((r) => (
+              <a class="related__card" href={`${base}/${r.slug}/`}>
+                {r.image && <img src={thumb(r.image)} alt="" width="480" height="480" loading="lazy" />}
+                <span class="related__title">{r.title}</span>
+                <span class="related__meta">{[r.totalTimeMin ? `${r.totalTimeMin} min` : '', r.nutrition?.calories ? `${r.nutrition.calories.replace(/[^\d]/g, '')} kcal` : ''].filter(Boolean).join(' · ')}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+
+  <script define:vars={{ base }}>
+    const from = new URLSearchParams(window.location.search).get('from');
+    if (from) { const link = document.getElementById('back-link'); if (link) link.setAttribute('href', `${base}/?${from}#recipes`); }
+  </script>
+</Base>

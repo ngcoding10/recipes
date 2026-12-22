@@ -3,6 +3,7 @@
 .tools > *, .tools > * > * { min-width: 0; }
 .tools__card { padding: 1.25rem; }
 .tools__list { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 0.45rem; }
+.tools__list a, .tools__card a { overflow-wrap: anywhere; }
 .tools__list strong { color: var(--ink); }
 .tools__muted { color: var(--ink-faint); font-size: 0.9rem; margin-top: 0.75rem; }
 .tools__row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }

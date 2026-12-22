@@ -131,6 +131,12 @@ C|Heavy metals|Arsenic, cadmium, chromium VI, nickel compounds: IARC Group 1; le
 C|Pentachlorophenol|IARC Group 1
 C|Silica, crystalline|IARC Group 1 (inhaled)
 C|Asbestos|IARC Group 1
+L|Potassium sorbate|Cancer association in the NutriNet-Santé cohort (BMJ 2026); observational, criticised by the German agency BfR
+L|Sorbic acid|Same preservative family as potassium sorbate: cancer association in the NutriNet-Santé cohort (BMJ 2026); observational
+L|Sulphites|Cancer association in the NutriNet-Santé cohort (BMJ 2026); observational. IARC Group 3
+L|Erythorbates|Cancer association in the NutriNet-Santé cohort (BMJ 2026); observational
+L|Acetate preservatives|Cancer association in the NutriNet-Santé cohort (BMJ 2026); observational, and acetates also occur naturally in food
+L|Taurine|Leukaemia cells grew faster with taurine in mice (Nature 2025); it has not been shown to start cancer
 C|Alcohol-based flavour extracts$|Made with alcohol: US vanilla extract is at least 35% ethanol, and alcohol is IARC Group 1. The amount per serving is very small.
 L|Smoked foods$|Smoking deposits polycyclic aromatic hydrocarbons such as benzo[a]pyrene (IARC Group 1); the EU sets limits for smoked foods.
 C|Chinese-style salted fish$|Chinese-style salted fish is IARC Group 1 (nasopharyngeal cancer).
@@ -234,27 +240,24 @@ SCORES = r"""
 96|Saffron
 93|Calcium carbonate
 88|Iron oxides
-50|Neotame
+45|Neotame
 50|Advantame
 76|Neohesperidine
 84|Steviol glycosides
 85|Thaumatin
-84|Monk fruit
-80|Allulose
+70|Monk fruit
+60|Allulose
 64|Sorbitol
 58|Maltitol
 64|Mannitol
 64|Lactitol
 52|Erythritol
-58|Xylitol
+47|Xylitol
 28|High-fructose corn syrup
 42|Dextrose
 44|Sugar
 44|Maltodextrin
-86|Sorbic acid
-86|Potassium sorbate
 55|Calcium sorbate
-46|Sulphites
 82|Natamycin
 90|Nisin
 60|Dimethyl dicarbonate
@@ -265,9 +268,8 @@ SCORES = r"""
 96|Malic
 96|Tartaric acid
 90|Adipic acid
-97|Acetic acid
+97|Vinegar
 98|Ascorbic acid
-88|Erythorbates
 92|Tocopherols
 24|Octyl / dodecyl gallate
 58|Calcium disodium EDTA
@@ -303,7 +305,7 @@ SCORES = r"""
 90|Alginate
 64|Propylene glycol alginate
 78|Modified starch
-75|Polydextrose
+72|Polydextrose
 60|Polyvinylpyrrolidone
 78|Polyvinyl alcohol
 88|Gelatin
@@ -339,8 +341,8 @@ SCORES = r"""
 78|Salt
 90|Potassium iodate
 36|Fully hydrogenated
-90|Whey
-82|Soy protein
+84|Whey
+66|Soy protein
 62|Refined (enriched) flour
 94|Added vitamins and minerals
 55|Synthetic isoparaffins
@@ -402,7 +404,7 @@ SCORES = r"""
 80|Starches (unmodified)$
 96|Legumes$
 94|Nuts and seeds$
-82|Plant protein isolates$
+64|Plant protein isolates$
 90|Eggs$
 88|Milk$
 90|Yogurt and kefir$
@@ -474,6 +476,19 @@ SCORES = r"""
 80|Cholic acid and bile salts$
 85|Ethyl acetate$
 85|Dietary fibres (inulin, psyllium)$
+42|Esterified propoxylated glycerol (EPG)$
+62|MCT oil$
+82|Collagen peptides$
+54|Isomalto-oligosaccharides (IMO)$
+86|Creatine$
+70|Beta-alanine$
+54|L-carnitine$
+10|Yohimbe$
+34|Bitter orange (synephrine)$
+16|Garcinia cambogia$
+42|Ashwagandha$
+62|BHB salts (exogenous ketones)$
+45|Gum base$
 """
 
 def names():

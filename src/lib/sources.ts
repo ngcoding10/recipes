@@ -23,7 +23,7 @@ import type { IngredientEntry } from './ingredient-db';
 import { NAME_SOURCES } from '../data/source-map';
 
 export interface SourceRef { org: string; title: string; url: string }
-export type SourceOrg = 'IARC' | 'WHO' | 'EFSA' | 'FDA' | 'EU' | 'OEHHA' | 'NTP' | 'USDA' | 'Study';
+export type SourceOrg = 'NIH' | 'IARC' | 'WHO' | 'EFSA' | 'FDA' | 'EU' | 'OEHHA' | 'NTP' | 'USDA' | 'Study';
 
 const EFSA_J = 'https://www.efsa.europa.eu/en/efsajournal/pub/';
 const ELI = 'https://eur-lex.europa.eu/eli/';
@@ -136,6 +136,27 @@ export const REGISTRY: Record<string, [SourceOrg, string, string]> = {
   d_southampton: ['Study', 'McCann et al., Lancet 2007: food additives and hyperactivity (Southampton)', DOI + '10.1016/S0140-6736(07)61306-3'],
   d_emul_mice: ['Study', 'Chassaing et al., Nature 2015: dietary emulsifiers and gut microbiota in mice', DOI + '10.1038/nature14232'],
   d_cmc_human: ['Study', 'Chassaing et al., Gastroenterology 2022: carboxymethylcellulose feeding study', DOI + '10.1053/j.gastro.2021.11.006'],
+  d_preserv: ['Study', 'NutriNet-Santé, BMJ 2026: preservatives and cancer', DOI + '10.1136/bmj-2025-084917'],
+  d_xylitol: ['Study', 'Witkowski et al., European Heart Journal 2024: xylitol and cardiovascular events', DOI + '10.1093/eurheartj/ehae244'],
+  d_taurine: ['Study', 'Sharma et al., Nature 2025: taurine and leukaemia', DOI + '10.1038/s41586-025-09018-7'],
+  d_carnitine: ['Study', 'Koeth et al., Nature Medicine 2013: L-carnitine, TMAO and atherosclerosis', DOI + '10.1038/nm.3145'],
+  d_neotame: ['Study', 'Shil et al., Frontiers in Nutrition 2024: neotame and gut cells', DOI + '10.3389/fnut.2024.1366409'],
+  d_metals: ['Study', 'Bandara et al., Toxicology Reports 2020: heavy metals in protein powders', DOI + '10.1016/j.toxrep.2020.08.001'],
+  efsa_allulose: ['EFSA', 'Safety of D-allulose as a novel food, 2025', EFSA_J + '9468'],
+  efsa_cbd: ['EFSA', 'Update of the statement on the safety of cannabidiol, 2026', EFSA_J + '9862'],
+  efsa_ryr: ['EFSA', 'Safety of monacolins from red yeast rice, 2025', EFSA_J + '9276'],
+  cfr_olestra: ['FDA', '21 CFR 172.867: olestra', CFR + '172.867'],
+  cfr_quinine: ['FDA', '21 CFR 172.575: quinine', CFR + '172.575'],
+  efsa_monk: ['EFSA', 'Safety of monk fruit extract as a food additive, 2019', EFSA_J + '5921'],
+  fda_epg: ['FDA', 'GRAS notice response: esterified propoxylated glycerol', 'https://www.fda.gov/media/125929/download'],
+  fda_fiber: ['FDA', 'Guidance on dietary fiber', 'https://www.fda.gov/food/constituent-updates/fda-releases-guidance-fiber-and-several-other-key-issues'],
+  fda_lead: ['FDA', 'Lead in food and foodwares', 'https://www.fda.gov/food/environmental-contaminants-food/lead-food-and-foodwares'],
+  cfr_gum: ['FDA', '21 CFR 172.615: chewing gum base', CFR + '172.615'],
+  nih_yohimbe: ['NIH', 'NCCIH: yohimbe', 'https://www.nccih.nih.gov/health/yohimbe'],
+  nih_bitter: ['NIH', 'NCCIH: bitter orange', 'https://www.nccih.nih.gov/health/bitter-orange'],
+  eu_yohimbe: ['EU', 'Regulation (EU) 2019/650: yohimbe', ELI + 'reg/2019/650/oj'],
+  livertox_garc: ['NIH', 'LiverTox: Garcinia cambogia', 'https://www.ncbi.nlm.nih.gov/books/NBK548087/'],
+  livertox_ash: ['NIH', 'LiverTox: ashwagandha', 'https://www.ncbi.nlm.nih.gov/books/NBK548536/'],
   d_erythritol: ['Study', 'Witkowski et al., Nature Medicine 2023: erythritol and cardiovascular events', DOI + '10.1038/s41591-023-02223-9'],
   d_red40: ['Study', 'Kwon et al., Nature Communications 2022: Allura Red and colitis in mice', DOI + '10.1038/s41467-022-35309-y'],
   d_phos: ['Study', 'Ritz et al., Dtsch Arztebl Int 2012: phosphate additives in food', DOI + '10.3238/arztebl.2012.0049'],
@@ -180,7 +201,7 @@ export const URL_ALIAS: Record<string, string> = {
 /** Hosts whose pages may be cited as the source of a score. */
 export const ALLOWED_HOSTS = [
   'monographs.iarc.who.int', 'www.iarc.who.int', 'www.who.int', 'oehha.ca.gov', 'ntp.niehs.nih.gov',
-  'www.fda.gov', 'www.accessdata.fda.gov', 'www.ecfr.gov', 'www.dietaryguidelines.gov', 'www.usda.gov',
+  'www.nccih.nih.gov', 'www.ncbi.nlm.nih.gov', 'www.fda.gov', 'www.accessdata.fda.gov', 'www.ecfr.gov', 'www.dietaryguidelines.gov', 'www.usda.gov',
   'www.efsa.europa.eu', 'efsa.europa.eu', 'efsa.onlinelibrary.wiley.com', 'eur-lex.europa.eu',
   'food.ec.europa.eu', 'ec.europa.eu', 'health.ec.europa.eu', 'single-market-economy.ec.europa.eu',
   'doi.org', 'pubmed.ncbi.nlm.nih.gov', 'pmc.ncbi.nlm.nih.gov',
@@ -228,6 +249,10 @@ const RULES: Rule[] = [
   [/gastroenterology 202|human feeding study/, 'd_cmc_human', 0],
   [/\bpropionates?\b|sci\.? transl/, 'efsa_prop', 0],
   [/(?<!similar to )erythritol|nature medicine 2023/, 'd_erythritol', 0],
+  [/bmj 2026/, 'd_preserv', 0], [/xylitol.*(?:heart|clot)|eur heart j 2024/, 'd_xylitol', 0], [/taurine/, 'd_taurine', 0], [/carnitine/, 'd_carnitine', 0], [/neotame.*gut cells|front nutr 2024/, 'd_neotame', 0],
+  [/heavy metals in protein/, 'd_metals', 0], [/lead in food/, 'fda_lead', 3], [/allulose/, 'efsa_allulose', 0], [/monk fruit/, 'efsa_monk', 0], [/propoxylated glycerol/, 'fda_epg', 0], [/isomalto-oligosaccharide/, 'fda_fiber', 0], [/gum base/, 'cfr_gum', 0],
+  [/yohimb/, 'nih_yohimbe', 0], [/yohimb/, 'eu_yohimbe', 3], [/bitter orange|synephrine/, 'nih_bitter', 0], [/garcinia/, 'livertox_garc', 0], [/ashwagandha/, 'livertox_ash', 0],
+  [/cannabidiol|hemp extract/, 'efsa_cbd', 0], [/monacolin/, 'efsa_ryr', 0], [/olestra/, 'cfr_olestra', 0], [/^quinine|quinine \|/, 'cfr_quinine', 0],
   [/sucralose/, 'efsa_sucr', 0],
   [/benzoyl peroxide|acne products/, 'fda_bpo', 0],
   [/allura|red 40|nat\.? commun/, 'd_red40', 0],

@@ -1,5 +1,9 @@
 # HANDOVER: The Pantry (`ngcoding10/recipes`)
 
+> **Changed since this was written (December 2026).** The site is now a food label checker. The recipe pages are archived
+> behind `RECIPES` in `site.config.mjs`, the Scan page became the home page, and the site no longer calls the AI label check.
+> Sign-in, saved data and the backend described below are untouched, and only matter for the recipe tools. Start with `README.md`.
+
 Written for the merge chat that moves The Pantry, Where Have You Been and Movi into one new Firebase
 project. Nothing in any backend project, key or rule was changed while writing this.
 

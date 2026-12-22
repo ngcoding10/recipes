@@ -4,15 +4,12 @@ The code is ready. Ads are off and nothing loads until a publisher ID is set. Th
 
 ## 0. Before you apply: content
 AdSense most often turns sites down for "low value content", and this is the real risk here, more than anything technical.
-- **The recipes come from other people's Instagram reels.** Each page credits and links the original, but AdSense asks for
-  original content. Add what only you can: your own notes from cooking it, changes you made, and your own photos.
-- **The pictures are AI-generated**, and the site says so under each one. Replacing them with real photos of the food, even
-  for the 20 best recipes, would help more than any other single change (`public/images/<slug>.jpg`, then
-  `node scripts/make-thumbs.mjs`).
 - **About 550 ingredient pages are short** (roughly 120 to 240 words) and follow one template. If AdSense or Search Console
   calls them thin, set `noindex` on the shortest ones.
-- **Ingredient ratings are health claims.** Keep the sources and the "not medical advice" notes; Google's publisher policies
-  forbid harmful or misleading health claims.
+- **Ingredient ratings are health claims**, and now the heart of the site. Keep the sources, how sure each finding is, and the
+  "not medical advice" notes; Google's publisher policies forbid harmful or misleading health claims.
+- **If the recipes come back** (`RECIPES` in `site.config.mjs`): they come from other people's Instagram reels and their pictures
+  are AI-generated. AdSense asks for original content, so add your own notes, changes and photos first.
 
 ## Google Search Console
 The site can be listed by Google as it is: every page is in the sitemap, has its own address, title and description, and none is
@@ -23,7 +20,6 @@ blocked. Search Console makes that faster and shows which searches bring people.
 3. Under **Sitemaps**, add `sitemap.xml`.
 4. Under **URL inspection**, paste the home page and press **Request indexing**. Listing takes from a few days to a few weeks, and
    nobody can promise a position.
-Recipe pages carry recipe data, so Search Console also gets a **Recipes** report under Enhancements: check it after a week.
 
 ## 1. Domain
 1. Buy the domain from any registrar (e.g. Cloudflare, Porkbun, Namecheap).

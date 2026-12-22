@@ -1,56 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro';
-import IngredientList, { type IngredientRow } from '../../components/IngredientList.tsx';
-import { INGREDIENTS } from '../../lib/ingredient-db';
-import stats from '../../data/product-stats.json';
+import Lookup from '../../components/analyzer/Lookup.tsx';
+import { PAGES } from '../../lib/analyzer/pages';
+import db from '../../data/db-stats.json';
 import '../../styles/tools.css';
 import '../../styles/data.css';
+import '../../styles/analyzer.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-/**
- * Every name an ingredient is known by: its name, the scanner's name, E-numbers and label
- * spellings (`names`, what the search box matches). The long tail of label spellings is boiled
- * down to its distinct extra words (`more`), which is all the typo-tolerant index needs.
- */
-function namesOf(d: (typeof INGREDIENTS)[number]): { names: string[]; more: string } {
-  const names = [...new Set([d.name, d.scanner?.name ?? '', ...d.e_numbers, ...d.aliases.slice(0, 12)].filter(Boolean))];
-  const seen = new Set(names.join(' ').toLowerCase().split(/[^a-z0-9]+/));
-  const more: string[] = [];
-  for (const w of d.aliases.slice(12).join(' ').toLowerCase().split(/[^a-z]+/)) if (w.length >= 4 && !seen.has(w)) { seen.add(w); more.push(w); }
-  return { names, more: more.join(' ') };
-}
-const items: IngredientRow[] = INGREDIENTS.map((d) => ({
-  id: d.id,
-  name: d.name,
-  score: d.scanner ? d.scanner.score : null,
-  carc: d.scanner?.carc ?? '',
-  cls: d.class,
-  why: d.scanner?.carcWhy || d.scanner?.why || d.evidence_note,
-  products: d.products,
-  group: d.group,
-  ...namesOf(d),
-}));
-const zero = items.filter((i) => i.score === 0).length;
+const GROUPS = [[3, 'High risk'], [2, 'Moderate risk'], [1, 'Limited risk'], [0, 'No known risk'], [-1, 'Not rated']] as const;
+const groups = GROUPS.map(([t, label]) => ({ t, label, rows: PAGES.filter((x) => (x.r ? x.r.tier : -1) === t).sort((a, b) => a.d.name.localeCompare(b.d.name)) })).filter((g) => g.rows.length);
 ---
 
-<Base title="Ingredient database — The Pantry" description="Every questionable food ingredient on US labels, with its score and the evidence behind it.">
+<Base title="Ingredients — The Pantry" description={`Look up ${db.food.toLocaleString('en-US')} food ingredients and additives: what each one is, what's wrong with it, and how sure anyone is.`}>
   <section class="page-head container container--narrow">
-    <p class="page-head__eyebrow">Ingredient database</p>
-    <h1 class="page-head__title">What's <em>in</em> the label.</h1>
-    <p class="page-head__lede">
-      {items.length} additives and questionable ingredients found across {stats.products.toLocaleString()} US food labels, with
-      regulatory status, how often each one appears, and the FDA, EFSA, IARC or WHO source behind its rating. Ratings match the label checker.
-    </p>
-    <div class="db-links">
-            <a href={`${base}/products/`}>Look up a product</a>
-      <a href={`${base}/scan/`}>Scan a label</a>
-    </div>
+    <h1 class="page-head__title">Look up an ingredient</h1>
+    <p class="page-head__lede">{db.food.toLocaleString('en-US')} names from real labels. Type one to see what it is, what it does to you, and how sure anyone is.</p>
   </section>
-  <div class="container container--narrow tools">
-    <IngredientList client:load items={items} base={base} />
-    <p class="tools__hint">
-      A 0 means IARC, a regulator or a published study has raised a cancer-related concern about the ingredient in general,
-      not that the amount in a food is unsafe. Ingredients the checker has no entry for are listed without a rating. General information, not medical advice.
-    </p>
+  <div class="container container--narrow">
+    <Lookup client:load base={base} picks={['Red 40', 'Aspartame', 'Carrageenan', 'E471', 'Taurine', 'Erythritol']} />
+    <section class="ix" aria-labelledby="ix-title">
+      <h2 id="ix-title">Pages with the legal status</h2>
+      <p>{PAGES.length} additives and other ingredients people ask about, with what the FDA, the EU and the WHO say about each one.</p>
+      {groups.map((g) => (
+        <details class="ix__g" data-tone={g.t < 0 ? undefined : g.t} open={g.t === 3}>
+          <summary><i class="az-dot" aria-hidden="true" /><b>{g.label}</b><span>{g.rows.length}</span></summary>
+          <ul>{g.rows.map(({ d, r }) => <li><a href={`${base}/ingredients/${d.id}/`}><span>{d.name}</span>{r && <b>{r.score}</b>}</a></li>)}</ul>
+        </details>
+      ))}
+    </section>
+    <p class="az-note">A rating describes the ingredient, not the amount in a food. General information, not medical advice.</p>
   </div>
 </Base>
