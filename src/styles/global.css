@@ -532,6 +532,7 @@ summary { cursor: pointer; }
 /* ---- ad slots: reserved positions between sections, empty until an ad network fills them ---- */
 .ad-slot { display: block; width: 100%; margin-block: 2rem; min-height: 0; }
 .ad-slot:empty { margin-block: 0; }
+.ad-slot.ad-on { min-height: 280px; }
 
 /* ---- scroll reveal: content rises in as it enters the viewport (see Base.astro) ---- */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }

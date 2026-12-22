@@ -3,6 +3,7 @@ import '@fontsource-variable/recursive/casl.css';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
 import { ANALYTICS } from '../config/analytics';
+import { ADSENSE_CLIENT, AD_SLOTS, ADS_ON } from '../config/ads';
 
 interface Props {
   title: string;
@@ -96,9 +97,9 @@ const INFO = [
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
     <link rel="sitemap" href={`${base}/sitemap.xml`} />
-    {(ANALYTICS.GA_ID || ANALYTICS.SENTRY_DSN) && (
+    {(ANALYTICS.GA_ID || ANALYTICS.SENTRY_DSN || ADS_ON) && (
       <script is:inline define:vars={{ cfg: ANALYTICS }}>
-        // Analytics / error monitoring loader (settings: src/config/analytics.ts).
+        // Consent defaults, then the analytics / error monitoring loader (settings: src/config/analytics.ts).
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { dataLayer.push(arguments); };
         // Consent Mode v2: denied by default in the EEA, UK and Switzerland; a consent message updates it.
@@ -114,7 +115,38 @@ const INFO = [
           if (cfg.SENTRY_DSN) add('https://browser.sentry-cdn.com/' + cfg.SENTRY_VERSION + '/bundle.min.js', function () { if (window.Sentry) Sentry.init({ dsn: cfg.SENTRY_DSN }); });
         };
         var idle = function () { (window.requestIdleCallback || setTimeout)(later, { timeout: 3000 }); };
-        if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+        if (cfg.GA_ID || cfg.SENTRY_DSN) { if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true }); }
+      </script>
+    )}
+    {ADS_ON && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
+    {ADS_ON && !noindex && (
+      <script is:inline define:vars={{ client: ADSENSE_CLIENT, slots: AD_SLOTS }}>
+        // Google AdSense (settings: src/config/ads.ts). Runs after the consent defaults above; AdSense's own consent
+        // message (Privacy & messaging) updates them. Pages marked noindex have no content of their own: no ads there.
+        (function () {
+          function start() {
+            var s = document.createElement('script');
+            s.async = true; s.crossOrigin = 'anonymous';
+            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+            document.head.appendChild(s);
+            document.querySelectorAll('.ad-slot').forEach(function (box) {
+              var id = slots[box.dataset.adSlot] || slots['default'];
+              if (!id) return; // no unit for this space: it stays empty and takes no room
+              var ins = document.createElement('ins');
+              ins.className = 'adsbygoogle';
+              ins.style.display = 'block';
+              ins.dataset.adClient = client;
+              ins.dataset.adSlot = id;
+              ins.dataset.adFormat = 'auto';
+              ins.dataset.fullWidthResponsive = 'true';
+              box.classList.add('ad-on'); // reserves the height first, so the page does not jump when the ad arrives
+              box.appendChild(ins);
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            });
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+          else start();
+        })();
       </script>
     )}
     <slot name="head" />
@@ -166,7 +198,7 @@ const INFO = [
         <div class="app-footer__about">
           <p class="app-footer__brand">The Pantry</p>
           <p>Free home recipes with times and calories per serving, plus a label checker that explains every ingredient and links to the FDA, EFSA, WHO or IARC source behind each rating.</p>
-          <p class="app-footer__fine">Ingredient ratings are general information, not medical or dietary advice. Calories and some times are estimates and are marked as such. Product data: USDA FoodData Central and Open Food Facts (ODbL).</p>
+          <p class="app-footer__fine">Ingredient ratings are general information, not medical or dietary advice. Calories and some times are estimates and are marked as such. Recipe pictures are AI-generated illustrations, not photos of the finished dish. Product data: USDA FoodData Central and Open Food Facts (ODbL).</p>
         </div>
         <nav class="app-footer__col" aria-label="Recipes and tools">
           <p class="app-footer__h">Use it</p>

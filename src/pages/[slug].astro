@@ -117,8 +117,9 @@ const jsonLd = recipeJsonLd(entry, pageUrl, d.image && !d.image.endsWith('.svg')
           <figure class="plate">
             <img class="plate__img" src={`${base}${d.image.replace(/\.jpg$/, '.webp')}`}
               srcset={d.image.endsWith('.jpg') ? `${base}${d.image.replace('/images/', '/images/thumb/').replace(/\.jpg$/, '.webp')} 480w, ${base}${d.image.replace(/\.jpg$/, '.webp')} 800w` : undefined}
-              sizes="(max-width: 860px) 92vw, 520px" alt={`${d.title}, served`} width="800" height="800" fetchpriority="high" decoding="async" />
+              sizes="(max-width: 860px) 92vw, 520px" alt={`Illustration of ${d.title}`} width="800" height="800" fetchpriority="high" decoding="async" />
             <span class="plate__board" aria-hidden="true"></span>
+            <figcaption class="plate__note">AI-generated picture, not a photo of this dish</figcaption>
           </figure>
         )}
       </div>

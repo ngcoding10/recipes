@@ -183,6 +183,8 @@ npm run build      # production build + validates every recipe
 
 ## 🚀 Publish
 
+Own domain and Google AdSense: [`GO-LIVE.md`](GO-LIVE.md) (ads are set in `src/config/ads.ts`, off until an ID is there).
+
 Every push rebuilds and deploys through the **Actions** tab; the live site updates
 a minute or two after the green ✓.
 
