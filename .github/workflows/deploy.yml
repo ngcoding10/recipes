@@ -33,11 +33,16 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24   # supported until April 2028
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      # The label-scoring and search tests. If one fails, the run stops here and the live site
+      # keeps its last good version instead of publishing the broken change.
+      - name: Run the tests
+        run: npm test
 
       - name: Build site
         run: npm run build
@@ -83,7 +88,8 @@ jobs:
 
       - name: Publish to ASCoding11/recipes
         if: env.HAS_KEY == 'true'
-        uses: peaceiris/actions-gh-pages@v4
+        # pinned to the exact commit of v4.0.0: this step holds a deploy key, and a tag can be moved
+        uses: peaceiris/actions-gh-pages@4f9cc6602d3f66b9c108549d475ec49e8ef4d45e
         with:
           deploy_key: ${{ secrets.ASCODING_DEPLOY_KEY }}
           external_repository: ASCoding11/recipes

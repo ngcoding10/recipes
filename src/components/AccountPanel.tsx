@@ -31,7 +31,7 @@ export function AccountCard() {
     return (
       <div>
         <h2 className="section-title">Google sign-in</h2>
-        <p className="tools__muted">Sign-in is not set up yet on this site. Everything else still works: your pantry and saved recipes are kept on this device. The AI features (new recipes and the AI label check) need a sign-in, so they are switched off for now.</p>
+        <p className="tools__muted">Sign-in is not set up yet on this site. Everything else still works: your pantry and saved recipes are kept on this device. New recipes need a sign-in, so they are switched off for now.</p>
       </div>
     );
   }
@@ -40,7 +40,7 @@ export function AccountCard() {
     return (
       <div>
         <h2 className="section-title">Sign in</h2>
-        <p className="tools__muted" style={{ marginTop: 0 }}>Sign in with Google to keep your pantry and saved recipes on every device, and to use the AI features (free, with a daily limit).</p>
+        <p className="tools__muted" style={{ marginTop: 0 }}>Sign in with Google to keep your pantry and saved recipes on every device, and to make new recipes (free, with a daily limit).</p>
         <GoogleSignInButton large />
         {msg && <p className="notice notice--green" style={{ marginTop: '0.75rem' }}>{msg}</p>}
         <p className="tools__hint">We store your Google name and email (from Google), your pantry list and the recipes you save. Nothing else. See the <a href="../privacy/">privacy page</a>.</p>

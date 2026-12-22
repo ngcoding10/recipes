@@ -72,6 +72,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
     </section>
 
     {refs.length > 0 && <section class="idp__sec"><h2>Sources</h2><ul class="sources">{refs.map((x) => <li><a href={x.url} rel="noopener noreferrer" target="_blank">{x.org}: {x.title}</a> ({host(x.url)})</li>)}</ul></section>}
+    <aside class="ad-slot" data-ad-slot="ingredient" aria-label="Advertisement"></aside>
     {related.length > 0 && <section class="idp__sec ix"><h2>Related</h2><ul>{related.map((x) => { const y = ratingOf(x); return <li data-tone={y?.tier}><a href={`${base}/ingredients/${x.id}/`}><span>{x.name}</span>{y && <b>{y.score}</b>}</a></li>; })}</ul></section>}
   </article>
 </Base>

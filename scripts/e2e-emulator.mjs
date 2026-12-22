@@ -95,6 +95,8 @@ const addToPantry = async (page, ...items) => { for (const it of items) { await 
 /** Wait until every interactive part of the page has started (a signed-in page never goes network-idle). */
 const hydrated = (page) => page.waitForFunction(() => document.querySelectorAll('astro-island[ssr]').length === 0, null, { timeout: 30000 });
 const signIn = async (page, email) => {
+  // Firebase loads when a pointer reaches a sign-in button, or by itself on the Account page and for people signed in before.
+  if (!(await page.evaluate(() => typeof window.__emuSignIn === 'function'))) await page.locator('.btn--google').first().hover({ timeout: 5000 }).catch(() => {});
   await page.waitForFunction(() => typeof window.__emuSignIn === 'function', null, { timeout: 30000 });
   return (await page.evaluate((e) => window.__emuSignIn(e), email)).uid;
 };
@@ -154,9 +156,12 @@ try {
   section('Emulator mode: sign-in');
   const emailA = `pantry-e2e-${stamp}-a@example.com`;
   await page.goto(`${BASE}/new/?emulator`);
-  await page.waitForFunction(() => typeof window.__emuSignIn === 'function', null, { timeout: 30000 });
   const googleBtn = page.locator('.newr__go .btn--google');
   await googleBtn.waitFor();
+  await hydrated(page);
+  check('the Firebase SDK is not loaded before anyone reaches for sign-in', await page.evaluate(() => typeof window.__emuSignIn === 'undefined'));
+  await googleBtn.hover(); // a pointer reaching the button is what loads it
+  await page.waitForFunction(() => typeof window.__emuSignIn === 'function', null, { timeout: 30000 });
   await page.waitForFunction(() => !document.querySelector('.newr__go .btn--google')?.disabled, null, { timeout: 30000 });
   check('"Sign in with Google" becomes enabled once Firebase has loaded', /Sign in with Google/.test(await googleBtn.innerText()));
   const [popup] = await Promise.all([page.waitForEvent('popup', { timeout: 8000 }).catch(() => null), googleBtn.click()]);
@@ -167,7 +172,7 @@ try {
     check('closing the window shows no error', await page.locator('.newr__go .notice--red').count() === 0, await page.locator('.newr__go').innerText());
   } else {
     skip('the sign-in window opens from the click', 'Google\'s sign-in helper (apis.google.com) could not be loaded on this machine');
-    await page.reload(); await page.waitForFunction(() => typeof window.__emuSignIn === 'function');
+    await page.reload();
   }
   const uidA = await signIn(page, emailA);
   await page.locator('.newr__go .btn--primary').waitFor({ timeout: 15000 });
@@ -226,29 +231,18 @@ try {
   check('pantry_users/{uid} and the Auth account are gone', await fsStatus(`pantry_users/${uidA}`) === 404 && !(await authUserExists(uidA)));
   check('the device copy is cleared too', await page.evaluate(() => localStorage.getItem('pantry.items')) === null);
 
-  section('AI label check (second account)');
+  section('Label scanner (second account): everything stays in the browser');
   const emailB = `pantry-e2e-${stamp}-b@example.com`;
-  let sent = [];
-  page.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('pantryCheckLabel')) sent.push(JSON.parse(r.postData()).data); });
-  await page.goto(`${BASE}/scan/`);
+  await page.goto(`${BASE}/new/`);
   const uidB = await signIn(page, emailB);
+  const sent = [];
+  page.on('request', (r) => { if (r.url().includes('127.0.0.1:5001')) sent.push(r.url()); });
+  await page.goto(`${BASE}/scan/`);
   await page.getByText('or paste the ingredient text').click();
   await page.fill('textarea.scan__ocr', 'Ingredients: sugar, wheat flour, palm oil, sodium nitrite, salt');
-  await page.getByRole('button', { name: 'Run AI check' }).click();
-  await page.waitForFunction(() => /1 of \d+ free AI requests used today/.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
-  check('pasted text: the AI check answers', /1 of \d+ free AI requests used today/.test(await page.locator('body').innerText()) && /AI confidence/.test(await page.locator('body').innerText()));
-  check('pasted text: the request has no photo', sent.length === 1 && sent[0].image === null && Object.keys(sent[0]).sort().join() === 'flagged,image,kind,text', JSON.stringify(sent[0] ?? null).slice(0, 200));
-  // a photo: a small JPEG drawn here. Reading text off it needs an OCR engine from a CDN, which this test blocks, so the label text is typed in.
-  await page.goto(`${BASE}/scan/`);
-  const jpeg = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 320; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 320, 200); x.fillStyle = '#000'; x.font = '20px sans-serif'; x.fillText('Ingredients: sugar, salt', 10, 100); return c.toDataURL('image/jpeg', 0.8).split(',')[1]; });
-  await page.locator('input[type=file]').last().setInputFiles({ name: 'label.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(jpeg, 'base64') });
-  await page.locator('textarea.scan__ocr').waitFor({ timeout: 60000 });
-  await page.fill('textarea.scan__ocr', 'Ingredients: sugar, salt');
-  sent = [];
-  await page.getByRole('button', { name: 'Run AI check' }).click();
-  await page.waitForFunction(() => /2 of \d+ free AI requests used today/.test(document.body.innerText), null, { timeout: 30000 }).catch(() => {});
-  check('photo: the AI check answers', /2 of \d+ free AI requests used today/.test(await page.locator('body').innerText()));
-  check('photo: the request carries the picture as a base64 JPEG', sent.length === 1 && typeof sent[0].image === 'string' && sent[0].image.startsWith('/9j/'), JSON.stringify(sent[0] ?? null).slice(0, 120));
+  await page.getByText(/5 ingredients read/).waitFor({ timeout: 15000 }).catch(() => {});
+  check('pasted text: every ingredient is read and scored', /5 ingredients read/.test(await page.locator('body').innerText()));
+  check('nothing about the label goes to a server', sent.length === 0, sent.join(', '));
 
   section('Delete my Pantry data: the sign-in is kept because another app has data');
   const other = await fetch(`${FS}/whyb_users/${uidB}`, { method: 'PATCH', headers: ADMIN, body: JSON.stringify({ fields: { book: { stringValue: '{}' }, settings: { stringValue: '{}' }, name: { stringValue: '' }, updatedAt: { timestampValue: new Date().toISOString() } } }) });

@@ -79,7 +79,7 @@ export default function PantryInput({ items, onChange, quick = true }: { items: 
         {items.length > 0 && <button type="button" className="tokenbox__clear" onClick={(e) => { e.stopPropagation(); onChange([]); }} aria-label="Clear ingredients">×</button>}
       </div>
       {(quick || suggestions.length > 0 || fixes.length > 0) && (
-        <div className="pantry__quick" aria-label={suggestions.length ? 'Suggestions' : 'Quick add'}>
+        <div className="pantry__quick" role="group" aria-label={suggestions.length ? 'Suggestions' : 'Quick add'}>
           {fixes.map(({ from, to }) => (
             <span key={from} className="choice choice--fix">
               <button type="button" className="choice__main" onMouseDown={keepFocus} onClick={() => fix(from, to)} aria-label={`Change ${from} to ${to}`}><s>{from}</s> → {to}</button>

@@ -3,6 +3,8 @@ import '@fontsource-variable/recursive/casl.css';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
 import { ANALYTICS } from '../config/analytics';
+import { GOOGLE_VERIFICATION } from '../config/site';
+import { ADSENSE_CLIENT, AD_SLOTS, ADS_ON } from '../config/ads';
 import { RECIPES } from '../../site.config.mjs';
 
 interface Props {
@@ -42,6 +44,9 @@ const INFO = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Narrow on purpose: blocks plugins (<object>/<embed>), <base> tag hijacking and forms posting to other sites,
+         without limiting scripts, images or connections (sign-in, ads, analytics and the AI calls keep working). -->
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa" />
@@ -78,8 +83,8 @@ const INFO = [
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="The Pantry" />
     <title>{title}</title>
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {GOOGLE_VERIFICATION && rel === '' && <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The Pantry" />
     <meta property="og:title" content={title} />
@@ -94,9 +99,9 @@ const INFO = [
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
     <link rel="sitemap" href={`${base}/sitemap.xml`} />
-    {(ANALYTICS.GA_ID || ANALYTICS.SENTRY_DSN) && (
+    {(ANALYTICS.GA_ID || ANALYTICS.SENTRY_DSN || ADS_ON) && (
       <script is:inline define:vars={{ cfg: ANALYTICS }}>
-        // Analytics / error monitoring loader (settings: src/config/analytics.ts).
+        // Consent defaults, then the analytics / error monitoring loader (settings: src/config/analytics.ts).
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { dataLayer.push(arguments); };
         // Consent Mode v2: denied by default in the EEA, UK and Switzerland; a consent message updates it.
@@ -112,7 +117,38 @@ const INFO = [
           if (cfg.SENTRY_DSN) add('https://browser.sentry-cdn.com/' + cfg.SENTRY_VERSION + '/bundle.min.js', function () { if (window.Sentry) Sentry.init({ dsn: cfg.SENTRY_DSN }); });
         };
         var idle = function () { (window.requestIdleCallback || setTimeout)(later, { timeout: 3000 }); };
-        if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+        if (cfg.GA_ID || cfg.SENTRY_DSN) { if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true }); }
+      </script>
+    )}
+    {ADS_ON && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
+    {ADS_ON && !noindex && (
+      <script is:inline define:vars={{ client: ADSENSE_CLIENT, slots: AD_SLOTS }}>
+        // Google AdSense (settings: src/config/ads.ts). Runs after the consent defaults above; AdSense's own consent
+        // message (Privacy & messaging) updates them. Pages marked noindex have no content of their own: no ads there.
+        (function () {
+          function start() {
+            var s = document.createElement('script');
+            s.async = true; s.crossOrigin = 'anonymous';
+            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+            document.head.appendChild(s);
+            document.querySelectorAll('.ad-slot').forEach(function (box) {
+              var id = slots[box.dataset.adSlot] || slots['default'];
+              if (!id) return; // no unit for this space: it stays empty and takes no room
+              var ins = document.createElement('ins');
+              ins.className = 'adsbygoogle';
+              ins.style.display = 'block';
+              ins.dataset.adClient = client;
+              ins.dataset.adSlot = id;
+              ins.dataset.adFormat = 'auto';
+              ins.dataset.fullWidthResponsive = 'true';
+              box.classList.add('ad-on'); // reserves the height first, so the page does not jump when the ad arrives
+              box.appendChild(ins);
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            });
+          }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+          else start();
+        })();
       </script>
     )}
     <slot name="head" />

@@ -15,7 +15,16 @@ interface Shard { b: string[]; by: Map<string, Product[]> }
 
 const compact = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const PAGE = 50;
-const SUGGEST = ['DORITOS', 'SKITTLES', 'REESES', 'COREPOWER', 'DAVID', 'COCACOLA', 'GATORADE', 'TAKIS', 'OREO', 'CELSIUS', 'CHOMPS', 'CHEEZIT'];
+/**
+ * Example brands offered before any search: [key in brands.json, name as shown]. The names are written
+ * here rather than looked up, so the buttons are in the page's HTML before the brand index (about 1.4 MB)
+ * arrives and the page does not jump when it does.
+ */
+const SUGGEST: Array<[string, string]> = [
+  ['DORITOS', 'Doritos'], ['SKITTLES', 'Skittles'], ['REESES', "Reese's"], ['COREPOWER', 'Core Power'],
+  ['DAVID', 'David'], ['COCACOLA', 'Coca-Cola'], ['GATORADE', 'Gatorade'], ['TAKIS', 'Takis'],
+  ['OREO', 'Oreo'], ['CELSIUS', 'Celsius'], ['CHOMPS', 'Chomps'], ['CHEEZIT', 'Cheez-It'],
+];
 const band = (s: number) => (s < 0 ? 'none' : s >= 75 ? 'excellent' : s >= 50 ? 'good' : s >= 25 ? 'poor' : 'bad');
 const WORD: Record<string, string> = { excellent: 'Excellent', good: 'Good', poor: 'Poor', bad: 'Bad', none: 'Not graded' };
 const shown = (s: number) => (s < 0 ? '–' : String(s));
@@ -104,7 +113,8 @@ export default function Products({ base }: { base: string }) {
     if (words.length && exact < FEW) list = withFuzzy(list, filter, productFuzzy, { limit: 30 });
     return list;
   }, [all, productFuzzy, filter, sort, open, limit]);
-  const suggestions = SUGGEST.map((k) => brandByKey.get(k)).filter((b): b is BrandRow => !!b);
+  // All of them until the index arrives; after that, only brands that are really in it.
+  const suggestions = useMemo(() => (brands ? SUGGEST.filter(([k]) => brandByKey.has(k)) : SUGGEST), [brands, brandByKey]);
   const sub = (b: BrandRow) => `${b[2].toLocaleString()} ${b[2] === 1 ? 'product' : 'products'}${b[4] >= 0 ? `, average ${b[4]}` : ''}`;
 
   return (
@@ -115,9 +125,10 @@ export default function Products({ base }: { base: string }) {
         <button type="submit" className="btn btn--primary">Search</button>
       </form>
       {notice && <p className="notice notice--amber" role="status">{notice}</p>}
-      {!brands && !notice && <p className="tools__hint" role="status">Loading the brand list…</p>}
+      {/* Only while someone is waiting for the list: the starting view below needs nothing from it. */}
+      {!brands && !notice && (q.trim() !== '' || brandKey !== '') && <p className="tools__hint" role="status">Loading the brand list…</p>}
 
-      {brands && !q.trim() && !brand && <div className="pr__try"><p>Try one:</p><div className="az-look__try">{suggestions.map((b) => <button key={b[1]} type="button" className="choice" onClick={() => pick(b[1])}>{b[0]}</button>)}</div></div>}
+      {!q.trim() && (brands ? !brand : !brandKey && !notice) && <div className="pr__try"><p>Try one:</p><div className="az-look__try">{suggestions.map(([key, name]) => <button key={key} type="button" className="choice" onClick={() => pick(key)}>{name}</button>)}</div></div>}
 
       {brands && q.trim() && !brand && match && (match.brands.length ? <>
         <p className="db-meta" role="status"><strong>{match.total.toLocaleString()}</strong> {match.total === 1 ? 'brand' : 'brands'}{match.rest && <>, showing products matching “{match.rest}”</>}</p>
