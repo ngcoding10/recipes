@@ -14,6 +14,17 @@ AdSense most often turns sites down for "low value content", and this is the rea
 - **Ingredient ratings are health claims.** Keep the sources and the "not medical advice" notes; Google's publisher policies
   forbid harmful or misleading health claims.
 
+## Google Search Console
+The site can be listed by Google as it is: every page is in the sitemap, has its own address, title and description, and none is
+blocked. Search Console makes that faster and shows which searches bring people. Only you can do this part, with your Google account:
+1. Open <https://search.google.com/search-console>, choose **URL prefix** and enter `https://ngcoding10.github.io/recipes/` (with the `/` at the end), or the new
+   domain once you have one.
+2. Under **HTML tag**, copy the code and paste it into `GOOGLE_VERIFICATION` in `src/config/site.ts`, push, wait a minute for the page to be published, and press **Verify**.
+3. Under **Sitemaps**, add `sitemap.xml`.
+4. Under **URL inspection**, paste the home page and press **Request indexing**. Listing takes from a few days to a few weeks, and
+   nobody can promise a position.
+Recipe pages carry recipe data, so Search Console also gets a **Recipes** report under Enhancements: check it after a week.
+
 ## 1. Domain
 1. Buy the domain from any registrar (e.g. Cloudflare, Porkbun, Namecheap).
 2. Add these DNS records at the registrar:
@@ -28,7 +39,7 @@ AdSense most often turns sites down for "low value content", and this is the rea
    - Firebase console → Authentication → Settings → **Authorized domains**
    - Google Cloud console → Security → reCAPTCHA → the App Check key → **Domains**
    - the shared backend, [backend-combination](https://github.com/ngcoding10/backend-combination): the `CORS` list in
-     `functions/index.js`, then deploy the functions. **Easy to miss:** without it New recipe, the AI label check and
+     `functions/index.js`, then deploy the functions. **Easy to miss:** without it New recipe and
      Delete my Pantry data fail on the new domain.
 6. The copy at `ascoding11.github.io/recipes/` is the same build, so set this up only once that copy is not needed or has
    its own build: with a custom domain, links in the copy would point to the root of its address.

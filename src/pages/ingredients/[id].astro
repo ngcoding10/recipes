@@ -42,7 +42,7 @@ const refs = sourcesForIngredientEntry(d);
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 ---
 
-<Base title={`${d.name} — ingredient database — The Pantry`} description={`${d.name}: ${s?.carcWhy || s?.why || d.evidence_note}`}>
+<Base title={d.name.length > 50 ? `${d.name} — The Pantry` : d.name.length > 34 ? `${d.name} — ingredients — The Pantry` : `${d.name} — ingredient database — The Pantry`} description={`${d.name}: ${s?.carcWhy || s?.why || d.evidence_note}`}>
   <article class="container container--narrow tools" style="padding-top:1.25rem">
     <a class="btn-link" href={`${base}/ingredients/`}>← All ingredients</a>
 

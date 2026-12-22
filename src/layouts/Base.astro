@@ -3,6 +3,7 @@ import '@fontsource-variable/recursive/casl.css';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
 import { ANALYTICS } from '../config/analytics';
+import { GOOGLE_VERIFICATION } from '../config/site';
 import { ADSENSE_CLIENT, AD_SLOTS, ADS_ON } from '../config/ads';
 
 interface Props {
@@ -81,8 +82,8 @@ const INFO = [
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="The Pantry" />
     <title>{title}</title>
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {GOOGLE_VERIFICATION && rel === '' && <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The Pantry" />
     <meta property="og:title" content={title} />

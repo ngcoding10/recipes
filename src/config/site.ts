@@ -9,3 +9,9 @@ export const HAS_CONTACT_EMAIL = CONTACT_EMAIL.includes('@');
 
 /** Public issue tracker, used for feedback and takedown requests. */
 export const FEEDBACK_URL = 'https://github.com/ngcoding10/recipes/issues';
+
+/**
+ * Google Search Console → Add property → URL prefix → "HTML tag": paste the code between the quotes of content="…" here and
+ * push. It proves to Google that the site is yours; leave it in place afterwards. Empty: no tag.
+ */
+export const GOOGLE_VERIFICATION = '';

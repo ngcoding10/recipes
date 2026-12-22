@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { analyzeLabel, buildDataset, type Dataset, type LabelAnalysis, type ProductKind, type ScoringMode } from '../lib/label';
 import { CARC_LABEL, RISK_LABEL, type Carc } from '../data/additives';
-type LabelCheck = { score: number }; type Usage = { used: number; limit: number };
-import { useAccount } from '../lib/useAccount';
 import { sourcesForAdditive, sourcesForRow, evidenceLabel, type SourceRef } from '../lib/sources';
 
 type Stage = 'idle' | 'ocr' | 'ready' | 'error';
@@ -75,11 +73,6 @@ export default function Scan({ base }: Props) {
   const [status, setStatus] = useState('');
   const [text, setText] = useState('');
   const [showAll, setShowAll] = useState(false);
-  const [aiBusy, setAiBusy] = useState(false);
-  const [ai, setAi] = useState<LabelCheck | null>(null);
-  const [aiUsage, setAiUsage] = useState<Usage | null>(null);
-  const { account } = useAccount();
-  const [aiError, setAiError] = useState('');
   const [pasteMode, setPasteMode] = useState(false);
   const [drag, setDrag] = useState(false);
   const [kind, setKind] = useState<KindChoice>('auto');
@@ -110,7 +103,7 @@ export default function Scan({ base }: Props) {
   const analysis: LabelAnalysis | null = useMemo(() => (text.trim() ? analyzeLabel(text, { kind, mode, dataset }) : null), [text, kind, mode, dataset]);
 
   const reset = () => {
-    setFile(null); setPreview(''); setStage('idle'); setProgress(0); setStatus(''); setText(''); setAi(null); setAiError(''); setShowAll(false); setKind('auto');
+    setFile(null); setPreview(''); setStage('idle'); setProgress(0); setStatus(''); setText(''); setShowAll(false); setKind('auto');
   };
 
   const onFile = async (f: File | undefined) => {
@@ -143,8 +136,7 @@ export default function Scan({ base }: Props) {
     }
   };
 
-  const combined = analysis && ai ? Math.round(0.4 * analysis.score + 0.6 * ai.score) : null;
-  const shown = combined ?? analysis?.score ?? 0;
+  const shown = analysis?.score ?? 0;
 
   return (
     <div className="scan">
@@ -229,9 +221,7 @@ export default function Scan({ base }: Props) {
               score={shown}
               grade={gradeOf(shown)[0]}
               label={gradeOf(shown)[1]}
-              sub={combined != null
-                ? `Combined: ${analysis.score} from the label check and ${ai!.score} from the AI check.`
-                : `${KIND_LABEL[analysis.kind]} · ${analysis.ingredients.length} ingredients read · ${analysis.flagged.length} flagged · ${analysis.unknownCount} not in either list.${analysis.kind === 'food' ? ' Label-only score (additives and sugar), nutrition not included.' : ' Worst ingredient sets the band.'}`}
+              sub={`${KIND_LABEL[analysis.kind]} · ${analysis.ingredients.length} ingredients read · ${analysis.flagged.length} flagged · ${analysis.unknownCount} not in either list.${analysis.kind === 'food' ? ' Label-only score (additives and sugar), nutrition not included.' : ' Worst ingredient sets the band.'}`}
             />
             {analysis.kind === 'food' && dsState === 'loading' && <p className="tools__hint"><span className="spinner spinner--dark" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '0.4rem' }} />Loading the extended ingredient list (27,000 entries)…</p>}
             {analysis.kind === 'food' && dsState === 'failed' && <p className="tools__hint">The extended ingredient list could not be loaded; showing the curated database only.</p>}

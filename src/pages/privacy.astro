@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="card-surface tools__card">
       <h2 class="section-title">On your device only</h2>
       <ul class="tools__list">
-        <li><strong>Label photos.</strong> The Scan page reads the text in your browser. The reader's code loads from jsDelivr. The photo is not uploaded unless you press <em>Run AI check</em>.</li>
+        <li><strong>Label photos.</strong> The Scan page reads the text in your browser. The reader's code loads from jsDelivr. The photo is never uploaded.</li>
         <li><strong>Pantry list and saved recipes</strong> when you are signed out, in your browser's local storage.</li>
         <li><strong>Your theme and scoring choices.</strong></li>
       </ul>
@@ -54,8 +54,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
 
     <div class="card-surface tools__card">
-      <h2 class="section-title">When you use an AI feature</h2>
-      <p class="tools__muted" style="margin-top:0">The AI features need a Google sign-in. Your ingredient list, the options you chose, and for the AI check the label text and photo, go to the site's server (a Google Cloud Function) and from there to Anthropic's Claude API to write the answer. There is a daily limit per person. The app does not store label photos. Nothing is sent until you press the button.</p>
+      <h2 class="section-title">When you make a new recipe</h2>
+      <p class="tools__muted" style="margin-top:0">New recipes are written by AI and need a Google sign-in. Your ingredient list and the options you chose go to the site's server (a Google Cloud Function) and from there to Anthropic's Claude API, which writes the recipe. There is a daily limit per person. Nothing is sent until you press the button.</p>
     </div>
 
     <div class="card-surface tools__card">

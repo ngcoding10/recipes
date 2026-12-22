@@ -19,7 +19,7 @@ the AI features run on a shared Firebase backend that lives in another repositor
 | **Recipe** (`/r0001-…/`) | Servings scaler, edit-any-amount scaling, session-only tick boxes, storage, nutrition, substitutions, an ingredient check, and *Source & accuracy notes* with provenance badges. |
 | **Cook** (`/pantry/`) | Type what you have; the library is ranked by how many of those ingredients each recipe uses. |
 | **New** (`/new/`) | Pick Breakfast, Lunch, Dinner, Snack or Dessert, servings, time and diet, and Claude writes a complete recipe from your ingredients. Optionally only what you listed, and away from anything this site scores 0. The result is checked against the ingredient database and can be saved, copied or printed. |
-| **Scan** (`/scan/`) | Photograph a food, cosmetic or household label (or paste the text, in English, Spanish, French, Italian, German, Portuguese or Dutch). Text is read on-device, every ingredient is scored, and the worst are explained. Optional AI second opinion. |
+| **Scan** (`/scan/`) | Photograph a food, cosmetic or household label (or paste the text, in English, Spanish, French, Italian, German, Portuguese or Dutch). Text is read on-device, every ingredient is scored, and the worst are explained. |
 | **Products** (`/products/`) | 416,454 US packaged foods by brand, product or barcode, each scored by the same scanner ([how the data was built](data-pipeline/README.md); re-score with `npm run build:products`). |
 | **Ingredients** (`/ingredients/`) | 552 additives and questionable ingredients with score, regulatory status, sources and the brands that use them most. |
 | **Account** (`/account/`) | Sign in with Google, light/dark/system theme, delete your Pantry data. |
@@ -27,15 +27,16 @@ the AI features run on a shared Firebase backend that lives in another repositor
 
 ### Accounts and AI (who pays)
 
-- **Signed out:** your pantry list and saved recipes stay in this browser. The AI features (New
-  recipe, the AI label check) ask you to sign in.
+- **Signed out:** your pantry list and saved recipes stay in this browser. New recipe, which uses AI,
+  asks you to sign in.
 - **Signed in with Google:** the pantry and saved recipes sync through Firestore
-  (`pantry_users/{uid}`), and AI requests go to the backend's Cloud Functions
-  (`pantryGenerateRecipe`, `pantryCheckLabel`), which hold the prompts and the API key and apply
-  a per-account and site-wide daily limit. Firestore rules let each account read and write only
+  (`pantry_users/{uid}`), and new recipes are written by the backend's Cloud Function
+  `pantryGenerateRecipe`, which holds the prompt and the API key and applies a per-account and
+  site-wide daily limit. (The backend also has `pantryCheckLabel`, an AI second opinion on a label;
+  the Scan page has not used it since the redesign of December 2026.) Firestore rules let each account read and write only
   its own data. *Delete my Pantry data* on the Account page removes all of it.
 - **While `FIREBASE_CONFIG` is `null`** (the shared project is not created yet) the site is
-  local-only and the AI features say that sign-in is not set up yet.
+  local-only and New recipe says that sign-in is not set up yet.
 - There is no backend code and no secret in this repo. **Never commit a key here**; it is public.
 
 | File | What |
