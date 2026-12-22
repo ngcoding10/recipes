@@ -3,6 +3,7 @@ import '@fontsource-variable/recursive/casl.css';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
 import { ANALYTICS } from '../config/analytics';
+import { RECIPES } from '../../site.config.mjs';
 
 interface Props {
   title: string;
@@ -11,7 +12,7 @@ interface Props {
   image?: string;
   noindex?: boolean;
 }
-const { title, description = 'A recipe library you can cook from, a new-recipe generator, and a label scanner that scores every ingredient.', image, noindex = false } = Astro.props;
+const { title, description = 'Paste or photograph a food label and get a score from 1 to 100, with every risky additive explained in plain words.', image, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const site = Astro.site!.origin; // from SITE_URL in site.config.mjs
@@ -21,19 +22,19 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 const rel = path.startsWith(base) ? path.slice(base.length) : path;
 const current = (href: string) => (rel === href || (href === '' && rel === '') || (href === '/ingredients' && rel.startsWith('/ingredients/')) ? 'page' : undefined);
 
-// Five destinations: the header on desktop, the tab bar on phones. Account sits in the header.
+// The header on desktop, the tab bar on phones.
 const NAV = [
-  { href: '', label: 'Recipes', short: 'Recipes', icon: 'book' },
-  { href: '/pantry', label: 'Cook from pantry', short: 'Cook', icon: 'basket' },
-  { href: '/scan', label: 'Check a label', short: 'Scan', icon: 'camera' },
-  { href: '/products', label: 'Products', short: 'Products', icon: 'barcode' },
+  { href: '', label: 'Check a label', short: 'Check', icon: 'scan' },
   { href: '/ingredients', label: 'Ingredients', short: 'Ingredients', icon: 'flask' },
+  { href: '/products', label: 'Products', short: 'Products', icon: 'barcode' },
+  { href: '/about', label: 'How it works', short: 'How', icon: 'how' },
+  ...(RECIPES ? [{ href: '/cook', label: 'Recipes', short: 'Recipes', icon: 'book' }] : []),
 ];
 // Footer links to the info pages only when those pages exist in this build (no broken links).
 const pageFiles = Object.keys(import.meta.glob('../pages/*.astro'));
 const hasPage = (name: string) => pageFiles.some((f) => f.endsWith(`/${name}.astro`));
 const INFO = [
-  ['about', 'About'], ['contact', 'Contact'], ['privacy', 'Privacy'], ['terms', 'Terms'],
+  ['contact', 'Contact'], ['privacy', 'Privacy'], ['terms', 'Terms'],
 ].filter(([p]) => hasPage(p));
 ---
 
@@ -53,7 +54,7 @@ const INFO = [
       // Apply a saved light/dark choice before first paint (no flash). "system" = follow the device.
       try { var t = localStorage.getItem('pantry.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
-    <script is:inline>
+    {RECIPES && <script is:inline>
       // Shared-element page transition: the photo of the recipe you open grows into the recipe page,
       // and shrinks back into its card when you go back. Browsers without view transitions just load.
       (function () {
@@ -73,7 +74,7 @@ const INFO = [
           mark(hero() || cardImg(from), e.viewTransition);
         });
       })();
-    </script>
+    </script>}
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="The Pantry" />
     <title>{title}</title>
@@ -123,6 +124,8 @@ const INFO = [
       <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M20 18v3H6.5a2.5 2.5 0 0 1 0-5"/></symbol>
       <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="M8 10 11 4"/><path d="m16 10-3-6"/><path d="M9 14v3"/><path d="M15 14v3"/><path d="M12 14v3"/></symbol>
       <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
+      <symbol id="i-how" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.6 2.100c-.8.5-1.3 1-1.3 2M12 16.5h.01"/></symbol>
       <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 6v12"/><path d="M7 6v12"/><path d="M11 6v12"/><path d="M14 6v12"/><path d="M18 6v12"/><path d="M20 6v12"/><path d="M2 4h2M20 4h2M2 20h2M20 20h2"/></symbol>
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-4.6 2.2L12 17l-2.4-5.1L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
       <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/></symbol>
@@ -150,7 +153,7 @@ const INFO = [
             </a>
           ))}
         </nav>
-        <HeaderAccount client:idle href={`${base}/account/`} current={current('/account') === 'page'} />
+        {RECIPES && <HeaderAccount client:idle href={`${base}/account/`} current={current('/account') === 'page'} />}
       </div>
     </header>
 
@@ -162,22 +165,22 @@ const INFO = [
       <div class="container app-footer__grid">
         <div class="app-footer__about">
           <p class="app-footer__brand">The Pantry</p>
-          <p>Free home recipes with times and calories per serving, plus a label checker that explains every ingredient and links to the FDA, EFSA, WHO or IARC source behind each rating.</p>
-          <p class="app-footer__fine">Ingredient ratings are general information, not medical or dietary advice. Calories and some times are estimates and are marked as such. Product data: USDA FoodData Central and Open Food Facts (ODbL).</p>
+          <p>Paste a label, get a score, and find out what the odd ingredients are.</p>
+          <p class="app-footer__fine">General information about ingredients, not medical or dietary advice. Labels and nutrition facts: USDA FoodData Central. Ingredient names and translations include data from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Not connected to Yuka.</p>
         </div>
-        <nav class="app-footer__col" aria-label="Recipes and tools">
+        <nav class="app-footer__col" aria-label="Tools">
           <p class="app-footer__h">Use it</p>
-          <a href={`${base}/`}>All recipes</a>
-          <a href={`${base}/pantry/`}>Cook from your pantry</a>
-          <a href={`${base}/scan/`}>Check a label</a>
-          <a href={`${base}/products/`}>Search products</a>
-          <a href={`${base}/ingredients/`}>Ingredient database</a>
+          <a href={`${base}/`}>Check a label</a>
+          <a href={`${base}/ingredients/`}>Ingredients</a>
+          <a href={`${base}/products/`}>Products</a>
+          {RECIPES && <a href={`${base}/cook/`}>Recipes</a>}
         </nav>
         <nav class="app-footer__col" aria-label="About the site">
           <p class="app-footer__h">The site</p>
-          <a href={`${base}/#how-it-works`}>How it works</a>
+          <a href={`${base}/about/`}>How it works</a>
           <a href={`${base}/#faq`}>Questions</a>
           {INFO.map(([p, label]) => <a href={`${base}/${p}/`}>{label}</a>)}
+          <a href={`${base}/account/`}>Settings and data</a>
           <a href="https://github.com/ngcoding10/recipes/issues">Send feedback</a>
           <span id="from-ascoding" hidden><a href="https://ascoding11.github.io/">Back to ASCoding</a></span>
         </nav>
@@ -199,7 +202,7 @@ const INFO = [
     </script>
 
     <nav class="tabbar" aria-label="Primary">
-      <div class="tabbar__inner">
+      <div class="tabbar__inner" style={`--tabs:${NAV.length}`}>
         {NAV.map((n) => (
           <a class="tabbar__link" href={`${base}${n.href}/`.replace(/\/\/$/, '/')} aria-current={current(n.href)}>
             <span class="tabbar__ico">

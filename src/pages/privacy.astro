@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL } from '../config/site';
+import { RECIPES } from '../../site.config.mjs';
 import '../styles/tools.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -9,18 +10,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="page-head container container--narrow">
     <p class="page-head__eyebrow">Privacy</p>
     <h1 class="page-head__title">What we keep, and <em>where</em>.</h1>
-    <p class="page-head__lede">Short version: the site is free and paid for by ads from Google AdSense, which use cookies. Your pantry stays on your device unless you sign in. Last updated: 2 December 2026.</p>
+    <p class="page-head__lede">Short version: the site is free and paid for by ads from Google AdSense, which use cookies. Labels you check are read in your browser and never sent to us. Last updated: 22 December 2026.</p>
   </section>
 
   <div class="container container--narrow tools prose">
     <div class="card-surface tools__card">
       <h2 class="section-title">On your device only</h2>
       <ul class="tools__list">
-        <li><strong>Label photos.</strong> The Scan page reads the text in your browser. The reader's code loads from jsDelivr. The photo is not uploaded unless you press <em>Run AI check</em>.</li>
-        <li><strong>Pantry list and saved recipes</strong> when you are signed out, in your browser's local storage.</li>
-        <li><strong>Your theme and scoring choices.</strong></li>
+        <li><strong>Labels and photos.</strong> The label checker works in your browser. The code that reads photos loads from jsDelivr. Neither the photo nor the text is uploaded.</li>
+        <li><strong>Pantry list and saved recipes</strong>, if you used the recipe tools while signed out, in your browser's local storage.</li>
+        <li><strong>Your light or dark theme choice.</strong></li>
       </ul>
-      <p class="tools__muted">Recipe checkboxes and scaled amounts are not stored at all.</p>
+      {RECIPES && <p class="tools__muted">Recipe checkboxes and scaled amounts are not stored at all.</p>}
     </div>
 
     <div class="card-surface tools__card">
@@ -53,10 +54,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p class="tools__muted">One sign-in and one optional username are shared across the developer's apps (The Pantry, Where Have You Been and Movi). Using one app does not create a profile in another. You can delete the data The Pantry stores from the <a href={`${base}/account/`}>Account page</a> with <em>Delete my Pantry data</em>. The sign-in itself is removed when no app has data left for you.</p>
     </div>
 
-    <div class="card-surface tools__card">
+    {RECIPES && <div class="card-surface tools__card">
       <h2 class="section-title">When you use an AI feature</h2>
       <p class="tools__muted" style="margin-top:0">The AI features need a Google sign-in. Your ingredient list, the options you chose, and for the AI check the label text and photo, go to the site's server (a Google Cloud Function) and from there to Anthropic's Claude API to write the answer. There is a daily limit per person. The app does not store label photos. Nothing is sent until you press the button.</p>
-    </div>
+    </div>}
 
     <div class="card-surface tools__card">
       <h2 class="section-title">Services and hosting</h2>
@@ -64,7 +65,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li><strong>Google Firebase</strong> (United States) provides sign-in, the Firestore database and Cloud Functions.</li>
         <li><strong>Firebase App Check with Google reCAPTCHA Enterprise</strong> looks at device and browser signals to tell real visitors from bots. It loads only when you sign in, or once you have signed in on this device.</li>
         <li><strong>Google AdSense</strong>, <strong>Google Analytics</strong> and <strong>Sentry</strong>, as described above.</li>
-        <li><strong>Anthropic</strong> receives AI requests, as described above.</li>
+        {RECIPES && <li><strong>Anthropic</strong> receives AI requests, as described above.</li>}
         <li><strong>jsDelivr</strong> serves the label reader's code.</li>
         <li><strong>GitHub Pages</strong> hosts the site. GitHub may log IP addresses, as any web host does.</li>
       </ul>
@@ -73,7 +74,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <div class="card-surface tools__card">
       <h2 class="section-title">Data on this site</h2>
-      <p class="tools__muted" style="margin-top:0">Recipes come from public Instagram reels saved by the site owner; each recipe page links to the original reel and says which parts were filled in. Product labels come from USDA FoodData Central. Ingredient spellings and translations include Open Food Facts data under the Open Database License. Scores are informational, not medical advice.</p>
+      <p class="tools__muted" style="margin-top:0">{RECIPES && 'Recipes come from public Instagram reels saved by the site owner; each recipe page links to the original reel and says which parts were filled in. '}Product labels come from USDA FoodData Central. Ingredient spellings and translations include Open Food Facts data under the Open Database License. Scores are informational, not medical advice.</p>
     </div>
 
     <div class="card-surface tools__card">

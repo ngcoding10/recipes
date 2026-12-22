@@ -71,6 +71,11 @@ Alcohol-based flavour extracts|known|3|Vanilla and friends, soaked in alcohol.|V
 Wine, beer and spirits in food|known|3|Booze used as an ingredient.|Alcohol is a known carcinogen. A lot cooks off, never all of it.
 Carrageenan|gut,link|2|Seaweed goo that keeps drinks and deli meat smooth.|It inflames the gut in animal studies, and a French study linked it to more breast cancer. Europe keeps it out of infant formula.
 Processed Eucheuma seaweed|gut,link|2|A rougher version of carrageenan.|Same worries: gut irritation, and a breakdown product that's a possible carcinogen.
+Olestra|gut|3|Fake fat for chips. Your body can't absorb it.|It goes straight through you, which can mean cramps and loose stools. It drags vitamins A, D, E and K out too, so the law makes snack makers add them back.
+CBD and hemp extract|liver|2|The non-high part of the cannabis plant, sold in drinks, gummies and oils.|In animal studies it keeps hurting the liver, and nobody has worked out a dose that's safe for it. It can also mix badly with medicines.
+Red yeast rice|liver,kidney|2|Rice fermented with a red mould, used as a colour and a cholesterol supplement.|It has a natural statin in it, the same kind of drug doctors prescribe. European experts couldn't find any daily amount they were happy with, and some batches carry a kidney toxin.
+Quinine|untested|2|The bitter stuff in tonic water. It started out as a malaria drug.|The amount in a drink is small and capped by law. It's still a drug, and a few people react badly to it.
+Polyethylene glycol (PEG)|link|1|A slippery coating used on tablets and some sweets.|It's made with a gas that causes cancer, and traces of a possible carcinogen can be left behind.
 Polysorbate 80|gut,link|1|A detergent-like mixer that blends oil and water.|In mice it thinned the gut's protective lining and helped colon tumours grow. The way it's made can also leave a possible carcinogen behind.
 Polysorbates 20 / 40 / 60 / 65|gut,link|1|Detergent-like mixers that blend oil and water.|Same family as polysorbate 80, which wore down the gut lining in mice. They can carry traces of a possible carcinogen.
 Carboxymethylcellulose|gut,link|2|Cellulose gum, a thickener made from wood or cotton.|In a small human study it changed gut bacteria for the worse. In mice it helped colon tumours grow.

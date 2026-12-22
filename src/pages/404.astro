@@ -15,13 +15,13 @@ const JARS = [
     <div class="nf__copy">
       <p class="kicker">Error 404</p>
       <h1 class="nf__title">This shelf is empty.</h1>
-      <p class="nf__lede">The page you were looking for isn't here. The link may be old, or the recipe has a new name. Search for it instead:</p>
-      <form class="nf__search" action={`${base}/`} method="get" role="search">
-        <label class="visually-hidden" for="nf-q">Search recipes</label>
-        <input id="nf-q" class="input" name="q" type="search" placeholder="Try chicken, pasta or banana bread" autocomplete="off" />
-        <button class="btn btn--primary" type="submit">Search recipes</button>
+      <p class="nf__lede">The page you were looking for isn't here. If you followed a link to a recipe, the recipes are put away for now. Looking for an ingredient?</p>
+      <form class="nf__search" action={`${base}/ingredients/`} method="get" role="search">
+        <label class="visually-hidden" for="nf-q">Look up an ingredient</label>
+        <input id="nf-q" class="input" name="q" type="search" placeholder="Try aspartame or E471" autocomplete="off" />
+        <button class="btn btn--primary" type="submit">Look it up</button>
       </form>
-      <p class="nf__more">Or go to <a href={`${base}/`}>all recipes</a>, <a href={`${base}/scan/`}>the label checker</a> or <a href={`${base}/ingredients/`}>the ingredient database</a>.</p>
+      <p class="nf__more">Or <a href={`${base}/`}>check a label</a> or <a href={`${base}/products/`}>find a product</a>.</p>
     </div>
 
     <!-- A pantry shelf in three layers: the wall (far), jars on the shelf (mid), and a price tag hanging off the shelf edge (close). -->

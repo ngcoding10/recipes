@@ -44,6 +44,10 @@ for (const r of L.allRatings()) {
   const flags = (r.additive ? 1 : 0) | (L.isTrace(r.id) ? 2 : 0) | (r.published ? 4 : 0) | (r.basis === 'reviewed' ? 8 : 0) | (r.carc || SERIOUS.test(r.why + r.evidence) ? 16 : 0);
   rows.set(r.id, [r.id, r.name, r.cat, r.score, r.yuka, r.why, r.evidence, r.e ?? '', flags, r.carc?.level === 'classified' ? 1 : r.carc ? 2 : 0, r.carc?.why ?? '', src(refs), r.plain ? [r.plain.tags.join(), r.plain.sure, r.plain.is, r.plain.deal] : 0]);
 }
+// The notes are written in British English; the labels people hold are American, so the site shows American spelling.
+const US = [[/colour/g, 'color'], [/Colour/g, 'Color'], [/flavour/g, 'flavor'], [/Flavour/g, 'Flavor'], [/fibre/g, 'fiber'], [/Fibre/g, 'Fiber'], [/([Ss])ulph/g, '$1ulf'], [/ydrolys(e|i)/g, 'ydrolyz$1'], [/ydrolyzis/g, 'ydrolysis'], [/([Aa])luminium/g, '$1luminum'], [/([Tt])umour/g, '$1umor'], [/([Mm])ould/g, '$1old'], [/\b([Aa])naemi/g, '$1nemi'], [/oestro/g, 'estro'], [/diarrhoea/g, 'diarrhea'], [/([Aa])uthoris/g, '$1uthoriz'], [/([Rr])ecognis/g, '$1ecogniz'], [/stabilis/g, 'stabiliz'], [/crystallis/g, 'crystalliz'], [/oxidis/g, 'oxidiz'], [/([Pp])lasticis/g, '$1lasticiz'], [/aramelis/g, 'arameliz'], [/riticise/g, 'riticize'], [/eutralis/g, 'eutraliz'], [/metabolis(e|i)/g, 'metaboliz$1'], [/behaviour/g, 'behavior'], [/([Yy])oghurt/g, '$1ogurt'], [/programme/g, 'program'], [/favour/g, 'favor'], [/\blitre/g, 'liter'], [/caesium/g, 'cesium'], [/whisky/g, 'whiskey']];
+const us = (s) => US.reduce((t, [a, b]) => t.replace(a, b), s);
+const american = (r) => { for (const i of [1, 2, 5, 6, 10]) r[i] = us(r[i]); if (r[12]) r[12] = [r[12][0], r[12][1], us(r[12][2]), us(r[12][3])]; return r; };
 const pack = (map, reviewed, ids) => { // key lists per rating
   const out = [{}, {}]; const ix = new Map(ids.map((id, i) => [id, i]));
   for (const [k, t] of map) { const o = out[reviewed.has(k) ? 0 : 1]; (o[ix.get(t)] ??= []).push(k); }
@@ -114,11 +118,16 @@ const cosRows = [...new Set([...cmap.values(), ...L.COSMETIC_RULES.map((r) => r[
 });
 const cosIds = cosRows.map((r) => r[0]); const cosIx = new Map(cosIds.map((id, i) => [id, i]));
 
+foodRows.forEach(american); cosRows.forEach(american);
+
 // ---- write ----
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(join(OUT, 'f'), { recursive: true }); mkdirSync(join(OUT, 'c')); mkdirSync(join(OUT, 't'));
 const built = new Date().toISOString().slice(0, 10); const sizes = {};
 const file = (rs, map, rev) => { const [reviewed, foods] = pack(map, rev, rs.map((r) => r[0])); const used = [...new Set(rs.flatMap((r) => r[11]))]; const ix = new Map(used.map((s, i) => [s, i])); return { built, orgs, sources: used.map((i) => sources[i]), ratings: rs.map((r) => [...r.slice(0, 11), r[11].map((i) => ix.get(i)), r[12]]), reviewed, foods }; };
-sizes.core = put('core.json', file(foodRows, vocab.map, vocab.reviewed)); sizes.cosmetics = put('cosmetics.json', file(cosRows, cmap, crev)); sizes.model = put('model.json', { ...readJson(IN + 'nutrition-model.json'), rows: readJson(IN + 'nutrient-model.json').rows });
+// words that only occur in additive names matched by their group and rated green (Engine.stranger)
+const mapWords = new Set([...vocab.map.keys()].flatMap((k) => k.split(/[^a-z]+/))); const greenAdd = new Set(foodRows.filter((r) => (r[8] & 1) && r[3] >= 75).map((r) => r[0]));
+const extraWords = new Set(); for (const [k] of lines) { const h = L.resolve(k, vocab); if (h && greenAdd.has(h.to) && (h.how === 'rule' || h.how === 'head')) for (const w of h.via.split(/[^a-z]+/)) if (w.length > 3 && !mapWords.has(w)) extraWords.add(w); }
+sizes.core = put('core.json', { ...file(foodRows, vocab.map, vocab.reviewed), words: [...extraWords].sort().join(' ') }); sizes.cosmetics = put('cosmetics.json', file(cosRows, cmap, crev)); sizes.model = put('model.json', { ...readJson(IN + 'nutrition-model.json'), rows: readJson(IN + 'nutrient-model.json').rows });
 function shards(dir, list, ix) {
   const by = new Map();
   for (const e of list) { const row = [e.name, ix.get(e.to), e.n ?? 0, e.basis]; for (const p of new Set(L.fold(e.name).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map((w) => w.slice(0, 2)))) (by.get(p) ?? by.set(p, []).get(p)).push(row); }

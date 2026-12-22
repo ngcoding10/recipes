@@ -4,28 +4,18 @@ import Products from '../components/Products.tsx';
 import stats from '../data/product-stats.json';
 import '../styles/tools.css';
 import '../styles/data.css';
+import '../styles/analyzer.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Base title="Products — The Pantry" description="Look up the score of US packaged foods by brand, product or barcode.">
+<Base title="Products — The Pantry" description={`Look up ${stats.products.toLocaleString('en-US')} US packaged foods by brand, name or barcode and see why each one scored what it did.`}>
   <section class="page-head container container--narrow">
-    <p class="page-head__eyebrow">Products</p>
-    <h1 class="page-head__title">Look up <em>any</em> product.</h1>
-    <p class="page-head__lede">
-      {stats.products.toLocaleString()} US products from {stats.brands.toLocaleString()} brands, each with its full ingredient list,
-      scored by the same check as the Scan page.
-    </p>
-    <div class="db-links">
-      <a href={`${base}/ingredients/`}>Browse the ingredient database</a>
-      <a href={`${base}/scan/`}>Not here? Scan the label</a>
-    </div>
+    <h1 class="page-head__title">Look up a product</h1>
+    <p class="page-head__lede">{stats.products.toLocaleString('en-US')} US foods and drinks from {stats.brands.toLocaleString('en-US')} brands, all graded the same way as the <a href={`${base}/`}>label checker</a>.</p>
   </section>
-  <div class="container container--narrow tools">
+  <div class="container container--narrow">
     <Products client:load base={base} />
-    <p class="tools__hint">
-      Most labels come from USDA FoodData Central and date from 2017 to 2025, so a product reformulated since may show its old recipe.
-      Each product shows its label date. Scores are informational, not medical advice.
-    </p>
+    <p class="az-note">Most labels come from USDA FoodData Central and date from 2017 to 2025, so a recipe may have changed since. {Math.round((100 * stats.withNutrition) / stats.products)}% have real nutrition facts; for the rest, sugar, calories and salt are guessed from the ingredients. General information, not medical advice.</p>
   </div>
 </Base>

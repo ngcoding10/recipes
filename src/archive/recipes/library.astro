@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RecipeLibrary from '../../components/RecipeLibrary.tsx';
+import { toRecipeData } from '../../lib/collection';
+import '../../styles/library.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const recipes = (await getCollection('recipes')).map((e) => toRecipeData(e, base));
+---
+
+<Base title="Recipes — The Pantry" description={`${recipes.length} recipes searchable by ingredient, with cook times and calories per serving.`}>
+  <section class="page-head container">
+    <h1 class="page-head__title">All {recipes.length} recipes</h1>
+    <p class="page-head__lede">Search by ingredient, pick a meal, or filter by time and diet.</p>
+  </section>
+  <section class="container"><RecipeLibrary client:load recipes={recipes} base={base} /></section>
+</Base>

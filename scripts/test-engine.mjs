@@ -36,14 +36,14 @@ test('nested lists, headings, percentages and claims', () => {
 // ---- matching ----
 test('names resolve to the right rating', () => {
   for (const [raw, want] of [['modified corn starch', 'Modified starch'], ['peanut butter', 'Nuts and seeds'], ['hydrogenated palm kernel oil', 'Palm oil'], ['partially hydrogenated soybean oil', 'Partially hydrogenated oil (trans fat)'], ['non-hydrogenated shortening', 'Vegetable oil (type not stated)'],
-    ['fully hydrogenated cottonseed oil', 'Fully hydrogenated / interesterified fat'], ['caramel color', 'Caramel colour (class not stated)'], ['E150d', 'Caramel IV (sulphite ammonia caramel)'], ['INS 330', 'Citric acid / citrates'], ['organic freeze-dried diced strawberries', 'Fruit'], ['honey smoked turkey breast', 'Processed meat'],
-    ['thiamine mononitrate', 'Added vitamins and minerals'], ['thiamine mono-nitrate', 'Added vitamins and minerals'], ['pregelatinized wheat starch', 'Starches (unmodified)'], ['vanilla extract', 'Alcohol-based flavour extracts'], ['glucono delta-lactone', 'Gluconates'], ['hearts of palm', 'Vegetables'], ['cane sugar vinegar', 'Vinegar'], ['sodium diacetate', 'Acetate preservatives'], ['vanilla bean', 'Herbs and spices'],
+    ['fully hydrogenated cottonseed oil', 'Fully hydrogenated / interesterified fat'], ['caramel color', 'Caramel color (class not stated)'], ['E150d', 'Caramel IV (sulfite ammonia caramel)'], ['INS 330', 'Citric acid / citrates'], ['organic freeze-dried diced strawberries', 'Fruit'], ['honey smoked turkey breast', 'Processed meat'],
+    ['thiamine mononitrate', 'Added vitamins and minerals'], ['thiamine mono-nitrate', 'Added vitamins and minerals'], ['pregelatinized wheat starch', 'Starches (unmodified)'], ['vanilla extract', 'Alcohol-based flavor extracts'], ['glucono delta-lactone', 'Gluconates'], ['hearts of palm', 'Vegetables'], ['cane sugar vinegar', 'Vinegar'], ['sodium diacetate', 'Acetate preservatives'], ['vanilla bean', 'Herbs and spices'],
     ['uncured bacon', 'Processed meat'], ['disodium EDTA', 'Calcium disodium EDTA'], ['sucarlose', 'Sucralose'], ['tartrazlne', 'Tartrazine (Yellow 5)']]) eq(name(raw), want, raw);
 });
 test('protein, diet and sugar-free label names', () => {
-  for (const [raw, want] of [['guarana seed extract', 'Caffeine (added)'], ['maltitol syrup', 'Maltitol'], ['hydrogenated starch hydrolysate', 'Lactitol / isomalt / polyglycitol'], ['hydrolyzed whey protein isolate', 'Whey / milk proteins'], ['hydrolyzed soy protein', 'Hydrolysed vegetable protein'], ['vitamin E acetate', 'Added vitamins and minerals'],
+  for (const [raw, want] of [['guarana seed extract', 'Caffeine (added)'], ['maltitol syrup', 'Maltitol'], ['hydrogenated starch hydrolysate', 'Lactitol / isomalt / polyglycitol'], ['hydrolyzed whey protein isolate', 'Whey / milk proteins'], ['hydrolyzed soy protein', 'Hydrolyzed vegetable protein'], ['vitamin E acetate', 'Added vitamins and minerals'],
     ['monkfruit extract', 'Monk fruit'], ['modified plant-based oil (EPG)', 'Esterified propoxylated glycerol (EPG)'], ['epg', 'Esterified propoxylated glycerol (EPG)'], ['reb', 'Steviol glycosides (stevia)'], ['reb m', 'Steviol glycosides (stevia)'], ['bovine collagen peptides', 'Collagen peptides'], ['medium chain triglycerides', 'MCT oil'], ['MCT oil powder', 'MCT oil'],
-    ['isomalto-oligosaccharides', 'Isomalto-oligosaccharides (IMO)'], ['isomalt', 'Lactitol / isomalt / polyglycitol'], ['allulose syrup', 'Allulose'], ['L-carnitine L-tartrate', 'L-carnitine'], ['creatine monohydrate', 'Creatine'], ['acesulfame potassium', 'Acesulfame K'], ['resistant maltodextrin', 'Dietary fibres (inulin, psyllium)'], ['gum base', 'Gum base'], ['bitter orange peel', 'Fruit']]) eq(name(raw), want, raw);
+    ['isomalto-oligosaccharides', 'Isomalto-oligosaccharides (IMO)'], ['isomalt', 'Lactitol / isomalt / polyglycitol'], ['allulose syrup', 'Allulose'], ['L-carnitine L-tartrate', 'L-carnitine'], ['creatine monohydrate', 'Creatine'], ['acesulfame potassium', 'Acesulfame K'], ['resistant maltodextrin', 'Dietary fibers (inulin, psyllium)'], ['gum base', 'Gum base'], ['bitter orange peel', 'Fruit']]) eq(name(raw), want, raw);
 });
 test('sodium citrate is never read as nitrite', () => { eq(name('sodium citrate'), 'Citric acid / citrates'); eq(name('sodium nitrite'), 'Sodium nitrite'); });
 test('nonsense is left unrated, not guessed', () => { for (const x of ['zzqqplonk', 'blorptastic', 'processed with alkali', '2%']) eq(name(x), undefined, x); const a = E.analyze('Ingredients: water, blorptastic'); eq(a.unrated.length, 1); eq(a.rated, 1); });
@@ -94,11 +94,25 @@ test('every risky food has a plain explanation, and only cancer links carry a ca
   assert.deepEqual(all.filter((r) => food(r) && r.score < 75 && !r.plain && !SKIP.test(r.cat)).map((r) => r.name), []);
   for (const r of all) if (r.plain) { eq(!!r.carc, r.plain.tags.some((t) => L.CANCER_TAGS.includes(t)), r.name); for (const t of r.plain.tags) ok(L.HAZARDS[t], `${r.name}: unknown tag ${t}`); ok([1, 2, 3].includes(r.plain.sure) && r.plain.is.length > 10 && r.plain.deal.length > 20, r.name); ok((r.plain.is + r.plain.deal).length < 330, `${r.name}: explanation too long`); }
 });
+test('an additive nobody has rated never turns green through its group', () => {
+  for (const x of ['zorblax gum', 'zorblax wax', 'calcium zorblate silicate', 'zorblax stearate']) ok(!E.lookup(x), x);
+  for (const x of ['tara gum', 'magnesium stearate', 'rice starch', 'xantham gum', 'citric acid anhydrous', 'mixed tocopherols']) ok(E.lookup(x), x);
+});
+test('a risky additive cannot hide inside a longer phrase', () => {
+  const reds = (t) => E.analyze('Ingredients: ' + t, { kind: 'food' }).concerns.filter((i) => i.tier === 3).map((i) => i.rating.name).sort();
+  assert.deepEqual(reds('water, Red 40 Blue 1'), ['Allura red (Red 40)', 'Brilliant blue (Blue 1)']);
+  assert.deepEqual(reds('natural flavors polysorbate 80'), ['Polysorbate 80']); assert.deepEqual(reds('soy lecithin azodicarbonamide'), ['Azodicarbonamide']);
+  ok(reds('soybean oil with TBHQ for freshness').some((n) => /TBHQ/.test(n))); ok(reds('soybean oil, BHA and BHT added to help protect flavor').length === 2);
+  ok(reds('artificial flavors and colors').includes('Artificial color (not named)')); ok(reds('Sucralose ++Vitamins and Minerals: Calcium Phosphate').includes('Sucralose')); ok(reds('Bacon cured with: water, salt').includes('Processed meat')); ok(reds('ham with natural juices').includes('Processed meat'));
+  ok(reds('E 171').length === 1); ok(reds('whole leaf aloe vera juice').length === 1); ok(reds('cultured swiss chard powder').length === 1); ok(reds('tonka bean').length === 1); ok(reds('betel nut').length === 1);
+  for (const x of ['puffed amaranth', 'amaranth seed', 'acetylated monoglycerides', 'choline bitartrate', "Frank's hot sauce", 'bacon flavor', 'pepperoni seasoning', 'natural flavors and colors', 'swiss chard']) assert.deepEqual(reds(x), [], x);
+  const split = E.analyze('Ingredients: soybean oil with TBHQ', { kind: 'food' }).items; eq(split.length, 2); eq(split[1].rating.tier, 3); eq(split[0].tier, 1, 'the oil is not blamed for the TBHQ');
+});
 test('sugar, calories, fat, salt, fibre and protein rows', () => {
   const f = (t, o) => Object.fromEntries(E.analyze('Ingredients: ' + t, o).facts.map((x) => [x.id, x]));
   const cola = f('carbonated water, high fructose corn syrup, caramel color, phosphoric acid'); eq(cola.sugar.level, 3); ok(cola.sugar.estimated && !cola.sugar.good);
   const oats = f('whole grain rolled oats'); eq(oats.sugar.level, 0); ok(oats.fiber.good); eq(Object.keys(oats).length, 6);
-  const real = f('oats, honey', { nutrition: { kcal: 400, satFat: 1, sugar: 30, sodium: 700, fiber: 1, protein: 9 } }); eq(real.sugar.level, 2); eq(real.sodium.level, 3); eq(real.fiber.good, false); eq(real.protein.level, 2); ok(!real.sugar.estimated);
+  const real = f('oats, honey', { nutrition: { kcal: 400, satFat: 1, sugar: 30, sodium: 700, fiber: 1, protein: 9 } }); eq(real.sugar.level, 2); eq(real.sodium.level, 3); eq(real.fiber.good, false); eq(real.protein.level, 0, '9% of calories is no protein food'); eq(f('whey protein', { nutrition: { kcal: 380, satFat: 1, sugar: 3, sodium: 100, fiber: 0, protein: 75 } }).protein.level, 2); ok(!real.sugar.estimated);
   for (const x of Object.values(f('water'))) if (x.id !== 'fiber' && x.id !== 'protein') eq(x.level, 0, x.id);
 });
 test('Yuka-published tiers are applied as published in Yuka-style', () => { const band = (s) => (s < 25 ? 3 : s < 50 ? 2 : s < 75 ? 1 : 0); for (const a of L.ADDITIVES) if (a.yuka) { const r = E.ratings.get('=' + a.name); if (r) { eq(band(r.yuka), { green: 0, yellow: 1, orange: 2, red: 3 }[a.yuka], a.name); ok(r.published, a.name); } } });

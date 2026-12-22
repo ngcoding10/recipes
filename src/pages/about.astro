@@ -1,35 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
+import db from '../data/db-stats.json';
+import products from '../data/product-stats.json';
 import '../styles/tools.css';
+import '../styles/analyzer.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const n = (x: number) => x.toLocaleString('en-US'); const graded = products.products - products.unreadable; const pct = (x: number) => Math.round((100 * x) / graded);
+const TIERS = [[3, 'High risk', '1–24', 'Any cancer link, or strong evidence of another harm'], [2, 'Moderate risk', '25–49', 'Real evidence of a problem, short of the above'], [1, 'Limited risk', '50–74', 'Minor, or only for some people'], [0, 'No known risk', '75–100', 'Nothing found worth flagging']] as const;
 ---
 
-<Base title="About — The Pantry" description="What The Pantry is, who makes it, where its recipes and ingredient scores come from, and how the site is paid for.">
-  <section class="page-head container container--narrow">
-    <p class="page-head__eyebrow">About</p>
-    <h1 class="page-head__title">A recipe library you can <em>cook from</em>.</h1>
-    <p class="page-head__lede">The Pantry is a small, independent site: a searchable recipe library, a tool that suggests new recipes from what you have, and a label scanner that scores every ingredient.</p>
-  </section>
+<Base title="How it works — The Pantry" description="How The Pantry turns an ingredient list into a score from 1 to 100, why any cancer link counts as high risk, and where the ratings come from.">
+  <article class="container container--narrow idp">
+    <header class="page-head" style="padding-inline:0">
+      <h1 class="page-head__title">How it works</h1>
+      <p class="page-head__lede">We read the ingredient list, look up every name, and add up points out of 100.</p>
+    </header>
 
-  <div class="container container--narrow tools prose">
-    <div class="card-surface tools__card">
-      <h2 class="section-title">Who makes it</h2>
-      <p class="tools__muted" style="margin-top:0">The Pantry is built and run by an individual developer as a personal project. It is not affiliated with any food brand, retailer or recipe creator.</p>
-    </div>
+    <section class="idp__sec" style="padding-top:0">
+      <h2>The points</h2>
+      <table class="az-sum"><tbody>
+        <tr><th scope="row">Nutrition<small>Sugar, calories, saturated fat and salt against fiber, protein, fruit and veg. This is the Nutri-Score formula.</small></th><td>60</td></tr>
+        <tr><th scope="row">Additives<small>Each additive takes points off by risk: 6, 15 or 30.</small></th><td>30</td></tr>
+        <tr><th scope="row">Organic<small>Only if the label says so.</small></th><td>10</td></tr>
+      </tbody></table>
+      <p>75 and up is Excellent, 50 is Good, 25 is Poor, and anything lower is Bad.</p>
+    </section>
 
-    <div class="card-surface tools__card">
-      <h2 class="section-title">Where the recipes come from</h2>
-      <p class="tools__muted" style="margin-top:0">Recipes start from public cooking reels saved by the site owner. Each recipe page links to the original reel and says which parts came from the creator and which were filled in to make it cookable (quantities, temperatures, timings). Creators who want a recipe changed or removed can <a href={`${base}/contact/`}>get in touch</a>.</p>
-    </div>
+    <section class="idp__sec">
+      <h2>Rating one ingredient</h2>
+      <table class="az-sum"><tbody>{TIERS.map(([t, name, range, what]) => <tr data-tone={t}><th scope="row"><i class="az-dot" aria-hidden="true" style="display:inline-block;margin-right:8px" />{name}<small>{what}</small></th><td>{range}</td></tr>)}</tbody></table>
+    </section>
 
-    <div class="card-surface tools__card">
-      <h2 class="section-title">Ingredient scores</h2>
-      <p class="tools__muted" style="margin-top:0">Scores rate the published evidence on each ingredient, not the amount in a particular food, and are not medical advice. <a href={`${base}/ingredients/`}>How the scores work</a>. Product labels come from USDA FoodData Central; ingredient names and translations include Open Food Facts data (ODbL).</p>
-    </div>
+    <section class="idp__sec">
+      <h2>The cancer rule</h2>
+      <p>If an official body lists an ingredient as a known, probable or possible carcinogen, it's high risk. The same goes when a study has linked it to cancer, or when it can carry a substance that causes cancer. One of those in a product caps the whole score at 24, which is Bad.</p>
+      <p>It's stricter than most apps, and it's strict on purpose. It also has a cost: {pct(products.gradeCounts.bad)}% of the {n(graded)} US products we graded come out Bad, and everyday foods like red meat, palm oil and vanilla extract get caught. Every card says how solid the evidence is, so you can tell a well-proven risk from an early warning.</p>
+      <p>Prefer the usual way? Switch a result to Yuka-style. It follows the method Yuka publishes, where a high-risk additive caps the score at 49. We aren't connected to Yuka, and the numbers will be close, not identical.</p>
+    </section>
 
-    <div class="card-surface tools__card">
-      <h2 class="section-title">How the site is paid for</h2>
-      <p class="tools__muted" style="margin-top:0">The Pantry is free to use and may show ads from Google AdSense. The <a href={`${base}/privacy/`}>privacy page</a> explains what that means for cookies and your choices, and the <a href={`${base}/terms/`}>terms</a> cover the rest.</p>
-    </div>
-  </div>
+    <section class="idp__sec">
+      <h2>When there are no nutrition facts</h2>
+      <p>We guess sugar, calories, fat and salt from the ingredients and their order, and mark them as guesses. The guess was trained on real US labels and tested on brands it had never seen. It lands on the right side of 50 for 88% of them. Adding the real numbers is always better.</p>
+    </section>
+
+    <section class="idp__sec">
+      <h2>Where it all comes from</h2>
+      <p>The {n(db.food)} food ingredient names come from {n(db.labels)} US labels in USDA FoodData Central, the FDA's list of substances added to food, and Open Food Facts. The {n(db.cosmetics)} cosmetic names come from the EU's ingredient inventory.</p>
+      <p>{n(db.reviewed)} ingredients have their own reviewed rating with sources. The rest are rated with their group: a strawberry powder is rated as fruit, for example. An additive we don't recognize is left out and listed as unknown, never marked as safe.</p>
+      <p>Ratings lean on the WHO's cancer agency (IARC), the European Food Safety Authority, the FDA, the US National Toxicology Program and published studies. If you find a mistake, <a href={`${base}/contact/`}>tell us</a>.</p>
+    </section>
+
+    <section class="idp__sec">
+      <h2>Who makes it</h2>
+      <p>The Pantry is a personal project by one developer. It isn't affiliated with any food brand, retailer or app. It's free, and it may show ads from Google AdSense; the <a href={`${base}/privacy/`}>privacy page</a> explains what that means.</p>
+      <p>Nothing here is medical advice.</p>
+    </section>
+  </article>
 </Base>

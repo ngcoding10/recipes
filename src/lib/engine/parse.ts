@@ -21,6 +21,7 @@ export interface LabelNode {
 export interface ParsedLabel {
   nodes: LabelNode[];        // top level, in label order
   flat: LabelNode[];         // every node, parents before children
+  headings: string[];        // "Bacon cured with:", "Filling:"; not ingredients, but they can name one
   claims: string[];          // "paraben-free" style text that is not an ingredient
   allergens: string;         // text of a separate "Contains: …" statement, if any
   organic: boolean;          // most of the leading ingredients are marked organic
@@ -82,7 +83,7 @@ const NOT_CLAIM = /^(?:sugar|fat|lactose|caffeine|gluten|dairy|cage|glutenfree)[
 const PREFIXES: RegExp[] = [
   /^(?:this product\s+)?(?:also\s+)?(?:may\s+)?(?:contain(?:s|ing)?|includes?|including|consists? of|composed of|comprised of|made (?:with|from|of)|prepared with|derived from|such as)\b(?:\s+(?:at least|only))?\s*/i,
   /^(?:less than|<|under|not more than|no more than|up to|at least|minimum|min|max|approx(?:imately)?|about|and)?\s*(?:\d+(?:[.,/]\d+)?|one|two|1\/2)\s*(?:%|percent)\s*(?:or less|and less|or more|max(?:imum)?|min(?:imum)?)?\s*(?:by weight\s*)?(?:of\b\s*)?/i,
-  /^(?:or less|less than|or more|and less)\s*(?:of\b\s*)?/i,
+  /^(?:or less|less than|or more|and less|than(?= (?:of|the|\d)))\s*(?:of\b\s*)?/i,
   /^(?:one or more|any|each|all|some|either|both)\s+(?:or more\s+)?(?:of\b\s*)(?:the\b\s*)?(?:following\b\s*)?/i,
   /^(?:the\s+)?following\b\s*(?:ingredients?|oils?)?\s*/i,
   /^(?:and\/or|and|or|&|\+|with|plus|of|the|an?|our|in|on|from:|also|then|topped with|coated (?:with|in)|covered (?:with|in)|cooked in|fried in|cured with|seasoned with|sweetened with|colou?red with|preserved with|flavou?red with|treated with|enriched with|fortified with|rubbed with|basted with|dusted with|sprinkled with|added)\s+(?=\S)/i,
@@ -127,11 +128,11 @@ const MAX_NODES = 220;
 
 export function parseLabel(text: string): ParsedLabel {
   const { body, allergens } = findList(text);
-  const claims: string[] = []; const flat: LabelNode[] = [];
+  const claims: string[] = []; const headings: string[] = []; const flat: LabelNode[] = [];
   let count = 0;
 
   const build = (raws: Raw[], parent: string, depth: number, minorIn: boolean, top: number): LabelNode[] => {
-    const out: LabelNode[] = []; let minor = minorIn; let heading = ''; let role = ''; let sib = '';
+    const out: LabelNode[] = []; let minor = minorIn; let role = ''; let sib = '';
     for (const r of raws) {
       if (count >= MAX_NODES) break;
       let s = r.text.replace(/\s+/g, ' ').trim();
@@ -144,7 +145,7 @@ export function parseLabel(text: string): ParsedLabel {
       for (let g = 0; g < 6; g++) { const b = s; for (const re of PREFIXES) s = s.replace(re, ''); if (s === b) break; }
       s = s.replace(/\s*\(?\b\d{1,3}(?:[.,]\d+)?\s?%\)?\s*/g, ' ').replace(/\s+\d+(?:[.,]\d+)?\s?(?:mg|mcg|µg|g|iu|ml)\b.*$/i, '').trim();
       let own = '';
-      const pur = PURPOSE.exec(s); if (pur) { own = pur[0].trim(); s = s.slice(0, pur.index).trim(); }
+      const pur = PURPOSE.exec(s); if (pur) { own = pur[0].trim(); if (/\s(?:and|with)\s/i.test(own)) headings.push(own); s = s.slice(0, pur.index).trim(); }
       const tail = new RegExp(`[-,]?\\s+(?:an?|as an?)\\s+(?:natural\\s+)?((?:${FN})(?:\\s+agent)?)$`, 'i').exec(s); if (tail) { own ||= tail[1]; s = s.slice(0, tail.index).trim(); }
       s = s.replace(/^[-–\s.:'"\\/]+|[-–\s.:'"\\/]+$/g, '').replace(/\s*\bprocessed with alkali\b.*$/i, '');
       // "Vitamins (A, C)" and "Yellow 5, 6": too short to read without what came before
@@ -153,10 +154,10 @@ export function parseLabel(text: string): ParsedLabel {
       const isRole = s !== '' && ROLE_WHOLE.test(s);
       if (r.label && !isRole && !HEADS.some(([h]) => h.test(s))) {
         // "Filling:" is a heading, not an ingredient
-        heading = s; role = ''; continue;
+        headings.push(s); role = ''; continue;
       }
-      if (r.label) { if (isRole) role = s; sib = isRole ? '' : s; continue; }
-      if (isRole || !s || PHRASE_ONLY.test(s) || !/[a-z]{2}|^[a-z]\d/i.test(s)) {
+      if (r.label) { if (isRole) role = s; sib = isRole ? '' : s; if (!isRole) headings.push(s); continue; }
+      if (isRole || !s || PHRASE_ONLY.test(s) || !/[a-z]{2}|^[a-z][ -]?\d/i.test(s)) {
         // a bare function word: its bracket holds the real ingredients ("emulsifiers (E471, E322)")
         if (r.kids.length) {
           const kids = build(r.kids, isRole ? s : parent, depth, minor, depth === 0 ? top + out.length : top);
@@ -169,7 +170,9 @@ export function parseLabel(text: string): ParsedLabel {
       const pieces = splitJoined(s);
       pieces.forEach((p, i) => {
         p = p.replace(/^(?:an?|the|or|and|of|with)\s+/i, '').replace(/^[-\s.'"]+|[-\s.'"]+$/g, '').trim();
-        if (p.length < 2 || PHRASE_ONLY.test(p) || (ROLE_WHOLE.test(p) && pieces.length > 1)) return;
+        // "artificial flavors and colors": the colours are artificial too, and worth keeping
+        if (i && /^colou?rs?$/i.test(p) && /artificial/i.test(pieces[0]) && !/natural/i.test(pieces[0])) p = `artificial ${p}`;
+        if (p.length < 2 || PHRASE_ONLY.test(p) || (ROLE_WHOLE.test(p) && pieces.length > 1 && !/artificial colou?r/i.test(p))) return;
         const last = i === pieces.length - 1;
         const node: LabelNode = { raw: p, name: context(p, sib && !HEADS.some(([h]) => h.test(p)) ? sib : parent), kids: [], top: depth === 0 ? top + out.length : top, depth };
         if (own && last) node.role = own.toLowerCase(); else if (role && i === 0) node.role = role.toLowerCase();
@@ -185,7 +188,7 @@ export function parseLabel(text: string): ParsedLabel {
           else if (!node.role && only && !node.kids.length) node.role = r.kids[0].text.toLowerCase().replace(/^(?:an?|as an?|for|added for)\s+/i, '');
         }
       });
-      role = ''; void heading;
+      role = '';
     }
     return out;
   };
@@ -196,5 +199,5 @@ export function parseLabel(text: string): ParsedLabel {
 
   const lead = nodes.slice(0, 5).filter((n) => !/^(?:water|salt|sea salt|filtered water|purified water|carbonated water)$/i.test(n.raw));
   const org = lead.filter((n) => /\borganic\b|\bbio\b/i.test(fold(n.raw)) || (n.kids.length > 0 && n.kids.every((k) => /\borganic\b/i.test(k.raw)))).length;
-  return { nodes, flat, claims, allergens, organic: lead.length > 0 && org / lead.length >= 0.8, body };
+  return { nodes, flat, headings, claims, allergens, organic: lead.length > 0 && org / lead.length >= 0.8, body };
 }

@@ -7,11 +7,12 @@ import type { HazardId } from '../../config/hazards';
 import { COSMETIC, DEFAULT_PROFILE, PROFILES, gradeOf, type GradeId, type Profile, type ProfileId } from '../../config/grading';
 import { COSMETIC_RULES } from './cosmetic';
 import { estimate, looksLikeDrink, producePct, run, shares, vector, type Forest, type NutritionModel, type Weighted } from './estimate';
-import { resolve, type Hit, type Target, type Vocab } from './match';
+import { dangerIn, dangerOf, resolve, type Hit, type Target, type Vocab } from './match';
 import { isNoise } from './names';
 import { fact, nutriGrade, nutriPoints, pointsToScore, type Fact, type FactId, type FoodType, type Nutrition } from './nutrition';
 import { parseLabel, type LabelNode } from './parse';
-import { fold, key } from './text';
+import { CURE } from './families';
+import { editDistance, fold, key } from './text';
 
 export type Tier = 0 | 1 | 2 | 3;
 export interface Source { org: string; title: string; url: string }
@@ -32,6 +33,8 @@ export interface CoreFile {
   ratings: Array<[string, string, string, number, number, string, string, string, number, 0 | 1 | 2, string, number[], [string, 1 | 2 | 3, string, string] | 0]>;
   reviewed: Record<string, string>;
   foods: Record<string, string>;
+  /** Extra words seen on real labels in the names of additives rated green by their group (see `stranger`). */
+  words?: string;
 }
 
 export interface Item {
@@ -74,6 +77,7 @@ export function detectKind(text: string): Kind {
   return c >= 2 && c > f ? 'cosmetic' : 'food';
 }
 
+const CURED_HEAD = new RegExp(`\\b(?:${CURE}|(?:chicken|turkey|beef|pork) frank|(?:cured|smoked) (?:\\w+ )*(?:turkey|chicken|pork|beef|meat))\\b`); const NOT_CURED = /flavor|season|spice|imitation|vegan|vegetarian|veggie|meatless|plant|\bfat\b|sauce|\btype\b|\bstyle\b|\bcasing/;
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
 /** A score's colour band: 0 green, 1 yellow, 2 orange, 3 red. */
 export const tierOf = (s: number): Tier => (s < 25 ? 3 : s < 50 ? 2 : s < 75 ? 1 : 0);
@@ -97,12 +101,13 @@ function ratingsOf(f: CoreFile): Map<Target, Rating> {
 export class Engine {
   readonly ratings: Map<Target, Rating>;
   readonly vocab: Vocab;
+  private words = new Set<string>(); private extra: string[];
   private cosmetic?: { ratings: Map<Target, Rating>; vocab: Vocab };
   /** Foreign label words → English (Open Food Facts taxonomies, ODbL). */
   synonyms?: Map<string, string>;
   model?: NutritionModel & { drink?: NutritionModel; rows?: Record<FactId, Forest & { exact: number; near: number }> };
 
-  constructor(core: CoreFile) { this.ratings = ratingsOf(core); this.vocab = vocabOf(core); }
+  constructor(core: CoreFile) { this.ratings = ratingsOf(core); this.vocab = vocabOf(core); this.vocab.danger = dangerOf(this.vocab, (t) => this.ratings.get(t)); this.extra = core.words ? core.words.split(' ') : []; }
   addCosmetics(f: CoreFile): void { this.cosmetic = { ratings: ratingsOf(f), vocab: { ...vocabOf(f), rules: COSMETIC_RULES } }; }
   get hasCosmetics(): boolean { return !!this.cosmetic; }
 
@@ -123,7 +128,18 @@ export class Engine {
       if (h) hit = h;
     }
     const r = hit && c.ratings.get(hit.to);
-    return hit && r ? { hit, rating: r } : undefined;
+    return hit && r && !(c === this && this.stranger(hit, r)) ? { hit, rating: r } : undefined;
+  }
+
+  /**
+   * "Zorblax gum" fits the plant-gum rule, but nobody has rated a zorblax. A group match may not turn an
+   * additive green when a word in its name has never been seen on a label; it stays unrated instead.
+   */
+  private stranger(hit: Hit, r: Rating): boolean {
+    if (r.tier !== 0 || !r.additive || (hit.how !== 'rule' && hit.how !== 'head')) return false;
+    if (!this.words.size) { for (const w of this.extra) this.words.add(w); for (const k of this.vocab.map.keys()) for (const w of k.split(/[^a-z]+/)) this.words.add(w); }
+    const known = (w: string) => { if (this.words.has(w)) return true; const max = w.length > 9 ? 2 : 1; if (w.length > 6) for (const x of this.words) if (x[0] === w[0] && Math.abs(x.length - w.length) <= max && editDistance(w, x, max) <= max) return true; return false; };
+    return hit.via.split(/[^a-z]+/).some((w) => w.length > 3 && !known(w));
   }
 
   private translate(raw: string): string | undefined {
@@ -141,16 +157,28 @@ export class Engine {
     const profile = PROFILES[o.profile ?? DEFAULT_PROFILE];
     // cosmetic names carry the common name in brackets: "Helianthus Annuus (Sunflower) Seed Oil"
     const parsed = parseLabel(kind === 'cosmetic' ? text.replace(/\s*\([^(),]{2,40}\)\s+(?=[a-z])/gi, ' ') : text);
-    const grade = (node: LabelNode): Item => {
-      const kids = node.kids.map(grade);
-      const noise = isNoise(key(node.name)) && !this.vocab.map.has(key(node.name));
-      const found = noise ? undefined : this.lookup(node.name, kind);
-      const r = found?.rating; let score = r ? scoreUnder(r, profile) : null; let tier: Tier | null = score === null ? null : tierOf(score);
+    // "Soybean oil with TBHQ" is two things: show both, so the risky one is neither hidden nor blamed on the oil.
+    const grade = (node: LabelNode): Item[] => {
+      const whole = gradeOne(node); const via = whole.hit?.inside && whole.hit.via; if (!via) return [whole];
+      const raw = node.raw; const low = fold(raw); const m = low.length === raw.length && new RegExp('(?<![a-z0-9])' + via.split(' ').join('s?[^a-z0-9]{1,3}') + 's?(?![a-z0-9])').exec(low); if (!m) return [whole];
+      const part = (text: string): Item[] => { const t = text.replace(/^[\s,.;:+*&/-]+|[\s,.;:+*&/-]+$/g, '').replace(/^(?:and|with|or|in)\s+|\s+(?:and|with|or|in|added)$/gi, ''); return t.length < 3 ? [] : grade({ ...node, raw: t, name: t, kids: [] }).filter((i) => i.rating && i.rating.id !== whole.rating!.id); };
+      return [...part(raw.slice(0, m.index)), gradeOne({ ...node, raw: raw.slice(m.index, m.index + m[0].length), name: via }), ...part(raw.slice(m.index + m[0].length))];
+    };
+    const gradeOne = (node: LabelNode): Item => {
+      const kids = node.kids.flatMap(grade);
+      const found = this.lookup(node.name, kind); const noise = !found?.hit.inside && isNoise(key(node.name)) && !this.vocab.map.has(key(node.name));
+      const r = noise ? undefined : found?.rating; let score = r ? scoreUnder(r, profile) : null; let tier: Tier | null = score === null ? null : tierOf(score);
       // "Seasoning (salt, garlic)" is judged by what is in the brackets, not as a mystery blend.
       if (r && r.basis === 'group' && /prepared|seasoning|Seasoning|Sauce/.test(r.cat + r.name) && kids.some((k) => k.rating)) { tier = null; score = null; }
-      return { node, hit: found?.hit, rating: r, tier, score, noise, counted: false, kids };
+      return { node, hit: noise ? undefined : found?.hit, rating: r, tier, score, noise, counted: false, kids };
     };
-    const items = parsed.nodes.map(grade); const flat: Item[] = [];
+    const items = parsed.nodes.flatMap(grade);
+    // "Bacon cured with: water, salt" and "Sucralose ++Vitamins:" name something only in the heading
+    if (kind === 'food') for (const h of parsed.headings) {
+      const k = key(h); const d = dangerIn(k, this.vocab.danger!) ?? (CURED_HEAD.test(k) && !NOT_CURED.test(k) ? { to: '=Processed meat', via: CURED_HEAD.exec(k)![0] } : undefined); const r = d && d.to !== 'artcolor' && this.ratings.get(d.to); if (!r) continue;
+      const score = scoreUnder(r, profile); items.push({ node: { raw: d!.via, name: d!.via, minor: true, kids: [], top: items.length, depth: 0 }, hit: { to: d!.to, how: 'rule', via: d!.via }, rating: r, tier: tierOf(score), score, noise: false, counted: false, kids: [] });
+    }
+    const flat: Item[] = [];
     const walk = (i: Item) => { if (!i.noise || i.kids.length) flat.push(i); i.kids.forEach(walk); }; items.forEach(walk);
     const seen = new Map<Target, Item>();
     for (const i of flat) if (i.rating && i.tier !== null && !seen.has(i.rating.id)) seen.set(i.rating.id, i);
@@ -174,19 +202,19 @@ export class Engine {
     const { tree, sh, count, produce } = this.features(items);
     const lone = distinct.length === 1 ? distinct[0].rating!.cat : '';
     let drink = o.type === 'drink';
-    if (!o.type || o.type === 'auto') { const d = this.model?.drink; drink = d ? estimate(d, vector(sh, d.targets, false, count)) >= 50 : looksLikeDrink(tree, body); }
+    if (!o.type || o.type === 'auto') { const d = this.model?.drink; drink = o.nutrition?.ml === false ? false : d ? estimate(d, vector(sh, d.targets, false, count)) >= (o.nutrition?.ml ? 35 : 50) : looksLikeDrink(tree, body); }
     const type: FoodType = o.type && o.type !== 'auto' ? o.type : drink ? 'drink' : /^(?:oil \/ fat|dairy fat|animal fat|fat|oil)$/.test(lone) ? 'fat' : distinct[0]?.rating?.id === '=Cheese' && distinct.length < 9 ? 'cheese' : 'solid';
     let nutrition: Analysis['nutrition']; let facts: Fact[] = [];
     const ROWS: FactId[] = ['sugar', 'energy', 'satFat', 'sodium', 'fiber', 'protein'];
     if (o.nutrition) {
       const pts = nutriPoints(o.nutrition, type, produce);
       nutrition = { score: pointsToScore(pts.points, type === 'drink'), grade: nutriGrade(pts.points, type === 'drink'), estimated: false, points: pts, type };
-      facts = ROWS.map((k) => fact(k, pts[k], false));
+      facts = ROWS.map((k) => fact(k, pts[k], o.nutrition!));
     } else if (this.model && sh.size) {
       // plain water is the one drink Nutri-Score always gives an A
       const s = lone === 'water' ? 100 : Math.round(estimate(this.model, vector(sh, this.model.targets, type === 'drink', count)));
       nutrition = { score: s, grade: s >= 90 ? 'A' : s >= 68 ? 'B' : s >= 30 ? 'C' : s >= 3 ? 'D' : 'E', estimated: true, type, error: this.model.mae };
-      const m = this.model; if (m.rows) { const x = vector(sh, m.targets, type === 'drink', count); facts = ROWS.map((k) => fact(k, lone === 'water' ? 0 : run(m.rows![k], x), true)); }
+      const m = this.model; if (m.rows) { const x = vector(sh, m.targets, type === 'drink', count); facts = ROWS.map((k) => ({ ...fact(k, lone === 'water' ? 0 : run(m.rows![k], x)), exact: m.rows![k].exact })); }
     }
     const nPts = nutrition ? (W.nutrition * nutrition.score) / 100 : 0;
     let left = W.additives; let worst: Tier = 0;
