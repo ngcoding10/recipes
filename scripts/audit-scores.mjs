@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'audit-'));
-execFileSync('npx', ['esbuild', 'src/data/additives.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/a.mjs`, '--log-level=error'], { cwd: ROOT });
+execFileSync('npx', ['--no-install', 'esbuild', 'src/data/additives.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/a.mjs`, '--log-level=error'], { cwd: ROOT });
 const { ADDITIVES } = await import(`${tmp}/a.mjs`);
 
 export const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9&/\-\s]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^-+|-+$/g, '');

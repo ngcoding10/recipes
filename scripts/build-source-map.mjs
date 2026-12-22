@@ -11,9 +11,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'srcmap-'));
-execFileSync('npx', ['esbuild', 'src/lib/sources.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/s.mjs`, '--log-level=error'], { cwd: ROOT });
+execFileSync('npx', ['--no-install', 'esbuild', 'src/lib/sources.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/s.mjs`, '--log-level=error'], { cwd: ROOT });
 const { REGISTRY, URL_ALIAS, UNVERIFIABLE_URLS, isAllowedSourceUrl } = await import(`${tmp}/s.mjs`);
-execFileSync('npx', ['esbuild', 'src/data/additives.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/a.mjs`, '--log-level=error'], { cwd: ROOT });
+execFileSync('npx', ['--no-install', 'esbuild', 'src/data/additives.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/a.mjs`, '--log-level=error'], { cwd: ROOT });
 const { ADDITIVES } = await import(`${tmp}/a.mjs`);
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const ALIASES = new Map(ADDITIVES.map((a) => [a.name.toLowerCase(), [norm(a.name), ...a.aliases.map(norm)].filter((x) => x.length > 2)]));

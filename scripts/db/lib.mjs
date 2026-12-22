@@ -9,7 +9,7 @@ export const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 /** Bundle the engine (TypeScript) and import it. */
 export async function loadLib() {
   const out = join(mkdtempSync(join(tmpdir(), 'engine-')), 'lib.mjs');
-  execFileSync('npx', ['esbuild', 'scripts/db/build-entry.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${out}`, '--log-level=error'], { cwd: ROOT });
+  execFileSync('npx', ['--no-install', 'esbuild', 'scripts/db/build-entry.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${out}`, '--log-level=error'], { cwd: ROOT });
   return import(out);
 }
 /** The shipped engine, loaded the way the site loads it. */

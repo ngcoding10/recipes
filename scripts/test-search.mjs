@@ -16,7 +16,7 @@ export { keywordMatches, recipeWords } from '${ROOT}/src/lib/filters.ts';
 export { FOODS } from '${ROOT}/src/data/foods.ts';
 export { ADDITIVES } from '${ROOT}/src/data/additives.ts';
 `);
-execFileSync('npx', ['esbuild', join(tmp, 'entry.ts'), '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/s.mjs`, '--log-level=error'], { cwd: ROOT });
+execFileSync('npx', ['--no-install', 'esbuild', join(tmp, 'entry.ts'), '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/s.mjs`, '--log-level=error'], { cwd: ROOT });
 const S = await import(pathToFileURL(join(tmp, 's.mjs')).href);
 if (!process.env.KEEP) rmSync(tmp, { recursive: true, force: true }); else console.log(tmp);
 const { L } = S;

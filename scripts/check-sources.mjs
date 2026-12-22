@@ -21,7 +21,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OFFLINE = process.argv.includes('--offline');
 const VERBOSE = process.argv.includes('--verbose');
 const tmp = mkdtempSync(join(tmpdir(), 'check-sources-'));
-const bundle = (src, out) => execFileSync('npx', ['esbuild', src, '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/${out}`, '--log-level=error'], { cwd: ROOT });
+const bundle = (src, out) => execFileSync('npx', ['--no-install', 'esbuild', src, '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/${out}`, '--log-level=error'], { cwd: ROOT });
 bundle('src/lib/sources.ts', 's.mjs');
 bundle('src/lib/label.ts', 'l.mjs');
 bundle('src/data/additives.ts', 'a.mjs');

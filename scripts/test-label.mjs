@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'label-'));
-execFileSync('npx', ['esbuild', 'src/lib/label.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/label.mjs`, '--log-level=error'], { cwd: ROOT });
+execFileSync('npx', ['--no-install', 'esbuild', 'src/lib/label.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/label.mjs`, '--log-level=error'], { cwd: ROOT });
 const L = await import(`${tmp}/label.mjs`);
 const read = (f) => JSON.parse(readFileSync(join(ROOT, 'public/data', f), 'utf8'));
 const ds = L.buildDataset(read('ingredients.json'), read('synonyms.json'));

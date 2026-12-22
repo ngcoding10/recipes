@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tmp = mkdtempSync(join(tmpdir(), 'zero-'));
 try {
-  execFileSync('npx', ['esbuild', 'src/data/additives.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/additives.mjs`, '--log-level=error'], { cwd: ROOT });
+  execFileSync('npx', ['--no-install', 'esbuild', 'src/data/additives.ts', '--bundle', '--platform=node', '--format=esm', `--outfile=${tmp}/additives.mjs`, '--log-level=error'], { cwd: ROOT });
   const { ADDITIVES } = await import(pathToFileURL(join(tmp, 'additives.mjs')).href);
   const names = ADDITIVES.filter((a) => {
     const d = a.domain ?? 'any';
