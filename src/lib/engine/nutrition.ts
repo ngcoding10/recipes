@@ -1,0 +1,50 @@
+/**
+ * Nutritional quality, the way Yuka describes it: Nutri-Score points, then Yuka's own table that
+ * turns points into 0–100. Yuka's published table uses the original (2017) Nutri-Score cut-offs
+ * (A ends at −1, D at 18; sugary drinks top out at 13.5 g), so that version is used here.
+ *
+ *   Table: help.yuka.io "How is the Nutri-Score used to obtain the Yuka rating?" (read Dec 2026)
+ *   Points: Santé publique France, Nutri-Score 2017 (Rayner/FSA score)
+ */
+export type FoodType = 'solid' | 'drink' | 'fat' | 'cheese';
+/** Per 100 g or 100 ml. */
+export interface Nutrition { kcal: number; satFat: number; sugar: number; sodium: number; fiber: number; protein: number; fat?: number }
+
+const steps = (v: number, cuts: number[]) => { let p = 0; for (const c of cuts) if (v > c) p++; return p; };
+const ENERGY = [335, 670, 1005, 1340, 1675, 2010, 2345, 2680, 3015, 3350]; // kJ
+const SUGAR = [4.5, 9, 13.5, 18, 22.5, 27, 31, 36, 40, 45];
+const SATFAT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const SODIUM = [90, 180, 270, 360, 450, 540, 630, 720, 810, 900]; // mg
+const FIBER = [0.9, 1.9, 2.8, 3.7, 4.7];
+const PROTEIN = [1.6, 3.2, 4.8, 6.4, 8];
+const D_ENERGY = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270];
+const D_SUGAR = [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12, 13.5];
+const FAT_RATIO = [10, 16, 22, 28, 34, 40, 46, 52, 58, 64]; // saturated / total fat, %
+
+export interface PointDetail { points: number; energy: number; sugar: number; satFat: number; sodium: number; fiber: number; protein: number; produce: number }
+
+/** Nutri-Score points (−15 best … 40 worst). `produce` = % fruit, vegetables, legumes and nuts. */
+export function nutriPoints(n: Nutrition, type: FoodType, produce = 0): PointDetail {
+  const kj = n.kcal * 4.184; const drink = type === 'drink';
+  const energy = steps(kj, drink ? D_ENERGY : ENERGY);
+  const sugar = steps(n.sugar, drink ? D_SUGAR : SUGAR);
+  const satFat = type === 'fat' && n.fat ? steps((100 * n.satFat) / n.fat - 1e-9, FAT_RATIO) : steps(n.satFat, SATFAT);
+  const sodium = steps(n.sodium, SODIUM);
+  const fv = produce > 80 ? (drink ? 10 : 5) : produce > 60 ? (drink ? 4 : 2) : produce > 40 ? (drink ? 2 : 1) : 0;
+  const fiber = steps(n.fiber, FIBER); const protein = steps(n.protein, PROTEIN);
+  const bad = energy + sugar + satFat + sodium;
+  const countProtein = bad < 11 || fv === (drink ? 10 : 5) || type === 'cheese';
+  return { points: bad - fv - fiber - (countProtein ? protein : 0), energy, sugar, satFat, sodium, fiber, protein, produce: fv };
+}
+
+const SOLID: Record<number, number> = { [-1]: 90, 0: 80, 1: 75, 2: 70, 3: 65, 4: 60, 5: 55, 6: 50, 7: 45, 8: 40, 9: 35, 10: 30, 11: 15, 12: 13, 13: 11, 14: 9, 15: 7, 16: 5, 17: 3, 18: 1 };
+const LIQUID: Record<number, number> = { [-3]: 77, [-2]: 74, [-1]: 71, 0: 68, 1: 65, 2: 57, 3: 49, 4: 41, 5: 33, 6: 15, 7: 11, 8: 7, 9: 3 };
+
+/** Yuka's published conversion of Nutri-Score points to 0–100. */
+export function pointsToScore(points: number, drink: boolean): number {
+  const p = Math.round(points);
+  return drink ? (p < -3 ? 80 : p > 9 ? 0 : LIQUID[p]) : p < -1 ? 100 : p > 18 ? 0 : SOLID[p];
+}
+export function nutriGrade(points: number, drink: boolean): 'A' | 'B' | 'C' | 'D' | 'E' {
+  return drink ? (points <= 1 ? 'B' : points <= 5 ? 'C' : points <= 9 ? 'D' : 'E') : points <= -1 ? 'A' : points <= 2 ? 'B' : points <= 10 ? 'C' : points <= 18 ? 'D' : 'E';
+}
