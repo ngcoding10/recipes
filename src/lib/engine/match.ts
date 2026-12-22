@@ -43,18 +43,20 @@ const NOT_IN = new Set(['no', 'non', 'not', 'without', 'zero', 'free', 'never', 
 const wordsOf = (k: string) => k.split(/[^a-z0-9]+/).filter(Boolean);
 export function dangerOf(v: Vocab, rating: (t: Target) => { score: number; additive: boolean } | undefined): Danger {
   const names: Danger['names'] = new Map(); const add = (k: string, t: Target) => { const w = wordsOf(k); if (!w.length || w.join('').length < 3) return; (names.get(w[0]) ?? names.set(w[0], []).get(w[0])!).push([w, t]); };
-  for (const k of v.reviewed) { const t = v.map.get(k)!; const r = rating(t); if (r && r.additive && r.score < 25 && !NOT_DANGER.test(k)) add(k, t); }
+  for (const k of v.reviewed) { const t = v.map.get(k)!; const r = rating(t); if (r && r.additive && r.score < 25 && !t.startsWith('iarc') && !NOT_DANGER.test(k)) add(k, t); }
   for (const [k, t] of EXTRA_DANGER) if (rating(t)) add(k, t);
   for (const l of names.values()) l.sort((a, b) => b[0].length - a[0].length);
   return { names, score: (t) => rating(t)?.score ?? 101 };
 }
 /** The worst high-risk additive named inside this text, if any. */
 export function dangerIn(k: string, d: Danger): { to: Target; via: string } | undefined {
+  if (/naturally[- ]occur/.test(k)) return undefined; // "no nitrites except those naturally occurring in celery"
   const w = wordsOf(k); let best: { to: Target; via: string } | undefined; let score = 25;
+  const denied = (i: number) => { let j = i - 1; while (j > 0 && /^(?:added|artificial)$/.test(w[j])) j--; return NOT_IN.has(w[j]); };
   for (let i = 0; i < w.length; i++) for (const [a, t] of d.names.get(w[i]) ?? []) {
     if (!a.every((x, j) => w[i + j] === x)) continue;
     const own = ESTER.test(k) && /glyceride|acetic acid/.test(a.join(' '));
-    if (!own && !NOT_IN.has(w[i - 1]) && w[i + a.length] !== 'free' && d.score(t) < score) { best = { to: t, via: a.join(' ') }; score = d.score(t); }
+    if (!own && !denied(i) && w[i + a.length] !== 'free' && (d.score(t) < score || (best?.to === 'artcolor' && d.score(t) <= score))) { best = { to: t, via: a.join(' ') }; score = d.score(t); }
     break; // the longest name at this word wins
   }
   return best;
@@ -63,6 +65,13 @@ export function dangerIn(k: string, d: Danger): { to: Target; via: string } | un
 const PROCESS = /\b(?:dried|juice|concentrate|sugar|oil|syrup|pickled|candied|extract|sauce|flavor|jam|powder|smoked|salted|marinated|breaded|fried|cured|sweetened|glazed|chip|butter|milk|cheese|broth|stock|soup|vinegar|wine|flour|starch|protein|color|seasoning|salt|fiber|gum)\b/;
 const TAIL = /\s(?:puree|paste|powder|pulp|peel|zest|rind|leaf|root|stalk|stem|floret|segment|wedge|ring|cube|slice|flake|granule|crumble|meat|flesh|sprout|shoot|bulb|skin|heart|spear|tip|half|piece|bit|dice|coin|stick|shred|blend|mix|medley|filet|fillet|loin|portion|bean|berry|kernel|seed|fruit|vegetable|solid|green|top|crown|cut|strip|chunk|particle)$/;
 const FOODISH = new Set(['=Vegetables', '=Fruit', '=Herbs and spices', '=Nuts and seeds', '=Legumes', '=Fish and seafood', 'mushroom', 'seaweed', 'petal', '=Whole grains', '=Poultry']);
+
+/** Claims, not ingredients: "no preservatives added", "non-dairy". ("No nitrites added" is only printed on cured meat, so that one keeps its rule.) */
+const CLAIM = /^(?:(?:contain |with )?(?:no|without|zero) (?:added |artificial )?(?:sulfite|msg|preservative|color|flavor|sweetener|sugar)(?: added)?|non-? ?dairy|dairy-? ?free|unsulfited|unsulfured|sulfite-? ?free)$/;
+/** "Sulfite free coconut" is coconut, "enzyme modified butter" is butter, "no sugar added cherries" are cherries. */
+const LEAD = /^(?:enzyme-? ?modified|no sugar added|no added sugar|non-? ?dairy|dairy-? ?free|unsulfited|sulfite-? ?free|(?:no|without) (?:added )?sulfite) (.{3,})$/;
+/** Stand-ins are recipes of their own, not the food they copy. */
+const STANDIN = /^(?!.*(?:flavor|vanilla|cocoa|choc|cultur(?:e|es)$|enzyme|probiotic|lactic|vitamin|season|broth|rennet|protein|white chip|salt|sugar|gluten)).*(?:\bimitation\b|\bsurimi\b|\b(?:non-? ?dairy|dairy-? ?free|vegan|plant-? ?based|egg-?less)\b.*\b(?:frozen dessert|whipped|cream|cheese|mozzarella|cheddar|chicken|beef|pork|meat|burger|egg|topping|butter|base|dressing)\b|\b(?:egg|milk|cream|cheese|mozzarella|chicken|meat|beef|crab) (?:substitute|replacer|alternative|analog)\b)/;
 
 const byRule = (k: string, v: Vocab): Target | undefined => (v.rules ?? RULES).find(([re]) => re.test(k))?.[1];
 
@@ -73,7 +82,9 @@ export function resolve(raw: string, v: Vocab, fuzzy = true): Hit | undefined {
   let c = cache.get(v); if (!c) cache.set(v, c = new Map());
   const ck = (fuzzy ? '1' : '0') + k; const had = c.get(ck); if (had !== undefined) return had ?? undefined;
   let hit = find(k, v, fuzzy);
-  if (v.danger && hit?.how !== 'exact') { const d = dangerIn(k, v.danger); if (d && !(hit && v.danger.score(hit.to) <= v.danger.score(d.to))) hit = { ...d, how: 'rule', inside: true }; }
+  const mark = !hit && !v.rules && /^(.*[a-z]{4})[1-9]$/.exec(k); if (mark && !/(?:omega|vegd)$/.test(mark[1])) hit = find(mark[1], v, fuzzy); // a footnote number stuck to the name: "cane sugar1"
+  if (!hit && !v.rules && k.endsWith(' solution')) hit = find(k.slice(0, -9), v, fuzzy);
+  if (v.danger && hit?.how !== 'exact') { const d = dangerIn(k, v.danger); const vague = hit?.to === 'artcolor' && d && d.to !== 'artcolor'; if (d && (vague || !(hit && v.danger.score(hit.to) <= v.danger.score(d.to)))) hit = { ...d, how: 'rule', inside: true }; }
   if (c.size > 100_000) c.clear(); c.set(ck, hit ?? null);
   return hit;
 }
@@ -100,6 +111,10 @@ function find(k: string, v: Vocab, fuzzy: boolean): Hit | undefined {
     const t = v.map.get(x);
     if (t && (v.reviewed.has(x) || (FOODISH.has(t) && !PROCESS.test(k)))) return { to: t, how: v.reviewed.has(x) ? 'exact' : 'food', via: x };
   }
+  if (CLAIM.test(k) || CLAIM.test(b)) return undefined;
+  if (STANDIN.test(b)) return { to: 'prepared', how: 'rule', via: b };
+  const lead = LEAD.exec(k) ?? LEAD.exec(b); // the full name first: without its packing words "sulfite free coconut" would read "sulfite coconut"
+  if (lead && !/flavor/.test(b)) { const h = find(lead[1], v, false); if (h) return { ...h, how: 'rule' }; }
   const e = /\be(\d{3,4}[a-z]?)\b/.exec(k); // "color e129", "ins 330"
   if (e) { const t = v.map.get('e' + e[1]) ?? v.map.get('e' + e[1].replace(/[a-z]$/, '')); if (t) return { to: t, how: 'exact', via: 'e' + e[1] }; }
   const r = byRule(k, v) ?? (b !== k ? byRule(b, v) : undefined);
@@ -108,9 +123,9 @@ function find(k: string, v: Vocab, fuzzy: boolean): Hit | undefined {
   if (f) return { to: f, how: 'food', via: b };
   // head of the name: drop trailing cut words, then leading descriptions
   let h = b;
-  for (let i = 0; i < 3; i++) { const n = h.replace(TAIL, ''); if (n === h) break; h = n; const t = v.map.get(h); if (t) return { to: t, how: 'head', via: h }; }
+  for (let i = 0; i < 3; i++) { const n = h.replace(TAIL, ''); if (n === h) break; h = n; const t = v.map.get(h); if (t && !t.startsWith('iarc')) return { to: t, how: 'head', via: h }; }
   const w = h.split(' ');
-  for (let i = 1; i < w.length; i++) { const s = w.slice(i).join(' '); if (s.length < 3) continue; const t = v.map.get(s); if (t) return { to: t, how: 'head', via: s }; }
+  for (let i = 1; i < w.length; i++) { const s = w.slice(i).join(' '); if (s.length < 3) continue; const t = v.map.get(s); if (t && !t.startsWith('iarc')) return { to: t, how: 'head', via: s }; }
   if (fuzzy) { const t = typo(b, v); if (t) return t; }
   return undefined;
 }
@@ -123,7 +138,7 @@ const lengths = new WeakMap<Vocab, Map<number, string[]>>();
 function typo(k: string, v: Vocab): Hit | undefined {
   if (k.length < 7 || /\d/.test(k)) return undefined;
   let by = lengths.get(v);
-  if (!by) { by = new Map(); for (const x of v.map.keys()) if (x.length >= 6 && !/\d/.test(x)) (by.get(x.length) ?? by.set(x.length, []).get(x.length)!).push(x); lengths.set(v, by); }
+  if (!by) { by = new Map(); for (const [x, t] of v.map) if (x.length >= 6 && !/\d/.test(x) && !t.startsWith('iarc')) (by.get(x.length) ?? by.set(x.length, []).get(x.length)!).push(x); lengths.set(v, by); }
   const max = k.length >= 12 ? 2 : 1; let best = max + 1; let to: Target | undefined; let via = ''; let tie = false;
   for (let n = k.length - max; n <= k.length + max; n++) for (const x of by.get(n) ?? []) {
     if (x[0] !== k[0] && x[1] !== k[1]) continue;

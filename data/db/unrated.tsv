@@ -1,8 +1,5 @@
 name	us_labels	whole_foods_labels	as_printed
-fatty acid	956	0	Fatty Acids
-mono	702	14	MONO
 granular	317	1	granular
-diester	306	0	diesters
 breaded	201	1	Breaded
 preserve whiteness	192	0	PRESERVES WHITENESS
 methyl	181	0	methyl
@@ -15,6 +12,7 @@ non-animal	126	2	non-animal
 brazil	123	0	BRAZIL
 pasteurized cow	121	2	pasteurized cow's
 pasteurized sheep	119	2	PASTEURIZED SHEEP
+non-dairy	115	0	non-dairy
 promote color retention	115	0	PROMOTE COLOR RETENTION
 plant derived	112	0	plant derived
 actual	109	0	actual
@@ -31,7 +29,6 @@ modified	88	1	modified
 color retention	88	0	COLOR RETENTION
 semisoft	88	0	Semisoft
 fairtrade standard	84	0	Fairtrade Standards
-triglyceride	83	1	TRIGLYCERIDE
 mexico	83	0	MEXICO
 traded in compliance	82	0	Traded In Compliance
 skim	81	0	skimmed
@@ -40,7 +37,6 @@ equivalent of	80	0	equivalent of
 may also contain	79	0	may also contain
 battered	78	2	battered
 fruit acid	77	0	Fruit Acid
-di	76	0	di
 unsulfured	76	2	UNSULFURED
 x000d	75	0	x000D
 50 grain	73	2	50 GRAIN
@@ -75,7 +71,6 @@ paste	49	6	paste
 less than sunflower	49	0	less than sunflower
 dark	48	1	dark
 natural and artificial	48	0	natural and artificial
-iron derivative	47	0	IRON DERIVATIVE
 sustain freshness	45	0	Sustains Freshness
 china	44	0	china
 plant source	44	0	plant sources
@@ -86,20 +81,15 @@ skin	43	1	skin
 grainless	43	2	grainless
 wg	43	0	WG
 pit	42	1	pits
-monoester	41	0	Monoesters
 may be processed with alkali	41	0	may be processed with alkali
 process with alkali	40	0	process with alkali
-anaheim	39	0	anaheim
-phosphorus	38	1	phosphorus
 animal	38	0	animal
 durum	38	0	durum
 artificially flavored	38	0	artificially flavoured
 fully cooked	38	0	FULLY COOKED
-lemon emulsion	38	0	Lemon Emulsion
 fair trade certified by fair trade usa	38	4	FAIR TRADE CERTIFIED BY FAIR TRADE USA
 orgain organic fruit	38	0	Orgain organic fruit
 white corn treated	38	0	WHITE CORN TREATED
-colored fruit piece	37	0	COLORED FRUIT PIECES
 cow	36	1	cow
 heat-treated after culturing	35	0	heat-treated after culturing
 table strength of	35	1	table strength of
@@ -115,7 +105,6 @@ dual source energy blend	32	0	Dual source energy blend
 for slice separation	32	0	for slice separation
 ammonium	31	0	ammonium
 dioxide	31	0	dioxide
-anti-foaming agent added	31	0	anti-foaming agent added
 hickory	31	0	hickory
 corn based	31	0	CORN BASED
 co	30	0	CO
@@ -123,7 +112,6 @@ peel	30	3	peel
 mold	30	0	mold
 infusion of	30	0	infusion of
 malted	29	0	Malted 𝐖𝐡𝐞𝐚𝐭 𝐅𝐥𝐨𝐮𝐫
-hydrolyzed torula	29	0	Hydrolyzed torula
 fully	29	0	Fully
 antioxidant fruit blend	29	0	Antioxidant Fruit Blend
 topping blend	29	0	TOPPING BLEND
@@ -131,14 +119,11 @@ aid	29	0	AID
 dessert solid	28	0	Dessert Solids
 weight is added ingredient	28	0	WEIGHT IS ADDED INGREDIENTS
 fruitwood	28	0	FRUITWOOD
-cooked multigrain	28	0	Cooked multigrains
 balsamic	27	0	balsamic
 propylene	27	0	propylene
 costa rica	27	0	costa rica
-kalamata	27	0	Kalamata
 caramel cup	27	0	Caramel Cups
 parella	27	0	parella
-beet red	26	0	Beet Red
 plant	26	0	Plant
 thailand	26	0	Thailand
 lb	26	0	Lb
@@ -147,19 +132,16 @@ topper	26	0	TOPPERS
 five live	26	0	five live
 non-meat	26	0	non-meat
 mono-hydrochloride	26	0	Mono-Hydrochloride
-slt	26	0	slt
 protect quality	26	0	protects quality
 ultragrain	26	0	ultragrain
 1.5 billion cfu	26	0	1.5 billion cfu
 organically grown	25	0	organically grown
 kernel	25	0	kernel
 locust	25	0	LOCUST
-scfo	25	0	scFOS
 aged over 60 day	25	1	aged over 60 days
 alpha	25	0	alpha
 mfg	25	0	mfg
 not roasted	25	7	not roasted
-mlk	25	0	mlk
 tri	24	0	tri
 goat	24	1	Goat
 from plant source	24	0	From Plant Source
@@ -176,16 +158,11 @@ brewed	23	0	brewed
 dutch processed	23	0	Dutch processed
 white compound	23	0	white compound
 aged over 10 month	23	0	Aged over 10 months
-by reverse osmosis	23	0	BY REVERSE OSMOSIS
-polyglycerate 60	23	0	polyglycerate 60
 grill mark	23	0	GRILL MARKS
-e500ii	22	1	e500ii
 fermented	22	0	fermented
 stalk	22	0	stalk
 alkal	22	0	alkal
 mon	22	0	mon
-phosphoric	22	0	Phosphoric
-mono-ester	22	0	mono-esters
 soluble vegetable powder	22	0	Soluble Vegetable Powder
 olismart	21	0	OLISMART
 canada	21	0	Canada
@@ -200,69 +177,48 @@ nat	20	0	nat
 alkalai	20	0	Alkalai
 sodium di	20	0	sodium di
 semi-soft	20	0	Semi-Soft
-distilled mono-glyceride	20	0	Distilled mono-glycerides
 highly refined	20	0	highly refined
 vega one veggie	20	0	Vega One Veggies
-cane sugar1	20	0	cane sugar1
 partially processed with alkali	20	0	Partially Processed With Alkali
-sait	19	0	sait
 argentina	19	0	argentina
 anhydrous	19	0	anhydrous
 beta	19	0	beta
 more of the following	19	0	MORE OF THE FOLLOWING
 lactone	19	0	lactones
-blend of canola	19	0	blend of canola
 snap	19	0	snaps
 may not	19	0	may not
 pre-mix blend	19	0	PRE-MIX BLEND
-tapioka sapp	19	0	Tapioka Sapp
 protect freshness	19	0	PROTECTS FRESHNESS
-grain additive	19	0	GRAIN ADDITIVE
 chili crescent	19	0	CHILI CRESCENTS
-preservatne	19	0	Preservatne
 may be topped	18	0	may be topped
-flavored fruit piece	18	0	flavored fruit pieces
 husk	18	0	husk
 aged over 180 day	18	0	aged over 180 days
-white color	18	0	White Color
 add a trivial amount of cholesterol	18	0	ADDS A TRIVIAL AMOUNT OF CHOLESTEROL
-non pareil	18	0	non pareil
-sesamemilk	18	0	Sesamemilk
 gumming solution	18	0	Gumming Solution
-alcohol1	18	0	alcohol1
 spain	17	0	spain
 sunflower in varying proportion	17	0	sunflower in varying proportions
 freshness	17	0	freshness
 germ	17	0	germs
 sulfur	17	0	sulphur
-habanero mash	17	0	habanero mash
-torula	17	0	torula
 aged over 6 month	17	0	aged over 6 months
 42 grain	17	2	42 GRAIN
 aged over 120 day	17	0	aged over 120 days
 native	17	0	native
 provide thickness	17	0	provides thickness
 natural sediment may occur	17	0	natural sediment may occur
-diglycerdy	17	0	diglycerdies
-orange emulsion	17	2	orange emulsion
-earth balance	17	0	Earth Balance
 italian plum tomato from italy san marzano region	17	0	ITALIAN PLUM TOMATOES FROM ITALY'S SAN MARZANO REGION
 chill	16	0	Chill
 nothing else	16	0	nothing else
-aquamin	16	0	aquamin
 coca	16	0	coca
-isolated carrot product	16	0	ISOLATED CARROT PRODUCT
 jack	16	0	JACKS
 unmodified	16	0	unmodified
 choc-o-button	16	0	choc-o-buttons
 pasteurized whole	16	1	pasteurized whole
-pan spray	16	1	PAN SPRAY
 super berry	16	0	SUPER BERRIES
 both enriched	16	0	BOTH ENRICHED
 super grass	16	0	SUPER GRASSES
 responsibly sourced	16	0	responsibly sourced
 add a trivial amount of calorie	16	0	adds a trivial amount of calories
-sweet potato conc	16	0	Sweet Potato Conc
 aprx	16	0	APRX
 veg	15	0	veg
 aceto balsamico di modena igp	15	0	Aceto Balsamico di Modena IGP
@@ -270,238 +226,118 @@ nutritive	15	0	NUTRITIVE
 its fraction	15	0	ITS FRACTIONS
 veggie blend	15	0	veggie blend
 colori	15	0	colori
-silicium dioxide	15	0	Silicium Dioxide
 rib	15	0	RIB
 preservative freshness	15	0	preservatives freshness
-grapefruit pulp sac	15	0	grapefruit pulp sacs
 fudge revel	15	0	fudge revel
 genetic engineering	15	0	genetic engineering
 lot of love	15	0	LOTS OF LOVE!
 minimally processed	15	0	Minimally Processed
-natural plant sterol	15	0	natural plant sterols
 lucy blend	15	0	Lucy's blend
-ribotide	15	0	Ribotide
-hawthorn berry	15	0	Hawthorn Berry
 philippine	15	0	Philippines
-redfish	15	0	Redfish
-dough softener	15	1	Dough Softener
 identity preserved	15	0	identity preserved
-dough relaxer	15	0	DOUGH RELAXER
 corn square	15	0	CORN SQUARES
 aged 9 month	15	0	AGED 9 MONTHS
-scone	15	0	SCONE
 to provide thickness	15	0	to provide thickness
-propellant to dispense spray	15	0	propellant to dispense spray
 tanzania	15	0	tanzania
 food grade vegetable	15	0	FOOD GRADE VEGETABLE
 fcc	15	0	fcc
-crimini	15	2	CRIMINI
-as s02	15	0	as s02
-soybeans2	15	0	soybeans2
 certified transitional	15	0	Certified Transitional
 micromilled	15	0	micromilled
 fed animal by-product	15	0	Fed Animal By-products
 edible shape	15	0	EDIBLE SHAPES
-vegetable emulsifier	14	0	vegetable emulsifiers
-e503ii	14	0	E503ii
-sardina pilchardus	14	0	Sardina pilchardus
 excessive consumption may produce laxative effect	14	0	excessive consumption may produce laxative effects
 india	14	0	india
-lemonade	14	2	lemonade
-emusifier	14	0	EMUSIFIER
-anti foaming agent	14	0	anti foaming agent
-merluccius productus	14	0	Merluccius productus
-lactospore	14	4	Lactospore
 mother	14	0	mother
 micro-milled	14	0	micro-milled
-buttercream	14	0	buttercream
 navy	14	0	navy
 processed with alkalij	14	0	processed with alkalij
-rasin	14	0	Rasins
-wonton wrapper	14	0	WONTON WRAPPER
-choc	14	0	choc
-nestle toll house morsel	14	0	nestle toll house morsels
 solution	14	0	solution
-fd&c yellow	14	0	FD & C YELLOW
 natural mold	14	0	Natural Mold
 sashimi grade	14	0	sashimi grade
-fudge cup	14	0	fudge cups
-yucca	14	0	yucca
-nulomoline	14	0	nulomoline
-green tango	14	0	green tango
 table	14	0	table
 preserved	14	0	preserved
-meatball made	14	0	meatballs made
 breaded with	14	0	BREADED WITH
 caramel may be	14	0	caramel may be
-confetti	14	0	confetti
 fair trade ingredient total of product	14	0	FAIR TRADE INGREDIENTS TOTAL OF PRODUCT
 vegetable origin	13	0	vegetable origin
 cordycep	13	0	Cordyceps
-sali	13	0	sali
-suger	13	0	suger
-aquafaba	13	0	Aquafaba
 partially	13	0	partially
+non dairy	13	1	non dairy
 from vegetable source	13	0	FROM VEGETABLE SOURCE
-salvia hispanica l	13	0	salvia hispanica l
-emulsfier	13	0	emulsfier
 non-genetically modified	13	0	NON-GENETICALLY MODIFIED
 lymph node	13	0	lymph nodes
-evaporated cane	13	1	EVAPORATED CANE
-limanda aspera	13	0	Limanda aspera
 provide body	13	0	provides body
 alkali process	13	0	ALKALI PROCESS
-suagr	13	0	Suagr
-natural blue pigment	13	0	Natural Blue Pigment
 aid dissolving	13	0	AIDS DISSOLVING
 cereal binder	13	0	cereal binder
 processed w/alkali	13	0	processed w/alkali
 protect color	13	0	PROTECT COLOR
-red chili pod	13	0	red chile pods
-lemon flavedo	13	0	lemon flavedo
-yellow corn meal enriched	13	0	yellow corn meal enriched
 all vegetable origin	13	0	all vegetable origin
 250 million cfu at time of expiration	13	0	250 million CFU at time of expiration
 crunch blend	13	0	Crunch Blend
-whitening agent	13	0	whitening agent
-nat flvr	13	0	nat flvr
-malt ball	13	0	malt balls
 culturoma	13	0	culturoma
 ground white corn treated	13	0	ground white corn treated
 actobind	13	0	actobind
 marinated up to	13	0	marinated up to
 emulsifier product	13	0	emulsifier product
 share equipment	13	0	Shares Equipment
-color additive	13	0	Color Additives
-as so2	13	0	as SO2
 animal ingredient	13	0	ANIMAL INGREDIENTS
 cremoris	13	0	CREMORIS
-soybeans1	13	0	SOYBEANS1
 regrained supergrain	13	0	Regrained Supergrain+
-cottonseed sunflower	13	0	cottonseed sunflower
 fire brew blend	13	0	Fire Brew Blend +
 environmentally friendly source certified fair trade ibd	13	0	environmentally friendly source certified fair trade ibd
-rebaudiana-a	13	0	REBAUDIANA-A
-vegetable mono	12	0	Vegetable mono
 grass-fed	12	0	Grass-fed
-ins 500ii	12	0	ins 500ii
 also	12	0	also
 silicon	12	1	silicon
-lycium barbarum	12	0	Lycium barbarum
 glycol	12	0	glycol
 std	12	0	std
-sweetner	12	0	sweetners
 other	12	0	others
 kidney	12	0	kidney
-organic guayusa	12	0	organic guayusa
 product of usa	12	0	Product of USA
-great northern	12	0	GREAT NORTHERNS
 baker	12	0	Bakers
-brewed organic guayusa	12	0	brewed organic guayusa
 corn meal extrudate	12	0	corn meal extrudate
-strawberry flavored fruit piece	12	0	strawberry flavored fruit pieces
-iron reduced	12	0	iron reduced
 pearl	12	0	Pearl
 ripptein	12	0	ripptein
 bif	12	0	bif
 vega green blend	12	0	Vega Green Blend
 animalis	12	0	animalis
 glazed	12	0	GLAZED
-dough strengthener	12	0	dough strengthener
-grade a nonfat	12	0	Grade a fat free
-sunflower sprout	12	0	SUNFLOWER SPROUT
+ribofavin	12	0	Ribofavins
 whole leaf solid	12	0	whole leaf solids
 back	12	0	Back
-gummi bear	12	0	gummi bear
 lactic acid from plant source	12	1	lactic acid from plant sources
-enyzme	12	0	Enyzmes
-pink color	12	0	Pink Coloring
-rosebud	12	0	Rosebuds
-flaxmilk	12	0	FLAXMILK
-red3	12	0	red3
 alphasize	12	0	AlphaSize
-brown color	12	0	brown color
 fc	12	0	FC
-guayusa leaf	12	0	Guayusa Leaf
 x000d x000d	12	0	x000D x000D
-distilled mono glyceride added	12	0	DISTILLED MONO GLYCERIDES ADDED
-boba bubble	12	0	boba bubbles
-choco flake	12	0	choco flakes
-limewater	12	0	Limewater
 isolate	11	1	isolate
 lowfat	11	0	low fat
-polyricinoleate	11	0	polyricinoleate
 fillet	11	0	fillet
 antioxident	11	0	antioxident
 cold-pressed	11	0	cold-pressed
 shoulder	11	0	shoulders
-fatty acid ester	11	0	fatty acid esters
 thigh	11	0	thighs
-1 billion cfu	11	0	1 Billion CFU
 vc	11	0	Vc
-isolated potato product	11	0	isolated potato product
-russet	11	0	russet
-feuilletine	11	0	feuilletine
-fd&c red	11	0	FD&C Red
-tcp	11	0	tcp
-pan release	11	0	PAN RELEASE
 dietary	11	0	dietary
-medusomyce gisevi	11	0	medusomyces gisevi
 dutch alkalized	11	0	dutch alkalized
-harmless white mold	11	0	Harmless White Mold
 cracked cell-wall	11	0	cracked cell-wall
-mandarin orange whole segment	11	0	Mandarin orange whole segments
-nestle toll house premier white morsel	11	0	NESTLÉⓇ TOLL HOUSE PREMIER WHITE MORSELS
-dough stabilizer	11	0	dough stabilizer
-oak leaf	11	0	Oak Leaf
 neck	11	0	neck
 farm-raised	11	0	farm-raised
-callinecte sapidus	11	0	Callinectes Sapidus
-guanabana puree	11	0	guanabana puree
-chimichurri	11	0	Chimichurri
-dusting agent	11	0	dusting agent
 mochi	11	0	Mochi
-distilled mono glyceride	11	0	distilled mono glycerides
-vanillan	11	0	Vanillan
-onion red	11	0	onion red
-tortilla preservative	11	0	tortilla preservative
-shortbread piece	11	0	shortbread pieces
 caramel drop	11	0	CARAMEL DROPS
-doughconditioner	11	0	doughconditioner
 shine agent	11	0	shine agent
 anti boil over powder	11	0	anti boil over powder
 for solubility	11	0	for solubility
 see unit container for manufacturer identity	11	0	see unit container for manufacturer's identity
-cooked meatball made	11	0	cooked meatball made
-organic vegd3 powder	11	0	Organic VegD3 Powder
 australia	10	0	australia
 bone	10	0	bones
-butterscotch	10	0	BUTTERSCOTCH
 use	10	0	uses
 mod	10	0	Mod
-chardonnay	10	0	Chardonnay
 resin	10	0	RESIN
 which	10	0	which
-l fermentum	10	0	L. fermentum
-invert	10	0	INVERT
-yellow5	10	0	yellow5
-propolis	10	0	propolis
-spinacia oleracea	10	0	Spinacia oleracea
 glycolipid	10	0	Glycolipids
-reverse osmosis	10	0	REVERSE OSMOSIS
 defatted	10	0	Defatted
-soynut	10	0	Soynut
-aristotelia chilensis	10	0	Aristotelia chilensis
-milk1	10	0	Milk1
 luke organic grain	10	0	LUKE'S ORGANIC GRAIN
-acheta domesticus	10	0	Acheta Domesticus
-cornstrach	10	1	cornstrach
-art color	10	0	ART. COLOR
-purified by reverse osmosis	10	0	Purified by Reverse Osmosis
-gummy bear	10	0	GUMMY BEARS
 fruit center fruit puree	10	0	FRUIT CENTER FRUIT PUREE
-maltrin	10	0	MALTRIN
-non stick agent	10	0	non - stick agent
 gmo-free	10	0	GMO-free
 california whole peeled	10	0	CALIFORNIA WHOLE PEELED
 bolivia	10	0	bolivia
@@ -509,221 +345,107 @@ lemon puree concentrate	10	0	lemon puree concentrate
 vegetable ash	10	1	Vegetable Ash
 pucker powder	10	0	pucker powder
 caramel revel	10	0	caramel revel
-chili pod	10	0	Chili pods
 produced by fermentation	10	0	produced by fermentation
 elli plant-based sweetener blend	10	0	elli plant-based sweetener blend
-fat replacer	10	0	Fat Replacer
 40 grain	10	0	40 grain
 cherry treated	10	0	CHERRIES TREATED
-commeal	10	0	commeal
-fd&c 3	10	0	fd&c #3
-yellow fd&c 6	10	0	Yellow Fd&C #6
-releasing agent	10	0	releasing agent
-bifidus regularis	10	0	BIFIDUS REGULARIS
-anti-dusting	10	0	anti-dusting
+riboflavn	10	0	riboflavn
 back portion	10	0	BACK PORTIONS
 b-glucan	10	0	B-Glucan
-demi glace	10	0	Demì Glace
-smoked whitefish	10	0	Smoked whitefish
-m&m	10	0	m&ms
 yellow corn processed	10	0	YELLOW CORN PROCESSED
 raspberry compound	10	0	raspberry compound
-floret powder	10	0	Floret Powder
-tepache	10	0	tepache
-gumdrop	10	0	gumdrops
 orgain organic super veggie	10	0	ORGAIN ORGANIC SUPER VEGGIES
 0.5g/serving	10	0	<0.5g/SERVING
 food-grade vegetable	10	0	food-grade vegetable
 to retard mold	10	0	TO RETARD MOLD
-color packet	10	0	COLOR PACKET
 strawberry mini bite	10	0	Strawberry Mini Bites
 monksweet sweetener	10	0	MONKSWEET SWEETENER
-food additive	9	0	food additive
-stabilizing agent	9	0	Stabilizing Agents
 curd	9	0	curd
-lemon curd	9	1	LEMON CURD
-sall	9	0	sall
 bulb	9	0	bulb
 sri lanka	9	0	Sri Lanka
-wheatberry	9	0	Wheatberries
-plant sterol	9	0	plant sterols
-citrus acid	9	0	citrus acid
-gourd	9	0	gourd
-tutti frutti	9	0	Tutti frutti
 alkall	9	0	Alkall
-ester of wood rosin	9	0	Ester Of Wood Rosin
-aronia berry	9	2	aronia berry
 proprietary blend	9	0	Proprietary Blend
 marinated	9	0	marinated
 herbal infusion	9	0	herbal infusions
 breast	9	1	BREAST
 providing	9	1	providing
 drumstick	9	0	Drumsticks
-bhut jolokia	9	0	Bhut Jolokia
 bell	9	0	BELL
-yellow6	9	0	YELLOW6
-corn sunflower	9	0	corn sunflower
 ink	9	0	ink
-brassica oleracea italica	9	0	Brassica oleracea italica
 anistar	9	0	Anistar
-dragonfruit puree	9	0	Dragonfruit Puree
 non-alkalized	9	0	Non-Alkalized
 sodium glycolate	9	0	Sodium Glycolate
-nutella	9	0	Nutella
 sweet creme solid	9	1	sweet creme solids
-roca buttercrunch	9	0	roca buttercrunch
 rd	9	0	RD
-ribose	9	0	Ribose
 strawberry ribbon	9	0	STRAWBERRY RIBBON
 feed	9	0	feed
-vegetable mono-glyceride	9	0	vegetable mono-glycerides
 energy blend	9	0	Energy Blend
 white drop	9	5	white drops
 degerminated	9	0	DEGERMINATED
 spy	9	1	Spies
-frosting ribbon	9	0	frosting ribbon
 for standardizing sweetness	9	0	for standardizing sweetness
-corn binder	9	0	corn binder
 extra fancy durum	9	0	EXTRA FANCY DURUM
-organic oak leaf	9	0	organic oak leaf
 fully refined	9	0	FULLY REFINED
-s florentinus	9	0	s. florentinus
 mix of vegetable	9	0	Mix of vegetables
 aceto balsamico di modena p g	9	0	aceto balsamico di modena p.g
 freshness preserved with	9	0	freshness preserved with
-baby lima	9	0	baby lima
 species	9	0	species
-boba	9	0	boba
 pullman	9	0	pullman
 co treated	9	0	Co Treated
-gumbo file	9	0	gumbo file
 up to solution	9	0	up to solution
-caramel turtle	9	0	caramel turtles
-broccolini	9	0	broccolini
-sesamein	9	0	Sesamein
 preserved with	9	0	preserved with
-sodium chloride min	9	0	SODIUM CHLORIDE MIN
 umami	9	0	Umami
-folk acid	9	0	folk acid
-pineapple core	9	0	pineapple core
 low-moisture part-skim	9	0	Low-Moisture Part-Skim
-walleye	9	0	Walleye
 caramel flavored drop	9	0	Caramel Flavored Drops
-reese piece	9	0	Reese's Pieces
 permitted plant based emulsifier	9	0	permitted plant based emulsifiers
 1/10th of	9	0	1/10th of
-jalapeno mash	9	0	jalapeno mash
-bread improver blend	9	0	bread improver blend
 drummette	9	0	drummettes
-veggie stick	9	0	veggie sticks
-brassica oleracea acephala	9	0	Brassica Oleracea Acephala
-anti dusting agent	9	0	anti dusting agent
-dihydrocapsiate	9	0	Dihydrocapsiate
 ingredient to support quality	9	0	ingredients to support quality
 to regulate acidity	9	1	to regulate acidity
-mocha paste	9	0	mocha paste
-loroco	9	0	loroco
-hawthorn pulp	9	0	HAWTHORN PULP
 plant based stabilizer	9	0	plant based stabilizer
 dry-roasted	9	0	Dry-Roasted
-pignolia	9	0	PIGNOLIAS
-coloradded	9	0	COLORADDED
 malted powder	9	0	MALTED POWDER
 item that	9	0	ITEMS THAT
-icing pen	9	0	ICING PEN
 dv	8	2	DV
 non-eu	8	0	non-EU
-phospholipid	8	0	Phospholipids
-honeycomb	8	0	honeycomb
-additive	8	0	additives
-lemon acid	8	0	lemon acid
-horsetail	8	0	Horsetail
-lepidium meyenii	8	0	Lepidium meyenii
-multigrain	8	0	Multigrain
 oxide	8	0	OXIDE
 vanila	8	0	vanila
-engraulis encrasicolus	8	0	Engraulis encrasicolus
-chinook	8	0	chinook
-multigrain flake	8	0	multigrain flakes
 bowl	8	0	bowl
-heliotropine	8	0	Heliotropine
-organic lucuma	8	0	Organic lucuma
-dexpanthenol	8	0	Dexpanthenol
-gentian root	8	0	Gentian Root
-buffer	8	0	buffer
 product of thailand	8	0	product of Thailand
 clifpro	8	0	CLIFPRO
-sarsaparilla	8	0	Sarsaparilla
 tenderized	8	0	tenderized
-turbinado	8	0	turbinado
 sgr	8	0	sgr
 nutrient from a proprietary blend of vegetable	8	0	nutrients from a proprietary blend of vegetables
 fair-trade	8	0	fair-trade
-emulisifer	8	0	emulisifer
 pasture raised	8	0	Pasture Raised
 super food blend	8	0	Super Foods Blend
-tejocote	8	0	Tejocote
-swerve	8	0	Swerve
 tenderness	8	0	Tenderness
 genoa	8	0	Genoa
 antioxidant property	8	0	antioxidánt properties
 nutrient from whole food concentrate	8	0	nutrients from whole food concentrates
 battered with	8	0	battered with
 sourced from the united kingdom	8	0	SOURCED FROM THE UNITED KINGDOM
-preservatie	8	0	preservatie
-buffering agent	8	0	buffering agent
 immunity blend	8	0	IMMUNITY BLEND
-lemon bioflavonoid	8	0	lemon bioflavonoids
 king	8	0	King
-organic honeybush	8	0	organic honeybush
-orange flavedo	8	0	Orange Flavedo
-crn strch	8	0	crn strch
 evap	8	0	evap
 greek oak	8	0	greek oak
-red tango	8	0	red tango
 brushed on top for browning	8	0	brushed on top for browning
-smoke from beechwood	8	0	smoke from beechwood
-shermanii	8	0	Shermanii
 unprepared	8	0	Unprepared
 cajun	8	0	cajun
 redskin	8	0	redskin
 apple dessert	8	0	apple dessert
-rejuvelac	8	0	rejuvelac
 maple granule	8	0	maple granules
-cavatappi	8	1	cavatappi
-anti-oxidant agent	8	0	anti-oxidant agent
 s02	8	0	S02
-chilean seabass	8	0	Chilean seabass
-orange roughy	8	0	Orange Roughy
-baby oak leaf	8	0	Baby Oak Leaf
-serrazime	8	0	serrazimes
 aged 5 month	8	0	aged 5 months
 chunked	8	0	chunked
-inari	8	0	inari
-microgard	8	10	microgard
-lucuma fruit	8	0	Lucuma Fruit
-citra hop	8	0	Citra Hops
 spicy powder	8	0	SPICY POWDER
 light meat	8	0	LIGHT MEAT
-emilsifier	8	0	Emilsifier
-frisse	8	0	frisse
-organic plant-based crumble	8	0	Organic plant-based crumbles
 see packet	8	0	SEE PACKET
 beauty blend	8	0	beauty blend
-ezyme	8	0	ezymes
-fonio	8	0	Fonio
-polisorbate 80	8	0	polisorbate 80
-chili pequin	8	0	chile pequin
-chionoecete opilio	8	0	chionoecetes opilio
 strawberry icing fruit	8	0	strawberry icing fruit
-plant based chikn	8	0	PLANT BASED CHIK'N
-vinger	8	0	Vinger
-sodium acid pyrosphate	8	0	sodium acid pyrosphate
-nisaplin	8	0	Nisaplin
 colored shell	8	4	colored shell
 qimiq	8	0	QIMIQ
 indicate organic ingredient	8	0	indicates organic ingredient
-celery baste aid	8	0	celery baste aid
 anti-microbial	8	0	anti-microbial
 probiotein fermented grain	8	0	probiotein fermented grain
 eclipse dessert blend	8	0	ECLIPSE DESSERT BLEND
@@ -735,67 +457,42 @@ orgen-e	8	0	ORGEN-E
 it	7	0	it
 so	7	0	so
 carbohydrate	7	0	Carbohydrates
-tiamin	7	0	tiamin
 irradiated	7	0	irradiated
 emulsifier of vegetable origin	7	0	EMULSIFIER OF VEGETABLE ORIGIN
 agent	7	0	agent
-xylose	7	0	xylose
-digezyme	7	0	DigeZyme
-melanogrammus aeglefinus	7	0	Melanogrammus aeglefinus
 protected	7	0	protected
 nutrient derived from	7	0	Nutrients Derived From
-cla	7	0	cla
 premix	7	0	premix
-cooked wheatberry	7	0	cooked wheatberries
 wafer paper	7	0	wafer paper
 south africa	7	0	south africa
 manzanilla	7	0	Manzanilla
-l salivarius	7	0	L. salivarius
 packed	7	0	packed
-phosphorous	7	0	PHOSPHOROUS
 bacterial	7	0	bacterial
 55 mg/kg	7	0	55 mg/kg
 canned	7	0	canned
 not less than	7	0	not less than
-critic acid	7	0	critic acid
 four	7	0	four
 conservator	7	0	conservator
 speedwell	7	0	speedwell
-yolk powder	7	0	yolk powder
-sucar	7	0	sucar
 aceto balsamico di modena i g	7	0	Aceto Balsamico di Modena I.G
 nonfat dry	7	0	NON-FAT DRY
-yellowfin	7	0	Yellowfin
 aceto balsamico di modena pgi	7	0	aceto balsamico di modena pgi
 freeze-dried berry blend	7	0	freeze-dried berry blend
-aminogen	7	0	aminogen
 orgain organic fruit blend powder	7	0	orgain organic fruit blend powder
 orgain organic veggie blend powder	7	0	orgain organic veggie blend powder
 milki	7	0	milki
-gingerbread	7	0	gingerbread
-acid blend	7	1	acid blend
-corn canola	7	0	CORN CANOLA
 multi grain blend	7	0	Multi Grain Blend
 stuffed	7	0	stuffed
 s alt	7	0	s alt
 star	7	0	star
-black color	7	0	black color
 button	7	1	button
 free-flowing agent	7	0	free-flowing agent
-h2o	7	0	H2O
-preservatve	7	0	PRESERVATVE
-taco shell	7	0	taco shells
 naturally brewed	7	0	Naturally brewed
 non-aluminum	7	0	non-aluminum
-favoring	7	0	favoring
 fractionated	7	0	Fractionated
-canola sunflower	7	0	CANOLA SUNFLOWER
 product of mexico	7	0	product of mexico
 clifcrunch	7	0	CLIFCRUNCH
-sockeye	7	0	Sockeye
 confectionary drop	7	0	confectionary drops
-pitaya	7	0	Pitaya
-saury	7	0	Saury
 cram	7	0	cram
 preservativej	7	0	preservativej
 injected	7	0	injected
@@ -803,194 +500,100 @@ ip	7	0	ip
 seasonal mix of root vegetable	7	0	seasonal mix of root vegetables
 raspberry ribbon	7	0	raspberry ribbon
 from vegetable fermentation	7	0	from vegetable fermentation
-carbon-monoxide	7	0	CARBON-MONOXIDE
-preservate	7	0	preservate
 lacto-fermented	7	0	lacto-fermented
 naturally occurring	7	0	naturally occurring
 3 billion cfu	7	0	3 Billion CFU+
-processing acid	7	0	processing acid
-niacn	7	0	niacn
-maple flake	7	0	maple flakes
 juiciness improved	7	0	Juiciness Improved
-apple juice1	7	0	Apple juice1
 excessive consumption can cause laxative effect	7	0	Excessive consumption can cause laxative effect
-rdcd irn	7	0	rdcd irn
-blended oil 75/25	7	0	blended oil 75/25
-natural flaovr	7	0	natural flaovrs
-purified polyphenol	7	0	purified polyphenols
-lnulin	7	0	lnulin
-rapeseed/cottonseed	7	0	RAPESEED/COTTONSEED
 beverage	7	0	beverage
 stone ground corn treated	7	0	Stone ground corn treated
-artificial yellow color	7	0	artificial yellow color
 oil treated	7	0	OIL TREATED
-tehina	7	0	Tehina
 prior to cooking	7	0	Prior To Cooking
 multi-grain blend	7	0	multi-grain blend
 breast meat	7	0	breast meat
 carotenol	7	0	carotenols
-bkng sda	7	0	bkng sda
 ntrl	7	0	ntrl
 specially ground	7	0	specially ground
-lacresin	7	0	lacresin
-organic maple sap concentrate	7	0	Organic maple sap concentrate
 processed w/ alkali	7	0	processed w/ alkali
 baking gloss	7	0	baking gloss
 energysource	7	0	energysource
-separating agent	7	0	separating agent
 after cooking	7	0	AFTER COOKING
 2nd wing section	7	0	2nd wing sections
-red fd&c 40	7	0	Red FDC#40
-natural woodsmoke	7	0	Natural Woodsmoke
-gumball	7	0	gumballs
-horse tail	7	0	Horse Tail
-vegetable potsticker	7	0	Vegetable Potstickers
 browned	7	0	browned
-napa	7	0	napa
 organic pear conc	7	0	organic pear conc
 aged over 9 month	7	0	aged over 9 months
 organic birch sap	7	0	organic birch sap
 2 isolated strain	7	0	2 isolated strains
-natural maple	7	0	Natural Maple
 improve texture	7	0	improves texture
 processsed with alkali	7	0	PROCESSSED WITH ALKALI
 less of each of the following	7	0	less of each of the following
 lemon icing fruit	7	0	lemon icing fruit
-callinecte spp	7	0	callinectes spp
-pacaya	7	0	PACAYA
 ketogenic blend	7	0	ketogenic blend
-artificial red color	7	0	artificial red color
 proprietary functional blend	7	0	proprietary functional blend
-large lima	7	0	Large Lima
-natural favoring	7	0	NATURAL FAVORING
 par-fried	7	0	Par-Fried
 cheddar style vegan cheeze	7	0	cheddar style vegan cheeze
 red fleck	7	0	RED FLECKS
-monosodium malate	7	0	monosodium malate
 parfried	7	0	parfried
-banana emulsion	7	0	banana emulsion
-glycol mono	7	0	glycol mono
 onion contain	7	0	Onion Contains
-argopecten purpuratus	7	0	Argopecten purpuratus
-vidalia onion by weight	7	0	vidalia onion by weight
 cocina 54 blend	7	0	cocina 54 blend
 ice glazed	7	0	Ice Glazed
-frank made	7	0	FRANKS MADE
 artificial ingredient	7	0	artificial ingredients
-carrots1	7	0	carrots1
-wheat1	7	0	wheat1
-lemon rappe	7	0	LEMON RAPPE
 naturalflavoring	7	0	NATURALFLAVORINGS
-quick release pan spray	7	0	quick release pan spray
 icing decoration	7	0	Icing Decoration
-celery1	7	0	celery1
 grain-free blend	7	0	grain-free blend
-original smoked snack stick	7	0	original smoked snack stick
 2nd wing portion	7	0	2ND WING PORTIONS
-gummy worm	7	0	gummy worms
 pfof	7	0	PFOF
 aai	7	0	AAI
-acrylaway	7	0	ACRYLAWAY
 sauted vegetable	7	0	SAUTED VEGETABLES
-ruby couverture	7	2	RUBY COUVERTURE
 this product	6	0	this product
 na	6	0	na
-smoked	6	0	smoked
 baking	6	1	BAKING
 ar	6	0	ar
-cola	6	0	cola
 og	6	0	Og
 greece	6	0	Greece
-mik	6	0	mik
 filler	6	0	filler
 electrolytic	6	0	ELECTROLYTIC
 spicy	6	0	Spicy
 fruiting body	6	0	Fruiting body
-l gasseri	6	0	L. Gasseri
-palatinose	6	0	Palatinose
 pal	6	0	pal
-magnesium l-threonate	6	0	magnesium L-threonate
 deodorized	6	0	deodorized
-saccharomyce boulardii	6	0	Saccharomyces Boulardii
-bishop weed	6	0	Bishop's Weed
-apple acid	6	0	apple acid
 monohydrate	6	0	Monohydrate
 line	6	0	LINES
 ester	6	0	ESTER
 acidic acid	6	0	ACIDIC ACID
 pod	6	0	Pod
-wintergreen	6	0	Wintergreen
-kumara	6	0	kumara
 fluff	6	0	fluff
-red kidney	6	0	Red Kidney
-malitol	6	0	malitol
 fruit mixture	6	0	fruit mixture
 plant-derived	6	0	Plant-Derived
-shichimi	6	0	Shichimi
 modcarb	6	0	ModCarb
-surfactant	6	0	Surfactants
-non-stick agent	6	0	non-stick agent
-shortbread	6	0	shortbread
-c02	6	0	C02
 ingredient in each package may vary	6	1	INGREDIENTS IN EACH PACKAGE MAY VARY
 coated	6	0	coated
 sweetened only	6	0	SWEETENED ONLY
-myrciaria dubia	6	0	myrciaria dubia
-zein	6	0	zein
-sugr	6	0	sugr
 glucoronolactone	6	0	Glucoronolactone
-muskmelon	6	0	Muskmelon
-wormwood	6	0	WORMWOOD
-yest	6	0	yest
 2nd section	6	0	2nd sections
 dutch	6	0	Dutch
 non-chlorofluorocarbon	6	0	non-chlorofluorocarbons
-l ramnosus	6	0	L. RAMNOSUS
-guanabana	6	0	guanábana
-scent enhancer	6	0	scent enhancer
 garnished	6	0	garnished
 alkai	6	0	Alkai
-carragean	6	0	carragean
-trinitario	6	0	TRINITARIO
-carolina reaper	6	0	Carolina Reaper
-natamax	6	0	natamax
-whole chili pod	6	0	Whole chile pods
 b bacterium longum	6	0	b. bacterium longum
 b bacterium breve	6	0	b. bacterium breve
-cummin	6	0	cummin
-calcium d-panthothenate	6	0	calcium d-panthothenate
 grape pop	6	0	GRAPE POP
-neutral cloud	6	0	neutral cloud
 en emulsifier	6	1	en emulsifier
-emulsion stabilizer	6	0	Emulsion Stabilizer
 blend of root vegetable	6	0	blend of root vegetables
 animal by-product	6	0	animal by-products
 caramel natural color	6	0	Caramel Natural Color
-captrin	6	0	Captrin
 shot	6	0	shot
-mahleb	6	0	mahleb
-anntto	6	0	Anntto
 organic super veggie	6	0	ORGANIC SUPER VEGGIES
-hoagie	6	0	hoagie
 for ph	6	0	for ph
 cherry pop	6	0	CHERRY POP
-truvia brand sweetener	6	0	TRUVIA BRAND SWEETENER
-peppadew	6	6	PEPPADEW
 recess magnesium blend	6	0	Recess magnesium blend
-bugar	6	0	bugars
 comb	6	0	comb
 strawberry flavored crunchlet	6	0	strawberry flavored crunchlets
 aromatic bitter	6	0	Aromatic Bitters
 alligator meat	6	0	Alligator Meat
-bleaching agent	6	0	Bleaching agents
 10 ppm	6	0	10 ppm
 glutinous	6	0	glutinous
 l-teaactive	6	0	l-teaactive
-monterey	6	0	monterey
-black trumpet	6	0	Black trumpets
-riboflvn	6	0	riboflvn
-folc acd	6	0	folc acd
-artesian	6	0	artesian
 aquifer	6	0	aquifer
 tortilla freshness	6	0	tortilla freshness
 co-treated	6	0	co-treated
@@ -999,27 +602,17 @@ aged over 5 month	6	0	aged over 5 months
 tack	6	0	tack
 non sticking agent	6	0	non sticking agent
 organic color from concentrate	6	0	organic colors from concentrate
-artificial food color fd&c	6	0	artificial food colors fd&c
 as cloud	6	0	as cloud
 free rangeegg	6	0	free rangeEGG
 product of brazil	6	0	PRODUCT OF BRAZIL
 s cremoris	6	0	s. cremoris
-l mesenteroide	6	0	L. Mesenteroides
 oxidant	6	0	oxidant
-smoked naturally	6	0	Smoked naturally
 oxidation	6	0	OXIDATION
 low erucic acid	6	0	low erucic acid
-red 40lake	6	0	red 40lake
-antidusting	6	0	antidusting
 to support quality	6	0	to support quality
 brownie bite	6	0	Brownie Bites
 tuber borchii vitt	6	0	Tuber Borchii Vitt
 other edible excipient	6	0	Other Edible Excipients
-cooked kashi pilaf	6	0	Cooked Kashi Pilaf
-prepared pinto	6	0	Prepared Pinto
-chimichurri paste	6	0	chimichurri paste
-flow acid	6	0	flow acid
-organic maple	6	0	organic maple
 which impart color	6	0	which impart color
 naan dipper	6	0	naan dippers
 process jack	6	0	process jack
@@ -1028,60 +621,34 @@ natural plant	6	0	natural plant
 lightly breaded	6	0	lightly breaded
 c sativa	6	0	C. sativa
 wholly pasteurized product	6	0	wholly pasteurized product
-equisetum bogotense	6	0	EQUISETUM BOGOTENSE
 charlock	6	0	charlock
-hashbrown	6	0	HASHBROWN
-bee propolis	6	0	bee propolis
 strengthener	6	1	STRENGTHENER
 glaze also	6	0	glaze also
-thbq	6	0	THBQ
-emulsufier	6	0	EMULSUFIER
-margerine	6	0	margerine
-danish improver	6	0	Danish Improver
 lemon yellow color	6	0	Lemon Yellow Colouring
-sunbutter	6	0	SUNBUTTER
-soluble corn product	6	0	Soluble Corn Product
 kitchen bouquet	6	0	kitchen bouquet
 crab boil	6	0	crab boil
 select grain	6	0	select grain
 red shade dispersion	6	0	red shade dispersion
-meat from feral swine	6	0	meat from feral swine
 strawberry compound	6	0	strawberry compound
 rubbed with	6	0	rubbed with
-ictalurus punctatus	6	0	ictalurus punctatus
 edible sticker	6	0	Edible Stickers
-rebaudiana a	6	4	REBAUDIANA A
 montamore	6	0	montamore
-carnita	6	0	carnitas
 cherry ribbon	6	0	Cherry Ribbon
-yellow 5lake	6	0	Yellow 5Lake
 longum	6	0	longum
 oil infusion	6	0	oil infusion
-blue non pareil	6	0	blue non pareils
 ivory	6	0	IVORY
-natamicyn	6	0	natamicyn
-organic vegd3	6	0	Organic VegD3
 ancient	6	0	ancient
 orgen-zn	6	0	Orgen-Zn
 strawberry flavored confection drop	6	0	STRAWBERRY FLAVORED CONFECTION DROPS
-carrot1	6	0	carrot1
-onion1	6	0	onion1
-ziti	6	0	ziti
-cooked cavatappi	6	0	Cooked cavatappi
 containe live	6	0	containes live
 stabilizer/emulsifier	6	0	Stabilizer/Emulsifier
 spent brewer grain	6	0	Spent Brewer'S Grains
 growth hormone	6	0	Growth Hormones
-cred 40	6	0	cred #40
 not less than ntss	6	0	Not less than NTSS
-chionoecete japonicus	6	0	chionoecetes japonicus
-whole boned hog	6	0	whole boned hog
 refresh performance complex	6	0	REFRESH PERFORMANCE COMPLEX
-fd&c yellow 8	6	0	FD&C YELLOW #8
 encased in colored	6	0	ENCASED IN COLORED
 churrito	6	0	churritos
 natural plant-based fruit	6	0	NATURAL PLANT-BASED FRUIT
-nestl toll house premier white morsel	6	0	NESTL TOLL HOUSE PREMIER WHITE MORSELS
 breve	6	0	Breve
 florentinus	6	0	Florentinus
 solution of	6	0	solution of
@@ -1091,70 +658,41 @@ lactic acid buffered	6	0	LACTIC ACID BUFFERED
 to lower the ph	6	0	TO LOWER THE PH
 ingredient produced	6	0	INGREDIENT PRODUCED
 from plant-based ingredient	6	0	FROM PLANT-BASED INGREDIENTS
-breadnut	6	0	BREADNUT
 roast	5	0	ROAST
-zingiber officinale	5	0	Zingiber officinale
 bioengineered food ingredient	5	0	bioengineered food ingredients
 rhizome	5	0	rhizome
 see lid	5	0	see lid
 mil	5	2	MIL
 conservative	5	0	conservatives
-nacl	5	0	NaCl
 free-range	5	0	Free-Range
 100mg	5	0	100mg
 tm	5	0	tm
-plant sterol ester	5	0	Plant Sterol Ester
-sin 330	5	0	SIN 330
-clouding agent	5	0	Clouding Agent
-rubus idaeus	5	0	rubus idaeus
 indonesia	5	0	Indonesia
 past	5	0	past
 iodized	5	0	iodized
 200mg	5	0	200mg
 zest	5	0	zests
-sin 202	5	0	SIN 202
 rolled	5	1	rolled
 usp	5	0	usp
-pleurotus ostreatus	5	0	Pleurotus ostreatus
-silybum marianum	5	0	silybum marianum
 excess consumption may have a laxative effect	5	0	excess consumption may have a laxative effect
 tron	5	0	tron
 lea	5	0	lea
 soluble	5	0	Soluble
-b coagulan	5	0	B. coagulans
 salty	5	0	salty
-wheatmeal	5	0	Wheatmeal
-candlenut	5	0	Candlenuts
-levulose	5	0	LEVULOSE
-cassia angustifolia	5	0	Cassia angustifolia
-triticum dicoccum	5	0	Triticum dicoccum
-l brevis	5	0	L. Brevis
 its group	5	0	its group
-ganache	5	0	Ganache
-sunchoke	5	0	Sunchokes
 heat treated	5	0	heat treated
-veast	5	0	veast
 ryl sweetener	5	0	ryl sweetener
-yeat	5	0	yeat
 that it	5	0	that's it
-emuslifier	5	0	emuslifier
 baked potato shell	5	0	Baked potato shell
 corn cob	5	0	Corn cobs
-omelet	5	0	omelet
 cash	5	0	cashs
 farmed in norway	5	0	farmed in Norway
-xiphia gladius	5	0	Xiphias gladius
 thigh meat	5	0	Thigh Meat
 belgian	5	0	Belgian
-l-cystine dihydrochloride	5	0	L-CYSTINE DIHYDROCHLORIDE
 non animal	5	0	Non Animal
 colombian	5	0	Colombian
 rosewater	5	0	rosewater
 mano	5	0	mano
-wildberry	5	0	wildberry
-natural hickory	5	0	NATURAL HICKORY
-caperberry	5	0	caperberry
-dough improver blend	5	0	dough improver blend
 hydrog	5	0	hydrog
 propyl	5	0	propyl
 product of china	5	0	PRODUCT OF CHINA
@@ -1163,76 +701,36 @@ eater	5	0	eater
 cooked grain	5	0	Cooked Grains
 assist gel	5	0	ASSISTS GEL
 acidic	5	0	Acidic
-rd 40	5	0	RD 40
-antioxidant agent	5	0	Antioxidant Agent
 caking	5	0	CAKING
-tempura flake	5	0	TEMPURA FLAKES
 crumble	5	0	CRUMBLES
 shell fragment	5	0	shell fragments
-cognizin	5	0	Cognizin
-french toast	5	0	FRENCH TOAST
 tunisia	5	0	Tunisia
 indonesian	5	0	Indonesian
-garlic crouton crumble	5	0	GARLIC CROUTON CRUMBLES
 pressure	5	0	pressure
-tuber albidum pico	5	0	tuber albidum pico
 to reconstitute	5	0	to reconstitute
-cephalopod	5	0	Cephalopods
-l bulgaris	5	0	L. BULGARIS
 baking blend	5	0	baking blend
-croaker	5	0	Croaker
 hardwood	5	0	hardwood
-artificially flavored fruit lollipop	5	0	Artificially flavored fruit lollipops
 transfer	5	0	transfer
 pasteurized blend of cow	5	0	Pasteurized blend of cow's
-battermix	5	0	Battermix
-konnyaku	5	0	konnyaku
-tbqh	5	0	Tbqh
-natural black color	5	0	natural black coloring
 acidulate	5	0	acidulate
 honey flavored powder	5	0	HONEY FLAVORED POWDER
-shelf life extender	5	0	shelf life extender
-peach brew	5	0	peach brew
-eschalot	5	0	eschalots
-guanabana pulp	5	0	guanabana pulp
-lemonade concentrate	5	0	lemonade concentrate
 7.0 mg/kg	5	0	7.0 mg/kg
-dry curd	5	0	dry curds
 orange pop	5	0	ORANGE POP
-red pinto	5	0	RED PINTO
-white cannellini	5	0	WHITE CANNELLINI
-white corn meal enriched	5	0	White corn meal enriched
 broccoli whole plant powder	5	0	broccoli whole plant powder
 ground yellow corn treated	5	0	ground yellow corn treated
 narrow	5	0	narrow
-l delbrueckii	5	1	L. Delbrueckii
-red dragon fruit	5	0	red dragon fruit
 1st	5	0	1st
-acini di pepe	5	0	Acini di Pepe
-cinammon	5	0	Cinammon
-bruschetta	5	0	bruschetta
 microground	5	0	microgrounds
 fermented vegetable	5	0	Fermented Vegetables
 l delbrueckii subsp	5	0	L. DELBRUECKII SUBSP
-hippoglossus stenolepis	5	0	hippoglossus stenolepis
 sustagrain	5	0	sustagrain
-penicilium roqueforti	5	0	Penicilium roqueforti
-sunflower safflower	5	0	Sunflower Safflower
-stpp	5	0	STPP
-sardinop sagax	5	0	Sardinops Sagax
-cucumber in brine	5	0	Cucumbers in brine
 when needed	5	0	when needed
 braised	5	0	braised
-structured lipid	5	0	structured lipid
-mdfd fd strch	5	0	mdfd fd strch
-diglycrid	5	0	diglycrids
-dxtrse	5	0	dxtrse
 blend of vegetable	5	0	blend of vegetables
 natural plant-based stabilizer	5	0	natural plant-based stabilizer
 rotel	5	0	rotel
 rbgh	5	0	rbgh
 chocolaty sea salt caramel bunny	5	0	chocolaty sea salt caramel bunnies
-iron/electrolytic	5	0	iron/electrolytic
 wet washed	5	0	wet washed
 plantsweet	5	0	plantsweet
 pearled	5	0	Pearled
@@ -1240,201 +738,120 @@ glycerlean	5	0	glycerlean
 vega blend	5	0	vega blend
 chickpeato blend	5	0	Chickpeatos blend
 6.4 mg/kg	5	0	6.4 mg/kg
-lavosh	5	0	Lavosh
-natural mild inhibitor	5	0	natural mild inhibitor
-sulfur added	5	0	sulfur added
 from well-tended	5	0	from well-tended
 well-loved bee	5	0	well-loved bees
 yellow cupcake	5	0	yellow cupcake
 true fruit	5	0	true fruit
 improve product texture	5	0	improves product texture
-white bark	5	0	White bark
 grade a amber	5	0	grade a amber
 green bell powder	5	0	green bell powder
 dehydrated vegetable packet	5	0	DEHYDRATED VEGETABLE PACKET
-siliciun dioxid	5	0	SILICIUN DIOXID
 tibet	5	0	TIBET
 pz-44	5	0	PZ-44
 apple unsulfured	5	0	apples unsulphured
-onlon	5	0	onlon
-yelow 5	5	0	yelow 5
-nameko	5	0	Nameko
-shave grass	5	0	Shave Grass
-ahi	5	0	Ahi
 pie top	5	0	Pie top
-blu 1	5	0	Blu 1
 from peru	5	0	From Peru
 as perservative	5	0	AS PERSERVATIVES
 anti-foam agent added	5	0	anti-foam agent added
 jalapeno nacho slice	5	0	Jalapeno nacho slices
 agricultural product	5	0	agricultural products
 ribbon	5	0	ribbon
-color gel	5	0	coloring gel
 oleo resin	5	0	oleo resin
 if decorated	5	0	if decorated
 durum extra fancy	5	0	durum extra fancy
 new york style cheesecake also	5	0	new york style cheesecake also
 digestive health blend	5	0	digestive health blend
-momordica grosvenorii	5	0	momordica grosvenorii
 moisturlok	5	0	moisturlok
-cold smoke from beechwood	5	0	cold smoke from beechwood
-marion berry	5	0	marion berries
 pinole	5	0	Pinole
 seasonal variety	5	0	seasonal varieties
 spudsy base blend	5	0	SPUDSY BASE BLEND
-vitashine d3 lichen powder	5	0	vitashine d3 lichen powder
-sodium stearyol	5	0	SODIUM STEARYOL
 earth	5	0	EARTH
-syloid	5	0	SYLOID
-sodium erythrocyte	5	0	SODIUM ERYTHROCYTE
 nutritious beverage powder	5	0	nutritious beverage powder
 coating ingredient	5	0	COATING INGREDIENTS
 lactic acid concentrate	5	0	LACTIC ACID CONCENTRATE
 asa preservative	5	0	asa preservative
 potassium blend	5	0	potassium blend
 stir-fried vegetable	5	0	stir-fried vegetables
-recao	5	0	Recao
 aldehyde	5	0	Aldehydes
-blue i lake	5	0	Blue I Lake
 pure dark	5	0	Pure Dark
 selected grain	5	0	Selected Grains
-shitake powder	5	0	Shitake Powder
 fraction	5	0	Fraction
-brittle	5	0	brittle
-fd&c blue1	5	0	fd&c blue1
 packed while fresh	5	0	packed while fresh
 organic little gem	5	0	organic little gem
-sunflower nutmeat	5	0	sunflower nutmeats
 when applicable	5	0	when applicable
-pgrp	5	0	pgrp
-pig feet	5	0	Pigs feet
 non-hydrogenated canola	5	0	non-hydrogenated canola
 natural fermentation process	5	0	natural fermentation process
 for quick cooking	5	0	for quick cooking
 vitox full strength fermented blend	5	0	vitox full strength fermented blend
 straight 8	5	0	straight 8
-confetti sequin	5	0	confetti sequins
-sardinop melanostictus	5	0	SARDINOPS MELANOSTICTUS
-collard green juice1	5	0	COLLARD GREENS JUICE1
 isobutyrate	5	0	ISOBUTYRATE
-steelhead	5	0	STEELHEAD
 if present	5	0	IF PRESENT
 strawberry swirl also	5	0	STRAWBERRY SWIRL ALSO
 it is not	5	0	it is not
 preservativet	5	0	preservativet
 bat	5	0	bats
-paracoccus	5	0	paracoccus
 vitacherry sport	5	0	VitaCherry Sport
-red edible glitter	5	0	RED EDIBLE GLITTER
-mold inhibitori	5	0	Mold Inhibitori
-tootsie roll midgee	5	0	Tootsie Roll Midgees
 pie shine	5	0	Pie Shine
 ebi	5	0	EBI
 bone-in	5	0	BONE-IN
-saccharomyce florentinus	5	6	saccharomyces florentinus
-white morsel	5	0	white morsels
 none added	5	0	none added
-sugared yolk	5	0	sugared yolks
 decolorant	5	0	decolorant
 epic blend	5	0	Epic blend
 qsoospark	5	0	qsoospark
-pasteurized mlk	5	0	pasteurized mlk
 red decorative curl	5	0	RED DECORATIVE CURLS
-mini m&m	5	0	MINI M&M'S
 para proteger el sabor	5	0	para proteger el sabor
 12 grain blend	5	0	12 GRAIN BLEND
 ingredient used to support quality	5	0	ingredients used to support quality
 apple conc	5	0	Apple conc
 cucurbita	5	0	CUCURBITA
-fresh boned hog	5	0	Fresh Boned Hog
 sterilized ground chili mixture	5	0	sterilized ground chili mixture
 packaged in a modified atmosphere	5	0	packaged in a modified atmosphere
-carageenen	5	0	Čarageenen
-canola/sunflower	5	0	canola/sunflower
 processed withalkali	5	0	processed withalkali
-harmless blue mold	5	0	harmless blue mold
 organic moisturlok	5	0	organic moisturlok
 other aldehyde	5	0	other aldehydes
 blue star	5	0	blue stars
 when seasonally available	5	0	when seasonally available
 surfax	5	0	surfax
-l vannamei	5	0	l. vannamei
-natural terpene	5	0	Natural terpenes
-onion powder1	5	0	onion powder1
 tylose	5	0	tylose
-chikn	5	0	Chik'n
 not a	5	0	not a
 natural inhibitor	5	0	NATURAL INHIBITOR
 caramel mini cup	5	0	CARAMEL MINI CUPS
-sodium hydrogen sulfate	5	0	sodium hydrogen sulphate
 anti- caking blend	5	0	ANTI- CAKING BLEND
 whip concentrate	5	0	WHIP CONCENTRATE
-kernza perennial grain	5	0	Kernza Perennial Grains
-azcar de caa	5	0	AZCAR DE CAA
 cido ctrico	5	0	CIDO CTRICO
 mono x0002	5	0	MONO x0002
 sauted vegetable puree	5	0	Sauted Vegetable Purees
-puff pastry square	5	0	PUFF PASTRY SQUARE
 unpolished	5	0	UNPOLISHED
-salted chardonnay	5	0	SALTED CHARDONNAY
-colored sprinkle mixture	5	0	COLORED SPRINKLE MIXTURE
-natural mold inhibitori	5	0	NATURAL MOLD INHIBITORI
-garuc	5	0	GARUC
 3-hydroxy butyric acid magnesium monohydrate	5	0	3-HYDROXY BUTYRIC ACID MAGNESIUM MONOHYDRATE
-crispy fry	5	0	CRISPY FRIES
-microwave agent	5	0	MICROWAVE AGENT
-woodsmoke	5	0	Woodsmoke
 icing eye	5	0	ICING EYES
-tejocote pulp	5	0	TEJOCOTE PULP
-myverol	5	0	MYVEROL
 congona	5	0	CONGONA
 indicate usda certified organic ingredient	5	0	INDICATES USDA CERTIFIED ORGANIC INGREDIENT
 oxiplus at	5	0	OXIPLUS AT
 pre-made icing pouch	5	0	PRE-MADE ICING POUCH
 ct3995	5	0	CT3995
-enriched cavatappi	5	0	ENRICHED CAVATAPPI
-fse glucosylstevoside	5	0	FSE GLUCOSYLSTEVOSIDES
 anna o	5	0	ANNA O
-pre-gela	5	0	PRE-GELA
 megaseed powder	5	0	MEGASEED POWDER
 saborizante naturale	4	0	SABORIZANTES NATURALES
 no	4	0	no
 str	4	0	str
-suga	4	1	suga
-gos	4	0	GOS
 this product was	4	0	this product was
 eucalyptus	4	0	eucalyptus
-beta vulgaris	4	0	Beta vulgaris
 sod	4	0	Sod
-astragin	4	0	AstraGin
 moisturizer	4	0	moisturizer
 fo	4	0	Fo
 drink	4	0	drink
-cassia bark	4	0	CASSIA BARK
-nigella sativa	4	0	Nigella sativa
-sprattus sprattus	4	0	SPRATTUS SPRATTUS
-mono and	4	0	mono and
 250mg	4	0	250mg
 blended	4	0	blended
-ugar	4	0	ugar
 fruit content	4	0	Fruit content
 drug administration	4	0	Drug Administration
-sugarcane	4	0	sugarcane
-medicago sativa	4	0	Medicago sativa
 anti oxidant	4	0	anti - oxidants
-carom	4	0	Carom
 colo	4	0	colo
-garic	4	0	garic
-triticum aestivum	4	0	triticum aestivum
-plant stanol ester	4	0	plant stanol esters
 creamy	4	0	creamy
 heart	4	0	hearts
-matricaria recutita	4	0	matricaria recutita
 leg	4	0	leg
 300mg	4	0	300mg
 pollen	4	0	pollen
 spiced	4	0	spiced
-rhizopus oligosporus	4	0	rhizopus oligosporus
 infusion	4	0	infusions
 500mg	4	0	500mg
 alkaline agent	4	0	Alkaline agent
@@ -1442,18 +859,15 @@ malaysia	4	0	malaysia
 fat in dry matter	4	0	fåt in dry matter
 alc vol	4	0	alc. vol
 portion	4	0	portions
-honeysuckle	4	0	honeysuckle
 hyd	4	0	hyd
 identical	4	0	Identical
 25mg	4	0	25mg
 bark powder	4	0	bark powder
-sgar	4	0	sgar
 balt	4	0	BALT
 damiana	4	0	Damiana
 pasteurized mil	4	0	Pasteurized mil
 lunapro	4	0	Lunapro
 sand lance concentrate	4	0	sand lance concentrate
-organic guayusa leaf	4	0	organic guayusa leaves
 stick	4	0	Sticks
 glove	4	0	gloves
 ethyl	4	0	ethyl
@@ -1464,7 +878,6 @@ bhq	4	0	bhq
 ssugar	4	0	sSugar
 parley	4	0	parley
 fusilli	4	0	Fusilli
-ancient grain	4	0	ancient grain
 satt	4	0	Satt
 crea	4	0	Crea
 dough enhancer	4	0	Dough Enhancers
@@ -1480,48 +893,38 @@ manufacturing aid	4	0	MANUFACTURING AID
 condensed skim	4	0	CONDENSED SKIM
 fda	4	0	fda
 schizochytrium	4	0	Schizochytrium
-guayusa	4	0	guayusa
 evaporated	4	0	evaporated
 nulin	4	0	NULIN
 enzyne	4	0	enzynes
 toast	4	0	toast
-zedoary	4	0	zedoary
 lemon compound	4	0	Lemon Compound
 geotrichum	4	0	Geotrichum
 pasteurized part-skim	4	0	Pasteurized Part-Skim
 boldo	4	0	Boldo
-ester of rosin	4	0	Ester Of Rosin
+unsulfited	4	0	unsulphited
 nuttin else	4	0	NUTTIN' ELSE
 nicin	4	0	nicin
-penicillum roqueforti	4	1	penicillum roqueforti
 partially produced	4	0	partially produced
-cat claw	4	0	Cat's Claw
-naturally wood smoked	4	0	Naturally Wood Smoked
 used for fermentation	4	1	USED FOR FERMENTATION
 jelly powder	4	0	Jelly powder
-imitation	4	0	imitation
 part skim	4	0	part skim
 orange food color	4	0	Orange food color
 porter	4	0	Porter
 loligo spp	4	0	Loligo Spp
 fruit ingredient	4	0	fruit ingredients
 darjeeling	4	0	darjeeling
-praline paste	4	0	praline paste
 ethically sourced	4	0	ethically sourced
 nothing more	4	0	nothing more
 groat	4	0	groats
 footnote	4	0	footnote
 strawberry revel	4	0	strawberry revel
 gynostemma	4	0	gynostemma
-sodium silcoaluminate	4	0	sodium silcoaluminate
 creme de menthe	4	0	creme de menthe
 premium brewed green	4	0	PREMIUM BREWED GREEN
 euterpe oleracea mart	4	0	Euterpe oleracea mart
-organic lycium barbarum l	4	0	Organic Lycium barbarum L
 umeboshi	4	0	umeboshi
 perna canaliculus	4	0	Perna canaliculus
 cooking spray	4	0	cooking spray
-gum ball	4	0	GUM BALL
 seared	4	0	seared
 artficial color	4	0	Artficial Colors
 geotrichum candidum	4	0	Geotrichum candidum
@@ -1532,13 +935,11 @@ ground peel	4	0	ground peel
 sweetcream	4	0	SWEETCREAM
 pre-dust	4	0	Pre-dust
 mong	4	0	mong
-sodium molyboate	4	0	SODIUM MOLYBOATE
 maple concentrate	4	0	MAPLE CONCENTRATE
 sacred lotus	4	0	sacred lotus
 thermflo	4	0	thermflo
 coagulate	4	3	coagulates
 emlusifier	4	0	Emlusifier
-sodium silico-aluminate	4	0	Sodium Silico-Aluminate
 hickory powder	4	0	HICKORY POWDER
 spring roll wrapper	4	0	Spring Roll Wrapper
 proprietary nutrient blend	4	0	Proprietary Nutrients Blend
@@ -1552,12 +953,10 @@ alakli	4	0	alakli
 could	4	0	could
 taste adjustment	4	0	taste adjustment
 wasabia japonica	4	0	wasabia japonica
-organic acid blend	4	0	organic acid blend
 gelificant	4	0	gelificant
 food preservative at 1/10 of	4	0	FOOD PRESERVATIVE AT 1/10 OF
 all-natural mold inhibitor	4	0	ALL-NATURAL MOLD INHIBITOR
 texas hill country	4	0	TEXAS HILL COUNTRY
-distilled monglyceride	4	0	DISTILLED MONGLYCERIDE
 mary organic thin glutenfree blend	4	0	Mary's organic thins gluten free blend
 preservativel	4	0	Preservativel
 see package	4	0	see package
@@ -1571,7 +970,6 @@ hawthorn leaf	4	0	hawthorn leaf
 another of an equally high standard	4	0	another of an equally high standard
 exposure to heat	4	0	exposure to heat
 organic soybase	4	0	ORGANIC SOYBASE
-red dragon fruit puree	4	0	red dragon fruit puree
 hawaiian punch concentrate	4	0	hawaiian punch concentrate
 hommus	4	0	HOMMUS
 big 8	4	0	Big 8
@@ -1579,16 +977,12 @@ garlic breadstick	4	0	Garlic Breadsticks
 red drum fillet	4	0	Red Drum Fillet
 glimmer color	4	0	Glimmer Color
 uncured chourico	4	0	Uncured Chourico
-mizithra	4	0	Mizithra
 to conservative	4	0	to conservative
 combined congener	4	0	combined congener
 fluid	4	0	Fluid
-pure natural salvia hispanica l	4	0	pure natural salvia hispanica l
 organic schizandra berry	4	0	organic schizandra berries
 zola organic energy blend	4	0	zola organic energy blend
-cephalopod tentacle	4	0	Cephalopod tentacles
 z-trim fat substitute	4	0	z-trim fat substitute
-triclcm phsphte	4	0	triclcm phsphte
 millit	4	0	millit
 bottom dusted	4	0	bottom dusted
 roll blend	4	0	roll blend
@@ -1596,8 +990,6 @@ if marble	4	0	if marble
 brewing guide	4	0	brewing guide
 numoline	4	0	numoline
 fajita blend	4	0	fajita blend
-propylene glycl mono	4	0	propylene glycl mono
-sodm stroyl lctylte	4	0	sodm stroyl lctylte
 topical spray	4	0	topical spray
 sunrype fruit piece	4	0	Sunrype fruit pieces
 l yogourti	4	0	l. yogourti
@@ -1609,7 +1001,6 @@ mix color	4	0	mixes color
 confectionary piece	4	0	confectionary piece
 red gel based color	4	0	red gel based color
 red shade 40	4	0	red shade #40
-arbol chili pod	4	0	Arbol chili pods
 frosting drop	4	0	frosting drop
 fig preserved	4	0	figs preserved
 aged 6 month	4	0	aged 6 months
@@ -1619,25 +1010,21 @@ couve-manteiga	4	0	couve-manteiga
 smoke from a blend of hardwood	4	0	smoke from a blend of hardwoods
 proprietary brine blend	4	0	proprietary brine blend
 nicoise	4	0	nicoise
-dark fudge layer	4	0	dark fudge layer
 apple puree conc	4	0	apple puree conc
 freshly-ground whole	4	0	Freshly-ground whole
 extend shelf life	4	0	extends shelf life
 select sun-ripened grain	4	0	select sun-ripened grain
 ammonette paste	4	0	ammonette paste
 topping packet	4	0	topping packet
-color fd&c	4	0	colours fd&c
 hawaii-grown mamaki	4	0	hawaii-grown mamaki
 zyn proprietary blend	4	0	zyn proprietary blend
 smoke from hardwood	4	0	smoke from hardwood
 hiyashi chuka	4	0	hiyashi chuka
 ingredient in each package vary	4	0	ingredients in each package vary
-re 40	4	0	re 40
 arbequina	4	0	ARBEQUINA
 obtained from nongmo plant	4	0	OBTAINED FROM NON-GMO PLANTS
 plant based source	4	0	PLANT BASED SOURCES
 nuvous	4	0	NUVOUS
-shavegrass	4	0	SHAVEGRASS
 organic pasteurized low-moisture	4	0	ORGANIC PASTEURIZED LOW-MOISTURE
 freshness improver	4	0	FRESHNESS IMPROVER
 if applicable	4	0	IF APPLICABLE
@@ -1649,8 +1036,6 @@ tumbled with	4	0	TUMBLED WITH
 used as needed	4	0	USED AS NEEDED
 azodicarbmide	4	0	azodicarbmide
 energysmart	4	0	energysmart
-organic sunbutter	4	0	organic sunbutter
-organic steeped guayusa	4	0	Organic steeped guayusa
 nutrient from whole food concentrate of	4	0	nutrients from whole food concentrate of
 diglyercide	4	0	DIGLYERCIDES
 presrvative	4	0	presrvative
@@ -1663,7 +1048,6 @@ add a negligible amount of cholesterol	4	0	ADDS A NEGLIGIBLE AMOUNT OF CHOLESTER
 forcolor	4	0	forcolor
 during passover	4	0	During Passover
 sodium saccharate	4	0	Sodium Saccharate
-nonstick agent	4	0	Nonstick Agent
 12 oz	4	0	12 oz
 texturing	4	0	texturing
 wheati	4	0	WHEATI
@@ -1675,7 +1059,6 @@ saltj	4	0	SALTJ
 total ingredient	4	0	total ingredients
 key lime curd	4	0	key lime curd
 sulfured	4	0	sulfured
-aji amarillo puree	4	0	aji amarillo puree
 medium original recipe	4	0	medium original recipe
 yamakurage	4	0	yamakurage
 sofrita	4	0	sofrita
@@ -1694,27 +1077,23 @@ fire roasted poblano fajita blend	4	1	fire roasted poblano fajita blend
 tea1	4	0	tea1
 american grana	4	0	american grana
 synergist	4	0	synergist
+ribolavin	4	0	Ribolavin
 huamanpinta	4	0	HUAMANPINTA
 chuquiraga spinosa	4	0	CHUQUIRAGA SPINOSA
 frank	4	0	FRANKS
 other natural	4	0	OTHER NATURAL
 red color powder	4	0	RED COLOR POWDER
 scungilli	4	0	SCUNGILLI
-aji amarillo powder	4	0	AJI AMARILLO POWDER
-persian	4	0	PERSIAN
 penaeus duorarum	4	0	penaeus duorarum
 e3live	4	0	E3Live
 onion granular	4	0	ONION GRANULAR
 doh-tone	4	0	doh-tone
 northern	4	0	northern
-plant-based scramble	4	0	plant-based scramble
-cooked plant-based crumble	4	0	cooked plant-based crumbles
 purple color	4	0	Purple Color
 no-gmo	4	0	no-gmos
 mozzarella type vegan shred	4	0	MOZZARELLA TYPE VEGAN SHREDS
 order of predominance by weight	4	0	order of predominance by weight
 vegetable colori	4	0	VEGETABLE COLORI
-fd&c yellow5	4	0	FD&C yellow5
 corn twist	4	0	corn twists
 mini bagel toast	4	0	mini bagel toasts
 alkald	4	0	ALKALD
@@ -1727,26 +1106,19 @@ de-waxed	4	0	De-Waxed
 neutralizing agent	4	0	Neutralizing Agent
 brightening agent	4	0	BRIGHTENING AGENT
 caramel food color	4	0	caramel food color
-tomato1	4	0	tomato1
 fouc acid	4	0	FOUC ACID
 are organic	4	0	are organic
 chick	4	0	chicks
-anti foaming agent added	4	0	anti foaming agent added
 caramel core	4	0	caramel core
-mexican hawthorn pulp	4	0	mexican hawthorn pulp
 glycol monoester	4	0	glycol monoester
 aloha	4	0	aloha
 monoglycel ester	4	0	monoglycel ester
 butterscotch drop	4	0	butterscotch drops
 organic baby crucifer	4	0	organic baby crucifers
 ume	4	0	Ume
-organic lucuma fruit powder	4	0	organic lucuma fruit powder
 monohydrochloride	4	0	monohydrochloride
-monoitrate	4	0	monoitrate
 100 ppm	4	0	<100 ppm
-confetti piece	4	0	confetti pieces
 smarty	4	0	Smarties
-confetti quin	4	0	confetti quins
 paralithode spp	4	0	paralithodes spp
 as packaged	4	0	as packaged
 dough condi	4	0	dough condi
@@ -1754,7 +1126,6 @@ egg roll skin	4	0	Egg roll skin
 spices1	4	0	spices1
 hella aromatic bitter	4	0	hella aromatic bitters
 milano grated parm	4	0	milanos grated parm
-organic aquafaba	4	0	organic aquafaba
 farmed norwegian	4	0	Farmed norwegian
 certified humane	4	0	Certified Humane
 morita	4	0	MORITA
@@ -1762,7 +1133,6 @@ sun-dried tomato prepared	4	0	SUN-DRIED TOMATOES PREPARED
 salted caramel drop	4	0	SALTED CARAMEL DROPS
 pineau	4	0	pineau
 natural plavor	4	0	natural plavor
-mini fudge cup	4	0	mini fudge cups
 farfantepenaeus duorarum	4	0	Farfantepenaeus duorarum
 jank blend	4	0	Jank Blend
 icing also	4	0	icing also
@@ -1770,25 +1140,18 @@ sunflower confection kernel	4	0	sunflower confection kernels
 red sweety pepp	4	0	Red Sweety Pepp
 sodium metabisulate	4	0	Sodium Metabisulate
 processed wtih alkali	4	0	Processed Wtih Alkali
-churro piece	4	0	Churros Pieces
 billion of live	4	0	billions of live
-fd&c red color no 40	4	0	FD&C Red Color No. 40
 natural red radish pigment	4	0	NATURAL RED RADISH PIGMENT
 from fermentation	4	0	From Fermentation
 pasteurizedmilk	4	0	pasteurizedmilk
-garlic1	4	0	garlic1
 mechanically separatedturkey	4	0	Mechanically SeparatedTurkey
 potato bite	4	0	Potato Bites
-cyellow no 5	4	0	cyellow no. 5
 cactus leaf	4	0	Cactus leaves
 kelgum	4	0	kelgum
 yellow liquid color	4	0	yellow liquid color
 fillo	4	0	fillo
 as a chelating agent	4	0	as a chelating agent
-vegetables1	4	0	vegetables1
-natural flavor2	4	0	natural flavor2
 ataco	4	0	ataco
-cupuacu puree	4	0	cupuacu puree
 pirydoxine hydrocloride	4	0	pirydoxine hydrocloride
 l-citruline	4	0	L-Citruline
 mozzarella style vegan cheeze	4	0	Mozzarella Style Vegan Cheeze
@@ -1799,7 +1162,6 @@ some variety	4	0	SOME VARIETIES
 serum albumin concentrate	4	0	SERUM ALBUMIN CONCENTRATE
 roasted to the peak of perfection	4	0	ROASTED TO THE PEAK OF PERFECTION
 to give you the real jamaican taste	4	0	TO GIVE YOU THE REAL JAMAICAN TASTE
-white buttercream	4	0	WHITE BUTTERCREAM
 transfat 0 gram	4	0	transfat 0 gram
 organic aai	4	0	ORGANIC AAI
 sulfting agent	4	0	SULFTING AGENTS
@@ -1808,7 +1170,6 @@ almidn alimentario modificado	4	0	ALMIDN ALIMENTARIO MODIFICADO
 not required	4	0	Not required
 because there is only one ingredient	4	0	because there is only one ingredient
 trace calorie	4	0	trace calories
-as non-stick agent	4	0	AS NON-STICK AGENT
 assorted non pareil	4	0	ASSORTED NON PAREILS
 ticaloid ultrasmooth	4	0	TICALOID ULTRASMOOTH
 nongmo non-hydrogenated sunflower	4	0	NON-GMO NON-HYDROGENATED SUNFLOWER
@@ -1839,93 +1200,57 @@ nature identical flavor substance	3	0	Nature Identical Flavouring Substances
 en	3	0	en
 rapeseed in varying proportion	3	0	rapeseed in varying proportions
 corn thickener	3	0	maize thickener
-avena sativa	3	0	Avena sativa
-beeswax white	3	0	Beeswax White
 etc	3	0	ETC
-vitis vinifera	3	0	Vitis vinifera
-mentha piperita	3	0	Mentha Piperita
 lodine	3	0	lodine
-permitted food color	3	0	Permitted Food Colors
 germany	3	0	Germany
 moisture	3	0	moisture
 gb	3	0	GB
-scomber scombrus	3	0	Scomber scombrus
 add	3	0	add
 dist	3	0	dist
-iron sulfate	3	0	Iron sulphate
 sabore naturale	3	0	sabores naturales
 cor	3	0	COR
-citrus grandis	3	0	Citrus Grandis
 wate	3	0	wate
-e-500ii	3	0	E-500ii
 mass	3	0	mass
 poland	3	0	poland
-sambucus nigra	3	0	Sambucus nigra
 lean	3	0	lean
 artif	3	0	Artif
-ganoderma lucidum	3	0	Ganoderma lucidum
 ecuador	3	0	ecuador
-foeniculum vulgare	3	0	Foeniculum vulgare
 us	3	0	us
 lat	3	0	lat
-urtica dioica	3	0	Urtica Dioica
 filled	3	0	filled
-ins 503ii	3	0	ins 503ii
-emblica officinalis	3	1	Emblica officinalis
 gram	3	0	Gram
 organic cordycep	3	0	organic cordyceps
 ater	3	0	ater
-citrus sinensis	3	0	Citrus sinensis
 yea	3	1	yea
 hard fraction	3	0	hard fraction
 apple pomace	3	0	apple pomace
 thickner	3	0	thíckner
-phyllanthus emblica	3	0	phyllanthus emblica
-extrose	3	0	extrose
 up	3	0	up
 200 mg	3	0	200 mg
 mond	3	1	MOND
 sterilized	3	0	sterilised
-corn grain	3	0	corn grains
 people	3	0	People
 300 mg	3	0	300 mg
-honeybush	3	0	Honeybush
-forest fruit	3	0	Forest Fruits
 allergen in bold	3	0	allergens in BOLD
 prepared	3	0	prepared
 20mg	3	0	20mg
-propellant gas	3	0	propellant gas
 mixed formulation	3	0	Mixed Formulation
-cordycep sinensis	3	0	Cordyceps Sinensis
 clean	3	0	clean
-ascophyllum nodosum	3	0	Ascophyllum nodosum
-crepe	3	0	Crêpe
 vegetable mixture	3	0	vegetable mixture
 sigar	3	0	SIGAR
 inactive	3	0	inactives
-job tear	3	0	job's tears
-mentha spicata	3	0	Mentha spicata
 ot	3	0	ot
-kasoori methi	3	0	Kasoori Methi
 geling agent	3	0	geling agent
 veggie	3	0	veggies
 inedible rind	3	0	inedible rind
-pandan leaf	3	0	pandan leaf
 solt	3	0	solt
 oil sachet	3	0	Oil Sachet
-brassica oleracea	3	0	Brassica oleracea
 mechanically separated	3	0	MECHANICALLY SEPARATED
-scotch bonnet	3	0	Scotch Bonnet
-kalonji	3	0	Kalonji
 c color	3	0	C Colors
-kokum	3	0	KOKUM
-vegd3	3	0	VegD3
 ilk	3	0	ilk
-banana blossom	3	0	banana blossom
 top	3	0	Top
 tribasic	3	0	tribasic
 yellow corn treated	3	0	YELLOW CORN TREATED
-eggnog	3	1	eggnog
 digeseb	3	0	digeseb
 process	3	0	processes
 sugart	3	0	sugart
@@ -1933,78 +1258,42 @@ texture	3	0	texture
 what	3	0	what
 phenylketonuric	3	0	phenylketonurics
 hydration	3	0	HYDRATION
-capsaicin	3	0	Capsaicin
 c8	3	0	C8
 c10	3	0	C10
 spectra	3	0	Spectra
-sunflower canola	3	0	sunflower canola
 wildflower	3	0	wildflower
 concentrace	3	0	ConcenTrace
-ube puree	3	0	Ube Puree
 perishable	3	0	perishable
 corm	3	0	corm
 uncooked	3	0	uncooked
 583mg	3	0	583mg
-red chili whole	3	0	Red Chilli Whole
-vainillin	3	0	vainillin
-lizardfish	3	0	Lizardfish
-organic sunflower sprout	3	0	Organic Sunflower Sprout
 keep	3	0	Keep
 pho	3	0	phos
-mocha	3	0	mocha
-kaniwa	3	0	kaniwa
-a-gpc	3	0	a-GPC
 popcom	3	0	popcom
-bolete	3	0	BOLETES
-ube	3	0	ube
 tropical	3	0	Tropical
 bottom	3	0	bottoms
-mesclun	3	5	mesclun
 concord	3	0	Concord
-camelia sinensis	3	0	Camelia sinensis
-white creme	3	0	WHITE CREME
 soice	3	0	Soices
-diglycende	3	0	diglycendes
 vital	3	0	VITAL
 flowing agent	3	0	flowing agent
 filing	3	0	Filing
 pasteurized after culturing	3	0	PASTEURIZED AFTER CULTURING
-coho	3	0	Coho
 venezuela	3	0	Venezuela
 barely	3	0	barely
-alpha-lactalbumin	3	0	alpha-lactalbumin
-concentrated dye	3	0	concentrated dyes
-calcium chelate	3	0	calcium chelate
-iron chelate	3	0	iron chelate
-p camemberti	3	0	P. camemberti
-aphanizomenon flos-aquae	3	0	Aphanizomenon flos-aquae
 dried vegetable pack	3	0	dried vegetable pack
 trivial source of cholesterol	3	0	trivial source of cholesterol
 mesona	3	0	Mesona
-sugar snap	3	0	sugar snaps
-clematis	3	0	Clematis
 impatien	3	0	Impatiens
 star of bethlehem	3	0	Star of Bethlehem
 browning	3	0	Browning
 they	3	0	they
 sail	3	0	sail
-enzme	3	0	ENZMES
 leudant	3	0	leudant
-fd&c 5	3	0	FD&C #5
-alaria esculenta	3	0	Alaria Esculenta
 that all	3	0	That's aLL!
-basilico genovese pdo	3	0	Basilico Genovese PDO
 morus alba	3	0	Morus alba
-doubanjiang	3	0	doubanjiang
-gianduja	3	0	gianduja
-mahlab	3	0	mahlab
-engraulidae	3	0	Engraulidae
 alakali	3	0	ALAKALI
-calcium malate	3	0	calcium malates
-basilico genovese dop	3	0	Basilico Genovese DOP
 parika	3	0	Parika
 produra	3	0	produra
-choc compound	3	0	choc compound
 nlacin	3	0	Nlacin
 biga	3	4	biga
 grain of paradise	3	0	Grains of Paradise
@@ -2012,144 +1301,75 @@ cacoa	3	0	Cacoa
 microco	3	0	Microcos
 vulgaris	3	0	vulgaris
 emulisfier	3	0	emulisfier
-m&m minis	3	0	m&m minis
-medium chan triglyceride	3	0	Medium Chan Triglycerides
 surface finishing agent	3	0	surface finishing agent
 natural havor	3	0	natural havors
-fudge layer	3	0	Fudge Layer
 presevative	3	0	Presevative
 sin 1442	3	0	SIN 1442
 semi soft	3	0	semi soft
 sunset	3	0	sunset
-doughnut hole	3	0	DOUGHNUT HOLES
-goatfish	3	0	Goatfish
 microbial lab	3	0	microbial lab
-calcium hydrate	3	0	Calcium Hydrate
-sardina pilchardus walbaum	3	0	Sardina pilchardus Walbaum
 olein	3	0	olein
-sugar1	3	0	sugar1,
-confetti flake	3	0	confetti flakes
-bittern	3	1	bittern
-corn sweetner	3	0	corn sweetner
-banana puree1	3	0	banana puree1
 pasteurized part skim	3	0	pasteurized part skim
 organic amazake	3	0	ORGANIC AMAZAKE
 spicy paste	3	0	spicy paste
-pouteria lucuma	3	0	Pouteria lucuma
 pectic	3	0	Pectic
 husked lotus	3	0	HUSKED LOTUS
 pit fragment	3	0	pit fragments
 saflower	3	0	saflower
-uva ursi leaf	3	0	Uva Ursi leaves
-schinus terebinthifolius	3	0	SCHINUS TEREBINTHIFOLIUS
 23 mg	3	0	23 mg
 wide	3	0	wide
 4.7 oz	3	0	4.7 OZ
-japanese honeysuckle	3	0	Japanese Honeysuckle
 heal all	3	0	Heal All
 atlantic	3	0	ATLANTIC
 processing agent	3	0	processing agent
 relative group	3	0	relative group
 regulate acidity	3	0	regulates acidity
-calcium proportionate	3	0	calcium proportionate
 may be	3	0	May be
-red-40	3	0	red-40
-mousse	3	0	mousse
-lo mein	3	0	Lo Mein
 yuzu kosho	3	0	yuzu kosho
-blueberry compote	3	0	BLUEBERRY COMPOTE
 some	3	0	some
 caramel centre	3	0	caramel centre
 cab	3	0	Cab
-dry roasted soynut	3	0	dry roasted soynuts
-physalis peruviana	3	0	Physalis peruviana
 may appear as brown fleck	3	0	may appear as brown flecks
-callaloo	3	0	Callaloo
-organic noni	3	0	Organic Noni
-churro	3	0	Churros
 for frying	3	0	For Frying
 as needed	3	0	As Needed
-nicain	3	0	Nicain
-auxis thazard	3	0	Auxis thazard
-carolina reaper mash	3	0	CAROLINA REAPER MASH
-anti foam	3	0	Anti Foam
-sea buckthorn powder	3	0	Sea Buckthorn Powder
-gyro meat	3	0	GYRO MEAT
-brine solution	3	0	Brine Solution
 liquid crab boil	3	0	liquid crab boil
 refining	3	0	refining
 made under licence from cadbury uk ltd	3	0	made under licence from cadbury uk ltd
 cocnut	3	0	cocnut
-blueberry flavored fruit piece	3	0	blueberry flavoured fruit pieces
-sodium hydrogen carbonate e 500ii	3	0	sodium hydrogen carbonate - e 500ii
-chili caribe	3	0	chile caribe
-vegetable monoglyeride	3	0	vegetable monoglyerides
-cooked organic cavatappi	3	0	Cooked organic cavatappi
 blend of white grain	3	0	blend of white grain
 ito	3	0	ito
 which contain beta-lactoglobulin	3	0	which contains beta-lactoglobulin
-apidic acid	3	0	apidic acid
 japanese pagoda tree	3	0	japanese pagoda tree
 emulsifier-for uniform dispersion	3	0	emulsifier-for uniform dispersion
-riboravin	3	0	riboravin
 lemon derivative	3	0	lemon derivative
-genuine tennessee moonshine	3	0	GENUINE TENNESSEE MOONSHINE
-frozen sugared yolk	3	0	FROZEN SUGARED YOLK
 palminate	3	0	PALMINATE
-betacaroten color	3	0	BETACAROTEN COLORING
 natural firming agency	3	0	NATURAL FIRMING AGENCY
-macapuno	3	0	MACAPUNO
-fd&c yellow no	3	0	FD&C YELLOW NO
-kalette	3	0	KALETTES
 all fair trade unless indicated	3	0	all fair trade unless indicated
 fulvic trace mineral complex	3	0	fulvic trace mineral complex
 than of the following	3	0	than of the following
 lactic add	3	0	lactic add
-organic dragonfruit puree	3	1	organic dragonfruit puree
 watar	3	0	watar
 nutrient from a proprietary blend	3	0	nutrients from a proprietary blend
 amer pulp	3	0	Amer pulp
 spiral	3	0	Spiral
 organic prickly pear cactus	3	0	organic prickly pear cactus
 control tartness	3	0	controls tartness
-blackeye	3	0	blackeye
-hoisin	3	0	Hoisin
-dried red chili pod	3	0	Dried Red Chile Pods
 potato round	3	0	POTATO ROUNDS
 first	3	0	first
-texas toast	3	0	texas toast
-diglycery	3	0	DIGLYCERIES
-confetti blend	3	0	confetti blend
 organic veggie blend	3	0	organic veggie blend
-cottonseed/rapeseed	3	0	cottonseed/rapeseed
 blueberry flavored crunchlet	3	0	blueberry flavored crunchlets
 source of calcium-gelifiant	3	0	source of calcium-gelifiant
 organic pita square	3	0	organic pita squares
 color fd	3	0	color fd
 monobasic	3	0	monobasic
-garlic emulsion	3	0	garlic emulsion
 big eye	3	0	Big Eye
 to neutralize ph	3	0	To Neutralize Ph
 to regulate ph	3	0	To Regulate Ph
-thresher shark	3	0	Thresher Shark
-cobia	3	0	Cobia
-hogfish	3	0	Hogfish
-lake whitefish	3	0	Lake Whitefish
-naga jolokia	3	0	Naga Jolokia
-tangelo	3	0	Tangelo
 natural lemon color	3	0	Natural Lemon Color
 sea salt caramel revel	3	0	Sea Salt Caramel Revel
-processing aide	3	0	Processing Aide
 de arbol powder	3	0	DE ARBOL POWDER
-nzyme	3	0	NZYMES
-blue fd&c 1	3	0	Blue FD&C #1
 sparkling	3	0	sparkling
-shortcake piece	3	0	Shortcake pieces
-royal jelly powder	3	0	royal jelly powder
-yellowtail	3	0	Yellowtail
-white frangipani	3	0	white frangipani
 calcium mineral supplement	3	0	calcium mineral supplement
-shorting	3	0	shorting
 fascicularis screw pine	3	0	fascicularis - screw pine
 green-spinach	3	0	green-spinach
 produced by microfiltration technology	3	0	produced by microfiltration technology
@@ -2160,141 +1380,83 @@ butter flavored powder	3	0	butter flavored powder
 custard blend	3	0	custard blend
 vegan callebaut	3	2	vegan callebaut
 as a perservative	3	0	as a perservative
-baby corn cob	3	0	BABY CORN COBS
-caramine color	3	0	caramine color
-green colored morsel	3	0	green colored morsels
 cheery	3	0	cheery
-maltic	3	0	maltic
 lvning	3	0	lvning
-ctrc acd	3	0	ctrc acd
 all natural simplesse	3	0	all natural simplesse
-crn syrp	3	0	crn syrp
-triclcm phosphte	3	0	triclcm phosphte
-artfcl flvr	3	0	artfcl flvrs
 phase	3	0	phase
 quick cure	3	0	quick cure
 organic cocarde	3	0	organic cocarde
 organic brunia	3	0	organic brunia
-organic sangria	3	0	organic sangria
 solidifier	3	0	solidifier
-organic wheatberry	3	1	organic wheatberries
 corn softener	3	0	corn softener
-natural nold inhibitor	3	0	natural nold inhibitor
 5.29oz	3	0	5.29oz
 as a manufacturing aid	3	0	as a manufacturing aid
-seabuckthorn powder	3	0	seabuckthorn powder
-guanyalate	3	0	guanyalate
 carnival blend	3	0	carnival blend
 sugra	3	0	sugra
-ammonium hydrogen carbonate e 503ii	3	0	ammonium hydrogen carbonate e 503ii
 house blend	3	0	house blend
-methyisilicone	3	0	methyisilicone
-potsticker	3	0	Potstickers
 selected sunripened grain	3	0	selected sunripened grain
 natural pigment	3	0	natural pigments
 product of malaysia	3	0	product of malaysia
-fd&c red 5	3	0	fd&c red 5
 jalapeno red puree	3	0	jalapeno red puree
-nonpariel	3	0	nonpariels
 less then of the following	3	0	less then of the following
-white non pareil	3	0	white non pareils
 natural chili crescent	3	3	natural chili crescents
 crystalline	3	0	crystalline
 pumpkin confectionary	3	0	pumpkin confectionary
 dehyd rated	3	0	dehyd rated
 garlic/onion	3	0	garlic/onion
-grapefruit juice1	3	0	grapefruit juice1
-nat color	3	0	nat color
-nata max	3	0	nata max
-propyene glycol monoester	3	0	propyene glycol monoester
-ventresca	3	0	ventresca
-au jus concentrate	3	0	au jus concentrate
-pentopan	3	0	pentopan
-salty caramel ribbon	3	0	salty caramel ribbon
-organic yumberry powder	3	0	organic yumberry powder
 kiriboshi	3	0	kiriboshi
-shiro kikurage	3	0	shiro kikurage
 string form	3	0	string form
 kizami	3	0	kizami
 fine-chopped dried	3	0	fine-chopped dried
 bte	3	0	bte+
-organic roti	3	0	organic roti
 apple layer	3	0	apple layer
-canola/soya	3	0	canola/soya
 orange icing fruit	3	0	orange icing fruit
-crushed cherry pit	3	0	crushed cherry pits
-gravlax	3	0	gravlax
 caramel filled football	3	0	caramel filled footballs
-penaeus spp	3	0	penaeus spp
 cap-off top rounded	3	0	cap-off top rounded
 imported from italy	3	0	imported from italy
 nourish proprietary blend	3	0	Nourish proprietary blend
 stix	3	0	stix
-creme de menthe cup	3	0	creme de menthe cups
 grated aged	3	0	grated aged
 1.3 oz	3	0	1.3 oz
 multicereal flake	3	0	multicereal flakes
 tasteeo	3	0	tasteeos
 d added per quart	3	0	d added per quart
 as ph regulator	3	0	as ph regulator
-rainbow glitter	3	0	rainbow glitter
 as preserative	3	0	as preserative
-honey toasted soynut	3	0	honey toasted soynuts
 tarmarind concentrate	3	0	tarmarind concentrate
 limit consumption to 1-2 serving per day	3	0	Limit Consumption to 1-2 Servings Per Day
 erny	3	0	ernies
 yellow cupcake piece	3	0	yellow cupcake pieces
-pan releaser	3	0	pan releaser
 caramelized color	3	0	caramelized color
-seven grain	3	0	seven grain
-organic multigrain	3	2	organic multigrain
-truvia	3	0	truvia
-farfantepenaeus aztecus	3	0	farfantepenaeus aztecus
 snowflake deco	3	0	snowflake decos
 organic pre-cooked grain	3	0	Organic pre-cooked grains
 sweet salad cublet	3	0	sweet salad cublets
 natural plant based color	3	0	natural plant based color
-monitrate	3	0	monitrate
 1lactospore	3	0	1lactospore
 alpha-l-polylactate blend	3	0	alpha-l-polylactate blend
-wonton skin	3	0	wonton skin
 from vegan source	3	0	from vegan sources
-l-cystene	3	0	L-CYSTENE
-dehydrated california chili pod	3	0	DEHYDRATED CALIFORNIA CHILE PODS
-milky way piece	3	0	MILKY WAY PIECES
 41 grain	3	0	41 GRAIN
-organic fair trade acai puree1	3	0	ORGANIC FAIR TRADE ACAI PUREE1
 anticking agent	3	0	ANTICKING AGENT
 milton glutenfree blend	3	0	MILTON'S GLUTEN FREE BLEND
-sodium hydrogencarbonate e 500ii	3	0	SODIUM HYDROGENCARBONATE E 500II
 sliced button	3	0	SLICED BUTTON
-cloud ear	3	0	CLOUD EAR
-sough conditioner	3	0	SOUGH CONDITIONER'S
 when apparent	3	0	WHEN APPARENT
 heirloom	3	0	HEIRLOOM
 other variety	3	0	OTHER VARIETIES
-organic mesquite pod powder	3	0	ORGANIC MESQUITE POD POWDER
 pasteurized process hi-temp american	3	0	PASTEURIZED PROCESS HI-TEMP AMERICAN
 less of the weight of the product	3	0	LESS OF THE WEIGHT OF THE PRODUCT
 cat claw/ una de gato	3	0	CAT'S CLAW/ UNA DE GATO
-methysilicone	3	0	METHYSILICONE
-orange gel	3	0	ORANGE GEL
 donut glaze stabilizer	3	0	DONUT GLAZE STABILIZER
 cajun stick	3	0	CAJUN STICKS
-red gel	3	0	RED GEL
 enriched durum four	3	0	ENRICHED DURUM FOUR
 monosterate	3	0	MONOSTERATE
 sodium lauryl sulfate for whipping	3	0	SODIUM LAURYL SULFATE FOR WHIPPING
 ice shell	3	0	ICE SHELL
 as food preservative	3	0	AS FOOD PRESERVATIVE
 degerminated yellow	3	0	DEGERMINATED YELLOW
-chili piquin	3	0	CHILI PIQUIN
 wrbo free	3	0	WRBO - FREE
 stripe	3	0	STRIPE
-steel cut	3	0	Steel cut
 cormeal	3	0	CORMEAL
 10ppm final	3	0	10ppm final
-snowflake decoration	3	0	SNOWFLAKE DECORATION
 grill mark added	3	0	GRILL MARKS ADDED
 garlic flavor contain	3	0	garlic flavor contains
 frosted cover	3	0	frosted cover
@@ -2312,94 +1474,53 @@ fermentum	3	0	fermentum
 vol alc	3	0	vol. alc
 natual	3	0	natual
 corn-based	3	0	CORN-BASED
-azcar	3	0	AZCAR
-chadon beni	3	0	Chadon Beni
-defoamer	3	0	defoamer
 robust taste	3	0	ROBUST TASTE
-boba pearl	3	0	BOBA PEARLS
-turmacin	3	0	TurmacinⓇ
 tact	3	0	tact
 fully cooked chunked	3	0	fully cooked chunked
 applewood	3	0	Applewood
-cinnamomum burmannii	3	0	Cinnamomum burmannii
-liquid preservative	3	0	liquid preservative
-tri-color veggie straw	3	0	TRI-COLOR VEGGIE STRAWS
 nongmo corn twist	3	0	Non-GMO Corn Twists
 hot cajun stick	3	0	Hot cajun sticks
-reese piece minis	3	0	REESE'S PIECES Minis
 acid ester	3	0	acids esters
-buffalo crouton crumble	3	0	buffalo crouton crumbles
 paroma style	3	0	Paroma Style
-fd&c no 5	3	0	Fd&C No. 5
-stuffing mixture	3	0	Stuffing Mixture
-christmas gummi bear	3	0	Christmas Gummi Bears
 eumulsifier	3	1	Eumulsifier
-kashi pilaf	3	0	Kashi Pilaf
-pink food color	3	0	pink food color
 colord	3	1	colord
-ribo avin	3	0	ribo avin
 24 mg	3	0	24 mg
-orange flavedo zest	3	0	Orange Flavedo Zest
 white sub	3	0	White Sub
-propyleneglycol monoester	3	0	PROPYLENEGLYCOL MONOESTERS
-lemon drop	3	0	Lemon Drop
 sequin	3	0	SEQUINS
 purified red clay	3	0	purified red clay
 splce	3	0	Splces
 pillow	3	0	pillows
 caramel enrobing	3	0	caramel enrobing
-lemon flavedo zest	3	0	Lemon Flavedo Zest
-sodium curate	3	0	sodium curates
 ground chili mixture	3	0	ground chilis mixture
 vine-ripened	3	0	vine-ripened
-yumberry	3	0	YUMBERRY
 musa paradisiaca abb	3	0	musa paradisiaca abb
 dough ingredient	3	0	Dough ingredients
 alcali	3	0	alcali
-nonnutritive sweetner	3	0	nonnutritive sweetner
 french garden blend	3	0	french garden blend
-moonshine	3	0	moonshine
 green split	3	0	green split
-threadfin	3	0	threadfin
 taramind	3	0	taraminds
-apocartenol	3	0	apocartenol
 all commodity brand	3	0	all commodity brands
 un-graded	3	0	un-graded
 non blended	3	0	non blended
-pico del gallo	3	0	pico del gallo
 cayene	3	0	cayene
-nova lox	3	0	nova lox
 other natural ingredient	3	0	other natural ingredients
-artificial green food color	3	0	artificial green food color
-organic maple powder	3	1	organic maple powder
 milkat	3	0	Milkat
 emulcifier	3	0	emulcifier
 uht pasteurized qimiq classic original	3	0	uht pasteurized qimiq classic original
-artificial green color	3	0	artificial green color
 garlic granular	3	0	garlic granular
-artificial red food color	3	0	artificial red food color
 functional blend	3	0	functional blend
 colorant artificial	3	0	colorants artificial
 filling ingredient	3	0	filling ingredients
-sweetness enhancer	3	0	sweetness enhancer
 bifdus	3	1	bifdus
 hydrolitic	3	0	hydrolitic
-stuffed shell	3	0	Stuffed shells
-fall gummi bear	3	0	Fall gummi bears
 cloud arabic	3	0	cloud arabic
-cannoli shell	3	0	cannoli shell
 second section	3	0	second sections
 organic durum	3	0	organic durum
 caramel flavored cup	3	0	caramel flavored cups
 molassa	3	0	molassas
-candurin	3	0	candurin
-natural mold inhibator	3	0	natural mold inhibator
-red peperoncini	3	0	red peperoncini
 anemulsifier	3	0	anemulsifier
 bred-mate	3	0	bred-mate
-kaffir lime leave powder	3	0	kaffir lime leave powder
 citra fresh	3	0	citra fresh
-tomini	3	0	Tomini
 orgain organic green blend	3	0	orgain organic greens blend
 alkili	3	0	alkili
 black heart	3	0	black heart
@@ -2408,194 +1529,111 @@ pulled style	3	0	pulled style
 buffering blend	3	0	buffering blend
 add color	3	0	adds color
 thorbate	3	0	thorbate
-ingredient breadstick	3	0	ingredients breadsticks
 calcium blend	3	0	calcium blend
-green serrano	3	0	green serrano
-raddichio	3	0	raddichio
 greenleaf	3	2	greenleaf
 wtrmln wtr proprietary supplement blend	3	0	wtrmln wtr proprietary supplement blend
 rightrice	3	0	Rightrice
 purple peruvian	3	0	purple peruvian
-stonebreaker	3	0	STONEBREAKER
 black current concentrate	3	0	BLACK CURRENT CONCENTRATE
 stabilize color	3	0	STABILIZES COLOR
-pink lemonade	3	0	PINK LEMONADE
-propylyene glycol monoester	3	0	PROPYLYENE GLYCOL MONOESTERS
-cornstach	3	0	CORNSTACH
 blue fleck	3	0	BLUE FLECKS
 orange fleck	3	0	ORANGE FLECKS
-dimethyl silicon	3	0	DIMETHYL SILICON
 fully cooked all natural	3	0	FULLY COOKED ALL NATURAL
 leucononstoc mesenteroide subsp cremoris	3	0	LEUCONONSTOC MESENTEROIDES SUBSP. CREMORIS
-penaeus aztecus	3	0	penaeus aztecus
 misted	3	0	misted
-beefless crumble	3	0	Beefless Crumbles
 donut fry	3	0	DONUT FRY
-leavening system	3	0	leavening system
 harvested	3	0	harvested
 strawberry flavored core	3	0	STRAWBERRY FLAVORED CORE
-pomodori di napoli	3	0	pomodori di Napoli
 strawberry tart blend	3	0	strawberry tart blend
 asian slaw blend	3	0	asian slaw blend
-brownie brittle piece	3	0	brownie brittle pieces
 vegatable color	3	0	vegatáble color
-crouton crumble	3	0	crouton crumble
 tasty thin	3	0	Tasty Thins
 babacu	3	0	babaçu
 watea	3	0	watea
 chickn	3	0	Chick'n
 pyure organic sweetener blend	3	0	Pyure Organic Sweetener Blend
 saberry	3	1	Saberry
-lepidium meyenii walp	3	0	Lepidium meyenii Walp
 weight is added ingredient cured	3	0	Weight Is Added Ingredients Cured
-ancient african grain	3	0	Ancient African Grain
-pickling brine	3	0	Pickling Brine
 71 mg/100g	3	0	71 Mg/100G
 cold processed micro	3	0	Cold Processed Micro
 regrained blend	3	0	Regrained Blend
 right after that	3	0	Right After That
 awesome ground	3	0	Awesome Grounds
-mononitrite	3	0	Mononitrite
-quassia	3	0	Quassia
-fd&c blue 11	3	0	FD&C Blue No. 11
-aquamin mg	3	0	AquaminⓇ Mg
-blue majik	3	0	Blue Majik
-yellow croaker	3	0	yellow croaker
-hpc	3	0	hpc
 natural oxidation inhibitor	3	0	natural oxidation inhibitor
 organic 21 grain	3	0	ORGANIC 21 GRAIN
 snowflake	3	0	snowflake
-butterfinger piece	3	0	butterfinger pieces
-breaded eggplant cutlet	3	0	breaded eggplant cutlets
-bule 1	3	0	bule #1
 non allergenic	3	0	non allergenic
 heavy whip	3	0	heavy whip
 not in passover	3	0	not in passover
 b-9	3	0	b-9
 hot churrito	3	0	hot churritos
-propylence glycol mono	3	0	propylence glycol mono
 not used for passover	3	0	not used for passover
-dragonfruit powder	3	0	dragonfruit powder
-lilikoi puree	3	0	lilikoi puree
 expeller press	3	0	expeller press
 5mg/fl oz	3	0	5mg/fl oz
-round scad	3	0	Round scad
-butterscotch morsel	3	0	butterscotch morsels
-fernaldia pandurata	3	0	fernaldia pandurata
 vitare heart-healthy antioxidant blend	3	0	vitares heart-healthy antioxidant blend
-pencillium roqueforti	3	0	pencillium roqueforti
-saskatoon berry powder	3	0	saskatoon berry powder
 aronia berry fragment	3	0	aronia berry fragments
 koia proprietary blend	3	0	koia proprietary blend
-jawbreaker	3	0	jawbreakers
-garlic powder1	3	0	garlic powder1
-coco amino	3	0	Coco aminos
 marshallow	3	0	Marshallow
-dried camucamu	3	0	dried camucamu
 distiled	3	0	distiled
-staranise powder	3	0	staranise powder
 battering	3	0	battering
-beyond meat	3	0	beyond meat
 represent organic ingredient	3	0	represents organic ingredient
-oil for frying	3	0	oil for frying
-rainbow colored confetti	3	0	rainbow colored confetti
 prebiotic concentrate	3	0	Prebiotic Concentrate
 social	3	0	social
 color enhanced through feed	3	0	color enhanced through feed
 vegan creme	3	0	vegan creme
-vegan crumble	3	0	vegan crumbles
-jarabe de maz	3	0	JARABE DE MAZ
 maple mini flake	3	0	maple mini flakes
-hawthorne	3	0	hawthorne
 grade a guernsey	3	0	grade A Guernsey
 sapergillus oryzae	3	0	sapergillus oryzae
 niaicn	3	0	NIAICN
-marrionberry	3	0	MARRIONBERRIES
 why	3	0	WHY
 pasteurized organic sheep	3	0	Pasteurized Organic Sheep
 confect	3	0	CONFECT
-double-acting	3	0	DOUBLE-ACTING
-mono-and diglycerde	3	0	MONO-AND DIGLYCERDES
 sweet birch	3	0	SWEET BIRCH
 natural grain	3	0	NATURAL GRAIN
 organic 7 grain	3	0	ORGANIC 7 GRAIN
-gaeta	3	0	GAETA
-tapiocadextrin	3	0	TAPIOCADEXTRIN
 us cert	3	0	US CERT
 generic	3	0	GENERIC
-nougat creme	3	0	NOUGAT CREME
 natural grill	3	0	NATURAL GRILL
 helping protect the environment	3	0	helping protect the environment
 blueberry ribbon	3	0	blueberry ribbon
-san marzano puree	3	0	san marzano puree
 farm family	3	0	farm families
 akali	3	0	akali
 all oil are nongmo	3	0	all oils are non-gmo
 deboned	3	0	Deboned
-brown sugar1	3	0	BROWN SUGAR1
 organic gingko	3	0	ORGANIC GINGKO
 vegetable ingredient may vary	3	1	VEGETABLE INGREDIENTS MAY VARY
-food color gel	3	0	FOOD COLOR GEL
 requirement for glutenfree food	3	0	REQUIREMENTS FOR GLUTEN-FREE FOODS
-fd&c red 140	3	0	FD&C RED 140
 preserva- tive	3	0	PRESERVA- TIVES
 same as listing above	3	0	SAME AS LISTING ABOVE
-plantains1	3	0	PLANTAINS1
-bb brine	3	0	BB BRINE
-precooked yellow corn meal enriched	3	0	PRECOOKED YELLOW CORN MEAL ENRICHED
 colarabbi	3	0	COLARABBI
 donut covering	3	0	DONUT COVERING
-sodium pyrophossphate	3	0	SODIUM PYROPHOSSPHATE
-milkderivative	3	0	MilkDerivative
 ingredient information not available	3	0	Ingredient information not available
-jagua blue	3	0	JAGUA BLUE
 cherrypowder	3	0	cherrypowder
-dough conditoner	3	0	Dough Conditoner
-cornstartch	3	0	CORNSTARTCH
 potatue	3	0	POTATUES
-e faecium	3	0	E. FAECIUM
 natural alavor	3	0	NATURAL ALAVOR
 liquid gel red color	3	0	LIQUID GEL RED COLOR
 mlkfat	3	0	MLKFAT
-dried hawthorn berry	3	0	DRIED HAWTHORN BERRY+
-artificial favoring	3	0	ARTIFICIAL FAVORING
-organic saccharose	3	0	ORGANIC SACCHAROSE
 corn separator	3	0	CORN SEPARATOR
 processed in the usa	3	0	PROCESSED IN THE USA
 cyto technology	3	0	CYTO+ TECHNOLOGY
 citrus pulp sac	3	0	CITRUS PULP SACS
 kawakawa	3	0	Kawakawa
-green color gel	3	0	GREEN COLOR GEL
 vegan mozzrella flavored shred	3	0	VEGAN MOZZ'RELLA FLAVORED SHRED
-r oligosporus	3	0	R. OLIGOSPORUS
 green chili concentrate	3	0	GREEN CHILE CONCENTRATE
-citrial	3	0	CITRIAL
 natural apricot color	3	0	NATURAL APRICOT COLOR
 salad mixed green	3	0	SALAD MIXED GREENS
 to extend quality	3	0	TO EXTEND QUALITY
 40mg per serving	3	0	40MG PER SERVING
 grape tart blend	3	0	GRAPE TART BLEND
-organic agavin	3	0	ORGANIC AGAVIN
-heliotropine crystal	3	0	HELIOTROPINE CRYSTALS
-black beans1	3	0	BLACK BEANS1
 presrevative	3	0	PRESREVATIVE
 organic red vegetable blend	3	0	ORGANIC RED VEGETABLE BLEND
 creme blend	3	0	CREME BLEND
 natural vitare antioxidant	3	0	NATURAL VITARES ANTIOXIDANTS
-unrefined dehydrated sugarcane	3	0	UNREFINED DEHYDRATED SUGARCANE
-dough emulsifier	3	0	DOUGH EMULSIFIER
 cardava	3	0	CARDAVA
 sulate	3	0	SULATES
-benzodihydropyrone fcc	3	0	BENZODIHYDROPYRONE FCC
-neckbone	3	0	Neckbones
-sour patch kid soft	3	0	SOUR PATCH KIDS SOFT
-furneric acid	3	0	FURNERIC ACID
-organic plukenetia volubilis	3	0	ORGANIC PLUKENETIA VOLUBILIS
 kuli kuli proprietary blend	3	0	KULI KULI PROPRIETARY BLEND
 impossible burger made from plant	3	0	IMPOSSIBLE BURGER MADE FROM PLANTS
 vegy	3	0	VEGIES
-garlic knot	3	0	GARLIC KNOT
-tutti fruitti	3	0	TUTTI FRUITTI
 this product has not been exposed to	3	0	THIS PRODUCT HAS NOT BEEN EXPOSED TO
 commingled	3	0	COMMINGLED
 any other	3	0	ANY OTHER
@@ -2605,8 +1643,6 @@ over fair trade certified ingredient	3	0	OVER FAIR TRADE CERTIFIED INGREDIENTS
 nonirradiated	3	0	NONIRRADIATED
 we partner	3	0	WE PARTNER
 wildlife-friendly	3	0	WILDLIFE-FRIENDLY
-sodium pyrophasphate	3	0	SODIUM PYROPHASPHATES
-humectant powder	3	0	HUMECTANT POWDER
 caramel filled mini confection cup	3	0	CARAMEL FILLED MINI CONFECTION CUPS
 green confectionary	3	0	GREEN CONFECTIONARY
 red icing tube	3	0	RED ICING TUBES
@@ -2616,74 +1652,50 @@ organic energy blend	3	0	ORGANIC ENERGY BLEND
 organic amia	3	0	ORGANIC AMIA
 pre-washed	3	0	PRE-WASHED
 ant-caking blend	3	0	ANT-CAKING BLEND
-sucrazit	3	0	SUCRAZIT
 according to the fda	3	0	ACCORDING TO THE FDA
-chymax	3	0	CHYMAX
 golden honeycombed centre	3	0	golden honeycombed centre
 cadbury treatsize fudge fudge covered	3	0	Cadbury Treatsize Fudge Fudge covered
-organic pitaya puree	3	0	ORGANIC PITAYA PUREE
 summer squash/zucchini	3	0	SUMMER SQUASH/ZUCCHINI
 yps	3	0	YPS
 cial bu er avor	3	0	?CIAL BU"ER ?AVOR
-edible gold glitter	3	0	EDIBLE GOLD GLITTER
-white couverture	3	0	WHITE COUVERTURE
 endoactive	3	0	ENDOACTIVES+
 full spectrum colloidal encapsulated hemp complex	3	0	FULL SPECTRUM COLLOIDAL ENCAPSULATED HEMP COMPLEX
 bitter love herbal blend	3	0	BITTER LOVE HERBAL BLEND
 emulsiaer	3	0	EMULSIAER
 natural sugarcane sweetener	3	0	NATURAL SUGARCANE SWEETENER
-sugarcane derived reb-m	3	0	SUGARCANE DERIVED REB-M
 garden blend	3	0	GARDEN BLEND
-proplyene glycol mono ester	3	0	PROPLYENE GLYCOL MONO ESTERS
-from panaferd	3	0	FROM PANAFERD
 edible eye	3	0	EDIBLE EYES
 hydration matrix	3	0	HYDRATION MATRIX
 citrafuze	3	0	CITRAFUZE
 standardized for naringin	3	0	STANDARDIZED FOR NARINGIN
 7-trihydroxy-4h-chromen-4-one	3	0	7-TRIHYDROXY-4H-CHROMEN-4-ONE
-annat tocolor	3	0	ANNAT TOCOLOR
 christmas quin	3	0	CHRISTMAS QUINS
 organic fruit and vegetable powder blend	3	0	ORGANIC FRUITS AND VEGETABLES POWDER BLEND
 france	2	0	France
 nature identical	2	0	nature identical
 dry place	2	0	dry place
 es	2	0	ES
-hyaluronic acid	2	1	Hyaluronic Acid
 papa	2	0	Papas
-acrylate copolymer	2	0	acrylates copolymer
 bold	2	0	bold
 con	2	0	con
 vegetable in varying proportion	2	0	Vegetables in Varying Proportions
-magnesium malate	2	0	Magnesium Malate
 romania	2	0	romania
 heat	2	0	heat
 gasifier	2	0	gasifier
 emulgent	2	0	emulgents
-e340ii	2	0	E340ii
-dextro	2	0	dextro
 be	2	1	be
-aspartic acid	2	0	Aspartic Acid
 reg	2	0	reg
 bark	2	0	bark
 produced	2	0	PRODUCED
 natura	2	1	natura
-citrus bioflavonoid	2	1	Citrus Bioflavonoids
 new zealand	2	0	new zealand
 cont	2	0	cont
 baking agent	2	0	baking agents
 gelling	2	0	gelling
-euterpe oleracea	2	0	euterpe oleracea
-bright blue fcf	2	0	bright blue fcf
-flavorant	2	0	flavourants
 greatest first	2	0	GREATEST FIRST
 finished product	2	0	finished product
 as permitted food conditioner	2	0	as permitted food conditioner
-honeycomb piece	2	0	honeycomb pieces
-punica granatum	2	0	Punica granatum
-colostrum	2	0	Colostrum
 binding agent	2	0	Binding Agent
-ocimum sanctum	2	0	Ocimum sanctum
-corn groat	2	0	corn groats
 pot	2	0	pot
 eucalyptus globulus	2	0	Eucalyptus globulus
 drained	2	0	drained
@@ -2691,46 +1703,32 @@ drained	2	0	drained
 smooth	2	0	smooth
 ed	2	0	ed
 antioxidant 319	2	0	antioxidant 319
-gaba	2	0	GABA
-millk	2	1	millk
 100ml	2	0	100ml
 saccharide	2	0	saccharide
 carot	2	0	Carots
 10mg	2	0	10mg
-raspberry ketone	2	0	Raspberry Ketones
 gardenia	2	1	Gardenia
-yarrow	2	0	yarrow
-aspalathus linearis	2	0	aspalathus linearis
 cooking	2	0	cooking
 fao 27	2	0	FAO 27
 decorated	2	0	decorated
 50g of fruit per	2	0	50g OF FRUIT PER
 pam	2	0	pam
-cloudifier	2	0	Cloudifier
-soup powder	2	0	Soup powder
 wat	2	0	Wat$
-tocotrienol	2	0	tocotrienols
-sarsaparilla root	2	0	Sarsaparilla Root
 whe	2	0	whe
 solely by mechanical mean	2	0	solely by mechanical means
 waler	2	0	waler
 pakistan	2	0	pakistan
 non-organic	2	0	Non-organic
 freeze-dried	2	0	freeze-dried
-phyllanthus niruri	2	0	Phyllanthus niruri
 fruit in varying proportion	2	0	fruits in varying proportions
 preservation	2	0	preservation
 citra	2	0	citra
 oregan	2	0	Oregan
 partly	2	0	partly
 antioxidanti	2	0	antioxidanți
-milo	2	0	MILO
-vaccinium myrtillus	2	0	Vaccinium myrtillus
 caramel 150d	2	0	caramel 150d
 44 mg/kg	2	0	44 mg/kg
 ant-caking agent	2	0	Ant-Caking Agents
-camine	2	0	camine
-physalis	2	0	Physalis
 garli	2	0	garli
 korea	2	0	KOREA
 however	2	0	However
@@ -2739,38 +1737,26 @@ hook	2	0	hooks
 contan	2	0	Contans
 may be omitted	2	0	May be omitted
 candied	2	0	Candied
-5-htp	2	0	5-HTP
-roasted gram	2	0	roasted gram
 natural flayor	2	0	natural flayor
 orion	2	0	orion
-frozen dessert	2	0	frozen dessert
 bagel blend	2	0	Bagel Blend
-mastic	2	0	mastic
-panthothenic acid	2	0	Panthothenic Acid
 ribo	2	0	Ribo
 tap	2	0	tap
 ash	2	0	ashes
 oak	2	0	oak
-persipan	2	0	PERSIPAN
 acid from fermentation	2	0	ACIDS FROM FERMENTATION
-siraitia grosvenorii	2	0	Siraitia grosvenorii
 ceylon	2	0	Ceylon
 emulsion	2	0	emulsions
 himalayan	2	0	Himalayan
 vanill	2	0	vanill
 fairtrade certified	2	1	Fairtrade certified
 new	2	0	news
-fatty acid glyceride	2	0	fatty acid glyceride
 orgain organic veggie blend	2	0	orgain organic veggie blend
 orgain organic fruit blend	2	0	orgain organic fruit blend
 scent	2	0	scent
-porphyra yezoensis	2	0	porphyra yezoensis
 natural ravor	2	0	Natural Ravors
 183mg	2	0	183MG
-saskatoon berry	2	0	saskatoon berry
 whipping agent	2	0	whipping agent
-naturally smoked	2	0	Naturally smoked
-strawberry compote	2	0	strawberry compote
 sourced from fairtrade producer	2	0	sourced from Fairtrade producers
 hardener	2	0	hardener
 birch	2	0	Birch
@@ -2781,74 +1767,48 @@ body	2	0	body
 organically	2	0	ORGANICALLY
 powdered vegetable	2	0	powdered vegetables
 artifical	2	0	artifical
-lollipop	2	0	lollipops
 its lacquer	2	0	its lacquers
 under	2	0	under
 shell piece	2	0	shell pieces
-blackstrap	2	0	blackstrap
-porridge	2	0	porridge
 pasteurized goat	2	0	pasteurized goat
 carlic	2	0	carlic
-vegetable straw	2	0	Vegetable straws
-grenetin	2	0	Grenetin
 red berry	2	0	Red Berries
-catnip	2	0	catnip
 sa t	2	0	Sa t
-ocimum gratissimum	2	0	Ocimum gratissimum
 for colo	2	0	for colo
 fair trade certifieda by fair trade usa	2	0	fair trade certifiedâ"¢ by fair trade usa
 calt	2	0	calt
-maltodexin	2	0	maltodexin
 proprietary	2	0	Proprietary
 tbh	2	0	tbh
-chio mastiha	2	0	chios mastiha
-mcc	2	0	mcc
-fulvic acid	2	0	Fulvic Acid
 enulsifier	2	0	Enulsifier
 dibasic	2	0	Dibasic
 by volume	2	0	by volume
 hatch	2	0	HATCH
-bakery improver	2	0	bakery improver
 canol	2	1	canol
 ingredient as sold	2	0	Ingredients as sold
-momo	2	0	Momo
 ether	2	0	Ethers
-lithothamnion spp	2	0	Lithothamnion Spp
 buter	2	0	Buter
 preserving agent	2	0	preserving agent
 saly	2	0	saly
 coated with	2	0	COATED WITH
-microcrystalline	2	0	microcrystalline
-panodan	2	0	panodan
 mitamin b1	2	0	MITAMIN B1
 side	2	0	side
 quar qum	2	0	quar qum
 weter	2	0	weter
-wild cherry bark	2	0	wild cherry bark
 edible ink	2	0	edible ink
 herbal blend	2	0	herbal blend
 royal	2	0	Royal
-broccoli sprout concentrate	2	0	Broccoli Sprout Concentrate
 wing	2	0	wings
-mullein leaf	2	0	Mullein leaf
 lauryl sulfate	2	0	lauryl sulfate
-miacin	2	0	MIACIN
 chinese	2	0	Chinese
-osmanthus	2	0	Osmanthus
 eucalyptus leaf	2	0	Eucalyptus Leaf
 susar	2	0	susar
-fruit punch	2	0	fruit punch
-chikoo	2	0	Chikoo
 greek	2	1	Greek
-zygochlamy patagonica	2	0	Zygochlamys patagonica
 sak	2	0	Sak
 pure life balanced dry blend	2	0	Pure Life Balanced Dry Blend
 propane-1	2	0	propane-1
-buffalo meat	2	0	Buffalo meat
 hone	2	0	Hone
 apple puree equivalent	2	0	apple puree equivalent
 fudge marble	2	0	fudge marble
-potato fry	2	0	potato fries
 nigar	2	0	nigar
 better	2	0	better
 emulifier	2	0	emulifiers
@@ -2857,123 +1817,74 @@ wood resin	2	0	WOOD RESIN
 denote organic ingredient	2	0	Denotes Organic Ingredients
 nono	2	0	nono
 kenya	2	0	Kenya
-gamma aminobutyric acid	2	0	Gamma Aminobutyric Acid
-sucrlose	2	0	sucrlose
 whet	2	0	whet
 calm	2	0	calm
 bc30	2	0	BC30
 pearl powder	2	0	Pearl Powder
-backhousia citriodora	2	0	Backhousia citriodora
 skin on	2	0	skin on
 related group	2	0	Related Group
-shatavari root	2	0	Shatavari root
-cascade hop	2	0	Cascade Hops
 file	2	0	file
 organo	2	0	organo
 basic	2	0	basic
-svetol	2	0	Svetol
 sun-dried	2	0	Sun-Dried
 bacon flavored crumble	2	0	bacon flavored crumbles
 mince	2	0	Mince
 iglyceride	2	0	iglycerides
-cynara scolymus	2	0	Cynara Scolymus
-morinda citrifolia	2	0	Morinda Citrifolia
 non-iodized	2	0	Non-iodized
-bicarb	2	0	Bicarb асла
-purified h2o	2	0	Purified H2O
-aji amarillo	2	1	Ají amarillo
 made in usa	2	0	MADE IN USA
-kuzu	2	0	kuzu
-cupuacu	2	0	CUPUAÇU
-blue1 lake	2	0	Blue1 Lake
-carbonic gas	2	0	carbonic gas
 stabilier	2	0	Stabilier
 dehydrate	2	0	dehydrates
-emulsified by mono	2	0	emulsified by mono
 watr	2	0	watr
-natamyon	2	0	natamyon
 organic wild cherry bark	2	0	Organic Wild Cherry Bark
 mix fruit puree	2	0	mix fruit puree
-disodium diphosphat	2	0	disodium diphosphat
-blue 1lake	2	0	blue 1lake
 vitmain b12	2	0	VITMAIN B12
 sulfy	2	0	sulfies
 acetate isobutyrate	2	0	ACETATE ISOBUTYRATE
-potato straw	2	0	Potato Straws
-sodium metabisulfide	2	0	sodium metabisulfide
 43mg per serving	2	0	43mg Per Serving
 salivary gland	2	0	SALIVARY GLANDS
-beancurd	2	0	Beancurd
 ph stabilizer	2	0	pH stabilizer
 strawberry mash	2	0	strawberry mash
 branflake	2	0	branflakes
-lagerstroemia speciosa	2	0	lagerstroemia speciosa
-organic brown flaxmeal	2	0	ORGANIC BROWN FLAXMEAL
 dough concentrate	2	0	dough concentrate
 bayleave	2	0	bayleaves
 anillin	2	0	anillin
-malpighia emarginata	2	0	Malpighia emarginata
-grosvenor momordica fruit	2	0	Grosvenor momordica fruit
 made in our factory	2	0	MADE IN OUR FACTORY
 corn pellet	2	0	corn pellet
-daten	2	0	daten
-sodium acid pyrophate	2	0	sodium acid pyrophate
 bart	2	0	Bart
 caesar	2	0	caesar
 ketone	2	0	ketones
 dehydrate vegetable	2	0	dehydrate vegetables
-yellow 6lake	2	0	yellow 6lake
 rosette	2	0	rosettes
 blend of cow	2	0	blend of cow's
 mid	2	0	mid
 microfiltered	2	0	microfiltered
-emzyme	2	0	EMZYME
 moka	2	0	Moka
-file powder	2	0	FILÉ POWDER
-d&c red 27 lake	2	0	d&c red 27 lake
 phytonutrient blend	2	0	phytonutrient blend
-alpinia galanga root	2	0	Alpinia Galanga Root
 cereal ingredient	2	0	Cereal ingredients
 upcycled ingredient	2	0	UPCYCLED INGREDIENT
-dough premix	2	0	dough premix
-choy sum	2	0	Choy Sum
 organic blue-berry puree	2	0	ORGANIC BLUE-BERRY PUREE
 onion/garlic powder	2	0	onion/garlic powder
 afa	2	0	AFA
-amchoor	2	0	AMCHOOR
 ork	2	0	ork
-ziziphus jujuba	2	0	Ziziphus jujuba
-panini	2	0	Panini
-red color no 40	2	0	RED COLORING NO.40
-dolomite	2	0	Dolomites
-bread softener	2	0	Bread Softener
 unprocessed	2	0	unprocessed
-sulfurous anhydride	2	0	sulfurous anhydride
-origanum	2	0	origanum
 pactin	2	0	pactin
 hydrangea	2	0	Hydrangea
-carragenaan	2	0	carragenaan
+l-cystenie	2	0	L-Cystenie
 higher	2	0	higher
 43mg	2	0	43mg
-calcium pro	2	0	calcium pro
-blue 40 lake	2	0	blue#40 lake
 asterisk required only when a cholesterol claim is made	2	0	asterisks required only when a cholesterol claim is made
 rain	2	0	rains
 fat reduced from	2	0	fat reduced from
 rainbow	2	0	rainbow
 roman	2	0	roman
 sweetex	2	0	sweetex
-food strach-modified	2	0	food strach-modified
-strawberry puree1	2	0	strawberry puree1
 if apparent	2	0	if apparent
 add a trivial amount of fat per serving	2	1	adds a trivial amount of fat per serving
 rion	2	0	RION
-organic sour creme powder	2	0	ORGANIC SOUR CREME POWDER
 mesona procumben hemsl	2	0	mesona procumbens hemsl
 hiacin	2	0	hiacin
 sour agent	2	0	sour agent
 tapica	2	0	tapica
-kluyveromyce marxianus	2	0	Kluyveromyces marxianus
 cumn	2	0	cumn
 tenderloin included	2	0	tenderloins included
 gream	2	0	gream
@@ -2982,87 +1893,50 @@ ouinoa	2	2	OUINOA
 low-moisture	2	0	LOW-MOISTURE
 corni	2	0	corni
 pb	2	0	pb
-atp	2	0	ATP
-sodium sitrate	2	0	sodium sitrate
 digestive blend	2	0	Digestive Blend
 ten grain blend	2	0	TEN GRAIN BLEND
 containe	2	0	containe
-natural mold nhibitor	2	0	natural mold nhibitor
 betta berry antioxidant blend	2	0	Betta Berries Antioxidant Blend
-lycium barbarum l	2	0	Lycium barbarum L
-sodium metabisuphite	2	0	sodium metabisuphite
 money	2	0	MONEY
-forest fruit piece	2	0	forest fruit pieces
-gpc	2	0	GPC
 walter	2	0	Walter
-food grade emulsifier	2	0	food grade emulsifier
 niacim	2	0	niacim
-cutlassfish	2	0	cutlassfish
 caramel bite	2	0	caramel bites
-fd&c no red	2	0	fd&c no. red
 m ilk	2	0	M ilk
 quin	2	0	Quin
-non-nutritive sweetner	2	0	non-nutritive sweetner
 polythylene glycol	2	0	polythylene glycol
-mate leaf	2	0	mate leaves
 dehyrated red	2	0	dehyrated red
 dfg 2000	2	0	DFG 2000
-pediococcus acidilactici	2	0	PEDIOCOCCUS ACIDILACTICI
 kary dry roux	2	0	Kary's Dry Roux
-sorbic add	2	0	sorbic add
 orris root	2	0	Orris Root
 kani stick	2	0	kani stick
 browned in canola	2	0	BROWNED IN CANOLA
 vite	2	0	VitE
-rebaudiana	2	0	rebaudiana
 kazakhstan	2	0	kazakhstan
-pre-cooked white corn meal enriched	2	0	PRE-COOKED WHITE CORN MEAL ENRICHED
 industrial	2	0	industrial
-sheathed woodtuft	2	0	SHEATHED WOODTUFT
-mono-and digyceride	2	0	mono-and digycerides
 musashi shred	2	0	Musashi Shred
 preforpro	2	0	PreforPro
 seasonal vegetable	2	0	Seasonal Vegetables
-moruga scorpion	2	0	Moruga Scorpion
-ollucus	2	0	Ollucus
 steam distillation	2	0	steam distillation
 hand selected fruit	2	0	hand selected fruits
 brassica oleracea l var acephala	2	0	Brassica oleracea L. var. acephala
-creme brulee	2	0	Crème Brûlée
 ultra heat treated	2	0	ultra heat treated
-cyperus esculentus	2	0	Cyperus Esculentus
 ph adjusting agent	2	0	pH adjusting agent
-amberjack	2	0	Amberjack
 garlic including dehydrated	2	0	GARLIC INCLUDING DEHYDRATED
 food color agent	2	0	Food Coloring Agent
 fermenting agent	2	0	Fermenting Agent
-snickerdoodle piece	2	0	Snickerdoodle Piece
 df	2	0	Df
-dalem	2	0	Dalem
-other additive	2	0	other additives
 part-skim	2	0	PART-SKIM
 separator	2	0	separator
 shella	2	0	shellas
-smoke liquid	2	0	smoke liquid
-fior di latte	2	0	fior di latte
 oblate powder	2	0	oblate powder
-corn carbohydrate	2	0	corn carbohydrates
-a bisporus	2	0	A. bisporus
 cajun hot stick	2	0	Cajun Hot Sticks
-vitus vinifera	2	0	Vitus Vinifera
 pequin	2	0	pequin
 tropical fruit blend	2	0	Tropical Fruit Blend
 kerda	2	0	Kerda
-myzithra	2	0	Myzithra
-red colorant	2	0	red colourant
 sheet	2	0	Sheet
-opuntia	2	0	Opuntia
-veloute	2	2	veloutés
 17 mg	2	0	17 mg
 product of philippine	2	0	PRODUCT OF PHILIPPINES
-aronia berry powder	2	0	aronia berry powder
 fat on dry matter	2	0	fat on dry matter
-conger	2	0	congers
 to retard rancidity	2	0	to retard rancidity
 six river brewery raspberry lambic	2	0	six rivers brewery raspberry lambic
 preservaty	2	0	preservaties
@@ -3072,18 +1946,10 @@ colon	2	0	colon
 nib	2	0	Nibs
 as conservative	2	0	as conservative
 estabilizer	2	0	estabilizers
-blue shropshire	2	0	Blue Shropshire
-meat loaf	2	0	MEAT LOAF
 antioxidant 224	2	0	ANTIOXIDANT 224
 orchard fruit	2	0	Orchard Fruits
 shirmp	2	0	Shirmp
-blur 1	2	0	blur #1
-oil emulsifier	2	0	oil emulsifier
-rennel	2	0	rennel
 olysorbate 60	2	0	olysorbate 60
-medjool	2	0	medjool
-art flav	2	0	art. flav
-polisorbate 60	2	0	polisorbate 60
 shape	2	0	shapes
 amond	2	0	amonds
 strawberry flavored ribbon	2	0	strawberry flavored ribbon
@@ -3092,118 +1958,66 @@ cloud	2	0	cloud
 leopold bro	2	0	leopold bros
 organic horchata blend	2	0	organic horchata blend
 element	2	0	elements
-sodium dilicoaluminate	2	0	sodium dilicoaluminate
 36 mg per	2	0	36 mg per
 sourdough sponge	2	0	sourdough sponge
 blue e 1 lake	2	0	blue e#1 lake
 kale popper special blend	2	0	Kale poppers special blend
 color from concentrate	2	0	colors from concentrate
 to maintin freshness	2	0	to maintin freshness
-fd&c 1	2	0	fd&c #1
-sprouted ancient grain	2	0	sprouted ancient grains
-blue fcf	2	0	blue fcf
-multigrain straw	2	0	multigrain straws
-blue fd&c no 1	2	0	Blue FDC No.1
-cottonseed canola	2	0	cottonseed canola
 as manufacturing aid	2	0	as manufacturing aid
-vanillian	2	0	vanillian
 herbal infusion of	2	0	Herbal Infusion of
-hot smoked from hickory	2	5	HOT SMOKED FROM HICKORY
-boldo leaf	2	0	BOLDO LEAF
-iron nutrient	2	0	IRON NUTRIENT
 cereal shell	2	0	CEREAL SHELL
 specially ground corn treated	2	0	SPECIALLY GROUND CORN TREATED
 grindox 204	2	0	GRINDOX #204
-sodium steoryl lactilate	2	0	SODIUM STEORYL LACTILATE
-beefsteak leaf	2	0	BEEFSTEAK LEAVES
-exzyme	2	0	EXZYME
 yellow corn mass	2	0	YELLOW CORN MASS
 organic guayusa concentrate	2	0	ORGANIC GUAYUSA CONCENTRATE
-bragg amino	2	5	BRAGG AMINOS
-organic evaporated cane	2	0	ORGANIC EVAPORATED CANE
-uva ursi	2	0	uva ursi
-lactic acid monoester	2	0	LACTIC ACID MONOESTERS
 fruit gel	2	0	fruit gels
-organic kaniwa	2	0	organic kaniwa
 igob131	2	0	igob131
-irvingia gabonensis	2	0	irvingia gabonensis
 gallate	2	0	gallate
 crean	2	1	crean
 rapidfire boost	2	0	rapidfire boost
-horsetail leaf	2	0	horsetail leaf
 ped 40	2	0	ped 40
 add a trivial amount of total	2	0	adds a trivial amount of total
 clear gel	2	0	Clear Gel
 to fry	2	0	To Fry
 patato	2	0	patato
-pacific saury	2	0	Pacific Saury
 glucan	2	0	glucans >
 cheddar type vegan shred	2	0	cheddar type vegan shreds
-fd&c red no	2	0	fd&c red no
-chili molido	2	0	CHILE MOLIDO
 at time of manufacture	2	0	At time of manufacture
 l mesenteroide ssp	2	0	L. Mesenteroides SSP
 mollass	2	0	mollasses
 inhibitor	2	0	INHIBITOR
 product of india	2	0	Product of India
 canola on	2	0	canola on
-njacin	2	0	njacin
 lcasei	2	0	LCASEI
-cargeenan	2	0	cargeenan
 red dutched	2	0	red dutched
 dark dutched	2	0	dark dutched
 pico	2	0	Picos
-ammatto	2	0	ammatto
 vingar	2	0	vingar
 nothing added	2	0	nothing added
-ahiflower	2	0	Ahiflower
 bird	2	0	bird
-shichimi togarashi	2	0	Shichimi Togarashi
 from milki	2	0	from milki
-indian sarsaparilla root	2	0	Indian sarsaparilla root
 split breast	2	0	split breast
 preservitive	2	0	Preservitives
 onton	2	0	onton
 carrot flavored piece	2	0	Carrot Flavored Pieces
-laffy taffy	2	0	LAFFY TAFFY
-turmipure gold	2	0	TurmiPure Gold
 when	2	0	WHEN
-tortilla premix	2	0	TORTILLA PREMIX
-leccino	2	0	Leccino
 9 grain blend	2	0	9 grain blend
 processed with alkalil	2	0	Processed With Alkalil
 strawberry bon bon	2	0	Strawberry Bon Bons
 than of fruit puree	2	0	than of fruit purees
-red wheatberry	2	0	red wheatberries
-coleseed	2	0	coleseed
-blueberry scone	2	0	Blueberry scones
-dutch coco	2	0	dutch coco
-amontillado medium	2	0	amontillado medium
 saki	2	0	saki
-dissostichus eleginoide	2	0	dissostichus eleginoides
-hippoglossus stenolepsis	2	0	hippoglossus stenolepsis
 100ppm	2	0	100ppm
-cooked whole pinto	2	0	Cooked whole pinto
-ins 503iii	2	0	ins 503iii
 food grade natural resin	2	0	Food grade natural resin
 ipon	2	0	IPON
 organic sesbania	2	0	Organic Sesbania
-whelk	2	0	Whelk
-bluerunner	2	0	Bluerunners
 unicorn filefish	2	0	Unicorn Filefish
-ground chili piquin	2	0	Ground Chile Piquin
 certified fairtrade ingredient	2	0	Certified Fairtrade Ingredients
-adlay powder	2	0	Adlay Powder
 dark confectionary	2	0	Dark Confectionary
 gb/us	2	0	Gb/Us
-double acting	2	0	Double Acting
 fire-roasted	2	0	Fire-Roasted
-maple powder	2	0	Maple Powder
-mlk derivative	2	0	Mlk Derivative
 black cherry ribbon	2	0	Black Cherry Ribbon
 spumoni fruit	2	0	Spumoni Fruit
-california chardonnay	2	0	California Chardonnay
-pennini rigati	2	0	Pennini Rigati
 meatless chickn	2	0	Meatless Chickn
 select farmland black angus	2	0	Select Farmland Black Angus
 bridgepeak sprouted grain blend	2	0	Bridgepeak Sprouted Grain Blend
@@ -3214,35 +2028,19 @@ as a presevative	2	0	As A Presevative
 open triangle	2	0	Open Triangles
 cancla	2	0	Cancla
 incl hickory	2	0	Incl. Hickory
-lemon flavored emulsion	2	0	Lemon Flavored Emulsion
-orange flavored emulsion	2	0	Orange Flavored Emulsion
-natural mold inhinitor	2	0	Natural Mold Inhinitor
-phyllanthus niruri l	2	0	Phyllanthus niruri L
-p freudenreichii	2	2	P. freudenreichii
 mini caramel cup	2	0	MINI CARAMEL CUPS
 raspberry cup	2	0	RASPBERRY CUPS
 milko	2	0	MILKO
-perilla frutescen	2	0	PERILLA FRUTESCENS
 stone-ground whole yellow	2	0	Stone-ground whole yellow
-smallanthus sonchifolius	2	0	smallanthus sonchifolius
-yellow fd&c 5	2	0	yellow F.D&C 5
-ethyl vanilin	2	0	ethyl vanilin
-natural flavor1	2	0	NATURAL FLAVOR1
 natural aromatic	2	0	natural aromatics
 jube	2	0	jube
-labne	2	0	labne
-azuki	2	0	Azuki
-burghul	2	0	Burghul
 gazing agent	2	0	Gazing Agents
 palmnut pulp	2	0	Palmnut pulp
-momordica grosvenori	2	0	momordica grosvenori
 japanese shad	2	0	japanese shad
 peotin	2	0	peotin
 gran luchito	2	0	gran luchito
-vanilllin	2	0	vanilllin
 tune	2	0	Tune
 within the announced health limit	2	0	within the announced health limits
-calamata	2	0	calamata
 spicy cactus	2	0	spicy cactus
 stewed	2	0	stewed
 quino	2	0	quinos
@@ -3254,8 +2052,6 @@ rabbit	2	0	rabbit
 maxim mocha gold mild	2	0	maxim mocha gold mild
 columbia	2	0	columbia
 less of rectin	2	0	less of rectin
-organic moroheiya	2	0	organic moroheiya
-tart shell	2	0	Tart Shell
 hard shell	2	0	hard shell
 elmulsifier	2	0	elmulsifier
 violet-beetroot	2	0	violet-beetroot
@@ -3274,60 +2070,35 @@ less than of fruit puree	2	0	less than of fruit purees
 to retard oxidation	2	0	to retard oxidation
 pulm puree	2	1	pulm puree
 enrchd	2	0	enrchd
-sodm almnm phsphte	2	0	sodm almnm phsphte
-almnm slphte	2	0	almnm slphte
-propyln glycl mono	2	0	propyln glycl mono
 diestr of fat acd	2	0	diestrs of fat acds
-sodm styl lctylte	2	0	sodm styl lctylte
-alpha tocophrl	2	0	alpha tocophrls
-ptssm srbte	2	0	ptssm srbte
 stabitizer	2	0	stabitizers
 broat	2	0	broats
 red colored morsel	2	0	red colored morsels
-fd&c yellow 1 lake	2	0	fd&c yellow #1 lake
-fd&c blue 5	2	0	fd&c blue#5
 see code on lid	2	0	see code on lid
 komi powder	2	0	komi powder
 degermed yellow	2	0	degermed yellow
 acidfier	2	0	acidfier
 apl fllng	2	0	apl fllng
 apl	2	0	apls
-mdifd fd strch	2	0	mdifd fd strch
 brwn sga	2	0	brwn sga
-sodm alminm phsphate	2	0	sodm alminm phsphate
 slphte	2	0	slphte
 dstr of fat acd	2	0	dstrs of fat acds
 cinnmn	2	0	cinnmn
 thiamn mononitrte	2	0	thiamn mononitrte
-sybn ol	2	0	sybn ol
 og mesquite	2	0	og mesquite
-sahlab	2	0	sahlab
-propylene monester	2	0	propylene monesters
 lime jc concentrate	2	0	lime jc concentrate
-dried epp powder	2	0	dried epp powder
-light red kidney	2	0	light red kidney
-mcp	2	0	mcp
 processed jack	2	0	processed jack
 sunrype energy blend	2	0	sunrype energy blend
 tumbled	2	0	tumbled
 pasteurized process american	2	0	pasteurized process american
 sprinkle contain	2	0	sprinkles contain
 redchile powder	2	0	redchile powder
-shelf-life extender	2	0	shelf-life extender
-l pseudomesenteroide	2	0	l. pseudomesenteroides
-cure accelerator	2	0	cure accelerator
 popover	2	0	Popover
 coverlux white	2	0	coverlux white
 pie crust top	2	0	pie crust top
 sushi ebi 3l	2	0	sushi ebi 3l
 color red	2	0	color red
-brushetta	2	0	brushetta
-small lima	2	0	small lima
 enhanced up to	2	0	enhanced up to
-yellow-kurkuma	2	0	yellow-kurkuma
-tabbouleh	2	1	tabbouleh
-citrc acd	2	0	citrc acd
-hydrated ancient grain	2	0	hydrated ancient grains
 waster	2	0	waster
 blueberry icing fruit	2	0	blueberry icing fruit
 san francisco sour easy	2	0	san francisco sour easy
@@ -3335,152 +2106,94 @@ softr alpaga	2	0	soft'r alpaga
 freeflow powder	2	0	freeflow powder
 1 count	2	0	1 count
 dijonnaise spread pouch	2	0	dijonnaise spread pouch
-betatene	2	0	betatene
 tortilla house blend	2	0	tortilla house blend
 premose	2	0	premose
 abf	2	0	abf
-yellow color no 4	2	0	yellow color no.4
 tomato powder extender	2	0	tomato powder extender
-shelf-life improver	2	0	shelf-life improver
 bacilus coagulan mtcc 5856	2	0	bacilus coagulans mtcc 5856
 mega munch	2	0	mega munch
 salty caramel cup	2	0	salty caramel cup
 dream	2	0	dream
 gilcol	2	0	gilcol
-non-alcoholic liquor	2	0	non-alcoholic liquor
 alaine	2	0	alaine
 poilisorbate 60	2	0	poilisorbate 60
 non-allergen derived	2	3	non-allergen derived
-keltrol	2	0	keltrol
-raw organic sugarcane	2	0	raw organic sugarcane
 to perserve freshness	2	0	to perserve freshness
 40 food color	2	0	#40 food color
 raspberry granulate	2	0	raspberry granulate
 mediterranean pinwheel	2	0	Mediterranean pinwheels
 nonfat yougurt powder	2	0	nonfat yougurt powder
 nine grain blend	2	1	nine grain blend
-malt diastatic	2	0	malt diastatic
 organic veganaise	2	0	organic veganaise
-acidity regulator sin 270	2	0	acidity regulator sin 270
-preservative sin 211	2	0	preservative sin 211
-manuka leaf	2	0	manuka leaf
 raspberry filled cup	2	0	raspberry filled cups
 raspberry/apricot	2	0	raspberry/apricot
 blue ridge mtn	2	0	blue ridge mtn
 virg	2	0	virg
-cactus pad	2	0	cactus pads
 sen cha blend	2	0	Sen cha blend
 potato slice preserved	2	0	Potato slices preserved
 dry garlic/onion	2	0	dry garlic/onion
 garlic/onion powder	2	0	garlic/onion powder
 handling aid	2	0	handling aid
-emmer triticum dicoccum	2	0	emmer - triticum dicoccum
-enxyme	2	0	enxymes
-mini reese piece	2	0	mini reese's pieces
 strawberry flavor compound	2	0	strawberry flavor compound
-zahtar	2	0	zahtar
 pomegranate fruit gel	2	0	pomegranate fruit gels
 for ph adjustment	2	0	for ph adjustment
 ozonated to insure premium quality	2	0	ozonated to insure premium quality
 veg stable	2	0	veg stable
 ovaret	2	0	ovaret
-cooked meatloaf made	2	0	Cooked meatloaf made
 pink paste color	2	0	pink paste color
 as pyrodoxine hcl	2	0	as pyrodoxine hcl
 mulato	2	0	mulato
 both made	2	0	both made
 enrichment packet	2	0	enrichment packet
 strawberry/banana revel	2	0	strawberry/banana revel
-aleurone	2	0	aleurone
-organic ancient grain	2	0	Organic ancient grains
 alma stabilizer	2	0	alma stabilizer
-carbonated maple sap	2	0	Carbonated maple sap
-sebaste alutus	2	0	sebastes alutus
-erythetol	2	0	erythetol
-praline ribbon	2	0	praline ribbon
 sodium bensoate preservative	2	0	sodium bensoate preservative
 abetate	2	0	abetate
 usp vegetable	2	0	usp vegetable
 cherry cup	2	0	cherry cups
 newman o	2	0	newman o's
-meatloaf blend	2	0	meatloaf blend
-dubliner	2	0	dubliner
 fajita vegetable blend	2	0	fajita vegetable blend
 fruitnourish	2	0	fruitnourish
-organic oatstraw	2	0	organic oatstraw
 bby green	2	0	bby green
 mixed cheeze powder	2	0	mixed cheeze powder
 mojo	2	0	mojo
-banaba leaf	2	0	Banaba leaves
-proplyene glycol monoester	2	0	proplyene glycol monoesters
-natural gelato stabilizer	2	0	natural gelato stabilizer
 dark coating compound	2	0	dark coating compound
 dark sweet	2	0	dark sweet
 marinated with	2	0	marinated with
 paltinis spring	2	0	Paltinis spring
 vatra dornei	2	0	vatra dornei
-concentrated meat	2	0	concentrated meat
-xyitol	2	0	Xyitol
 aqueous solution ot natural hickory smoke llavor	2	0	aqueous solution ot natural hickory smoke llavor
-fd&c yellow 3	2	0	fd&c yellow no. 3
-lotus rootlet	2	0	Lotus rootlets
-limeade	2	2	Limeade
 veg color	2	0	veg.color
 claw	2	0	claw
 thigh fritter	2	0	thigh fritters
 nutrient from natural whole food concentrate	2	0	nutrients from natural whole food concentrate
-lola rosa	2	0	lola rosa
 mello-creme	2	0	Mello-cremes
 black bite	2	0	black bites
-tentacle	2	0	tentacles
 super antioxidant blend	2	0	super antioxidant blend
-bromelian	2	0	bromelian
-organic apple juice2	2	0	organic apple juice2
 organic slim blend	2	0	organic slim blend
-bacilus subtilis	2	0	bacilus subtilis
 digestive meal complex	2	0	digestive meal complex
 healthy energy complex	2	0	healthy energy complex
-raspberry puree1	2	0	raspberry puree1
-penicilium roquefortii	2	0	penicilium roquefortii
 breast tender	2	0	breast tenders
 colored maltodexrin	2	0	colored maltodexrin
-nestle butterfinger	2	0	nestle butterfinger
-pumpernickel	2	0	pumpernickel
 organic pasteurized sheep	2	0	Organic pasteurized sheep
 green curl	2	0	green curls
-natural buffer	2	0	natural buffer
-snickerdoodle	2	0	snickerdoodles
 loaded potato bite	2	0	Loaded potato bites
 best one premix	2	0	best one premix
-hiziki	2	0	hiziki
 from gmo-free sunflower	2	0	from gmo-free sunflower
-organic b-complex	2	0	organic b-complex
 7up concentrate	2	0	7up concentrate
 preserva-tive	2	0	preserva-tive
-reese mini piece	2	0	reese's mini pieces
-snicker piece	2	0	snickers pieces
 0.7 oz	2	0	0.7 oz
-organic red rasberry leaf	2	0	organic red rasberry leaf
-as a whitening agent	2	0	as a whitening agent
-l caucasacsicus	2	0	l.caucasacsicus
 organic nectar org palmsweet	2	0	Organic nectars org palmsweet
 from a vegetable source	2	0	from a vegetable source
-soda lye	2	0	soda lye
 natural caramel flavored drop	2	0	natural caramel flavored drop
 sybean	2	0	sybean
 organic tomato on the vine	2	0	Organic tomatoes on the vine
 glutenfree grain	2	0	Gluten-free grains
 blk	2	0	Blk
-pineapple juice1	2	0	pineapple juice1
 schizandra berry powder	2	0	schizandra berry powder
-select roasted red chili pod	2	0	Select roasted red chili pods
 whole fruit blend	2	0	Whole fruit blend
-butterfinger	2	0	butterfinger
 jelling agent	2	0	jelling agent
-red habanero mash	2	0	red habanero mash
 triple berry blend	2	0	triple berry blend
-cocktail frank	2	0	cocktail frank
-rind preservative	2	0	rind preservative
 asterisk required only when a nonfat claim is made	2	0	asterisks required ONLY when a FAT FREE claim is made
 used toprotectquality	2	0	used toprotectquality
 aria women vegan wellness	2	0	aria women's vegan wellness
@@ -3490,28 +2203,20 @@ spray dried to hold all the ingredient together	2	0	Spray dried to hold all the 
 less that	2	0	less that
 maintaining freshness	2	0	maintaining freshness
 neutral bar binder	2	0	neutral bar binder
-flavorpack	2	0	flavorpack
 soup packet	2	0	soup packet
 organic extra heavy puree	2	0	organic extra heavy puree
 phenylethylamine hcl	2	0	phenylethylamine hcl
 toreado	2	0	toreado
 caramel fudge ribbon	2	0	caramel fudge ribbon
-nocellara	2	0	Nocellara
 from n american hardwood	2	0	from n. american hardwood
-natural ground mate leaf	2	0	Natural ground mate leaves
-kaffir peel	2	0	kaffir peel
 pumpkin pie puree	2	0	pumpkin pie puree
-berbere powder	2	0	berbere powder
 organic cold brew concentrate	2	0	Organic cold brew concentrate
 1 billion cfus/ serving	2	0	1 billion cfus/ serving
-cascabel	2	0	cascabel
 hodo organic yuba	2	0	Hodo organic yuba
 russet potato with skin	2	0	russet potatoes with skin
 zemea	2	0	zemea
 strawberry filling artificially flavored	2	0	strawberry filling artificially flavored
-red romane	2	0	red romane
 white shade dispersion	2	0	white shade dispersion
-semi sweet mini gem	2	0	semi sweet mini gems
 mechanically tenderized	2	0	Mechanically tenderized
 rec 40	2	0	rec 40
 yummy chow	2	0	Yummy chow
@@ -3519,10 +2224,7 @@ multi grain basic	2	0	multi grain basic
 emulpal 110	2	0	emulpals 110
 celluose gel	2	0	celluose gel
 caramel macchiato	2	0	caramel macchiato
-blue2	2	0	blue2
-antidusting agent	2	0	antidusting agent
 proprietary blueberry energy blend	2	0	Proprietary blueberry energy blend
-organic baobob fruit powder	2	0	organic baobob fruit powder
 veggie pouch	2	0	veggie pouch
 natural flaor	2	0	natural flaor
 salr	2	0	salr
@@ -3532,13 +2234,8 @@ leg meat	2	0	leg meat
 vitamn a palmitate	2	0	vitamn a palmitate
 prok	2	0	prok
 fudge pouch	2	0	fudge pouch
-piper aduncum l	2	0	PIPER ADUNCUM L
 add a dietarily insignificant amount of cholesterol	2	0	Adds a Dietarily Insignificant Amount of Cholesterol
-pgx	2	0	PGX
-polyglycoplex	2	0	POLYGLYCOPLEX
 ceram	2	0	CERAM
-sliced baby bella	2	0	SLICED BABY BELLA
-fd&c red powder 40	2	0	FD&C RED POWDER #40
 lemonade only	2	0	LEMONADE ONLY
 from the sap of maple tree	2	0	FROM THE SAP OF MAPLE TREES
 5.8oz	2	0	5.8OZ
@@ -3546,8 +2243,6 @@ nutritional blend	2	0	NUTRITIONAL BLEND
 cherry wood	2	4	CHERRY WOODS
 chilean	2	0	CHILEAN
 neon green	2	0	NEON GREEN
-lemon yellow color gel	2	0	LEMON YELLOW COLOR GELS
-nutmug	2	0	NUTMUG
 partially rehydrated	2	0	PARTIALLY REHYDRATED
 enhanced	2	0	ENHANCED
 unrefined cold-pressed	2	0	UNREFINED COLD-PRESSED
@@ -3558,35 +2253,24 @@ lactic acid as ph control agent	2	0	LACTIC ACID AS PH CONTROL AGENT
 carrot multigrain crunch bite	2	0	CARROT MULTIGRAIN CRUNCH BITES
 carrot crispy chew	2	0	CARROT CRISPY CHEW
 onion straw	2	0	ONION STRAWS
-fd&c yellow 8 lake	2	0	FD&C YELLOW NO. 8 LAKE
-italian style meatball made	2	0	ITALIAN STYLE MEATBALLS MADE
 aged over 270 day	2	0	AGED OVER 270 DAYS
 not produced using biotechnology	2	0	NOT PRODUCED USING BIOTECHNOLOGY
-organic canahua	2	0	ORGANIC CANAHUA
-rhizopus oligosporous	2	0	RHIZOPUS OLIGOSPOROUS
 chamoedorea sp	2	0	CHAMOEDOREA SP
 less then 1/10 of sodium benzonate	2	0	LESS THEN 1/10 OF SODIUM BENZONATE
 nonfat milkpowder	2	0	NONFAT MILKPOWDER
 tack agent	2	0	TACK AGENT
 aged over 90 day	2	0	AGED OVER 90 DAYS
 pineapple-costa rica	2	0	PINEAPPLE-COSTA RICA
-ethiopian berbere	2	0	ETHIOPIAN BERBERE
 preservtive	2	0	PRESERVTIVE
 gel may also	2	0	GEL MAY ALSO
 m angusticep	2	0	M. ANGUSTICEPS
-natural hardwood smoked	2	0	NATURAL HARDWOOD SMOKED
 horse tail/ cola de caballo	2	0	HORSE TAIL/ COLA DE CABALLO
-carqueja	2	0	CARQUEJA
 locust plant	2	0	LOCUST PLANT
 pentaphyllum	2	0	PENTAPHYLLUM
 lyccii berry leaf	2	0	LYCCII BERRY LEAF
 sunspire sundrop	2	0	SUNSPIRE SUNDROPS
-maple sap	2	0	MAPLE SAP
 color to include one	2	0	COLOR TO INCLUDE ONE
-puffed ancient grain	2	0	PUFFED ANCIENT GRAINS
-yellow 8 lake	2	0	YELLOW #8 LAKE
 spicy churrito	2	0	SPICY CHURRITOS
-organic shochu	2	0	ORGANIC SHOCHU
 bellflower	2	0	BELLFLOWER
 beeswax added as glazing agent	2	0	BEESWAX ADDED AS GLAZING AGENT
 pink string	2	0	PINK STRING
@@ -3595,7 +2279,6 @@ concentrate vegetable	2	0	CONCENTRATE VEGETABLE
 top flake	2	0	TOP FLAKE
 as coating material	2	0	AS COATING MATERIAL
 sunflower cr canola	2	0	SUNFLOWER CR CANOLA
-bhut jolokia powder	2	0	BHUT JOLOKIA POWDER
 ga 30005	2	0	GA 30005
 wager	2	0	WAGER
 liquid levain	2	4	LIQUID LEVAIN
@@ -3603,74 +2286,43 @@ ribeye flavor concentrate	2	0	RIBEYE FLAVOR CONCENTRATE
 passionfruit lemon flavored fruit piece	2	0	PASSIONFRUIT LEMON FLAVORED FRUIT PIECES
 microgard 1-50	2	0	MICROGARD 1-50
 microgard 100	2	0	MICROGARD 100
-sourdough bread bowl	2	0	SOURDOUGH BREAD BOWL
-oleyl lactilic acid	2	0	OLEYL LACTILIC ACID
-organic grass-fed meat	2	0	ORGANIC GRASS-FED MEATS
 garlic powder enriched	2	0	GARLIC POWDER ENRICHED
 colorado wildflower	2	0	COLORADO WILDFLOWER
 kangen	2	0	KANGEN
-au jus	2	0	AU JUS
-white lima	2	0	WHITE LIMAS
-evoo	2	0	EVOO
-sodium citrite	2	0	SODIUM CITRITE
-gypsum	2	0	GYPSUM
-food color red	2	0	FOOD COLOR RED
 sodium lactic	2	0	SODIUM LACTIC
 green bunny	2	0	GREEN BUNNIES
-cubanelle	2	0	CUBANELLE
 pomegrantate powder	2	0	POMEGRANTATE POWDER
 new york style also	2	0	NEW YORK STYLE ALSO
-scylla spp	2	0	SCYLLA SPP
 organic sweet potato pie puree	2	0	ORGANIC SWEET POTATO PIE PUREE
-ground angus	2	0	GROUND ANGUS
 fresh ground corn treated	2	0	FRESH GROUND CORN TREATED
 peroxide	2	0	PEROXIDE
 yellow curl	2	0	YELLOW CURLS
-fd&c rd 40	2	0	FD&C RD 40
 cold brewed	2	0	cold brewed
 hydrilla verticillata root	2	0	hydrilla verticillata root
-dry roasted lightly sea salted soynut	2	0	Dry roasted lightly sea salted soynuts
 some peel	2	0	some peel
 eggplant cutlet	2	1	EGGPLANT CUTLETS
 buttered	2	0	buttered
-hickory smoked cured	2	0	HICKORY SMOKED CURED
-choco piece	2	0	CHOCO PIECES
-sudachi	2	0	sudachi
 100ppm ethoxquin	2	0	<100ppm ethoxquin
 for proper set	2	0	for proper set
 manufactured acidifier	2	0	manufactured acidifier
-kyoto nappa	2	0	kyoto nappa
-enriched fettuccini	2	0	Enriched fettuccini
-milo lemonade	2	0	milo's lemonade
-eshalot	2	0	eshalots
 to rind	2	0	to rind
 red grain	2	0	red grains
-seatangle	2	0	seatangle
 preserve shelf life	2	0	preserves shelf life
-geotrichium mold	2	0	geotrichium mold
 luna pro	2	0	Luna pro
 us certified food color	2	0	us certified food colors
 phytofruit blend	2	0	phytofruit blend
 natural grapeskin powder	2	0	natural grapeskin powder
-cold smoked	2	0	cold smoked
 refined to be	2	0	refined to be
 grand cru original	2	0	Grand cru original
 citadel	2	0	citadel
 wilderness area	2	0	wilderness areas
 natural acidfier	2	0	natural acidfier
 organic cooked grape must acidity	2	0	organic cooked grape must acidity
-bai yanang	2	0	bai yanang
-evaporated cane crystal	2	0	evaporated cane crystals
 green bell peper powder	2	0	green bell peper powder
 organic redina	2	0	organic redina
 welltrim ig	2	0	welltrim ig
-papadum	2	0	papadum
-filet mignon	2	0	Filet mignon
 all-natural preservative	2	0	all-natural preservative
-mortgage lifter	2	0	mortgage lifter
-organic peruvian lucuma	2	0	organic peruvian lucuma
 fruittrim	2	0	fruittrim
-pineapple mash	2	0	Pineapple mash
 5 abv	2	0	5 abv
 hydro boost	2	0	hydro boost
 natural overflow	2	0	natural overflows
@@ -3681,142 +2333,94 @@ apricot unsulfured	2	0	apricots unsulphured
 chili utica	2	0	CHILE UTICA
 pickling liquid	2	0	pickling liquid
 eu certified	2	0	EU Certified
-sliced frank made	2	0	SLICED FRANKS MADE
 beefy	2	0	beefy
 dutch processed with alkali	2	0	Dutch processed with alkali
 grade a dark color	2	0	GRADE A DARK COLOR
 refined buglossoide	2	0	refined Buglossoides
-beyond meat crumble	2	0	beyond meat crumbles
-almondbase	2	0	almondbase
 lucky natural flake	2	0	LUCKY NATURAL FLAKE
-microsalt	2	0	Microsalt
 improved baking	2	0	improved baking
 habanero oleo resin	2	0	habanero oleo resin
-canolaol	2	0	Canolaöl
 pepitas-pumpkin kernel	2	0	Pepitas-Pumpkin Kernels
 meat shape	2	0	MEAT SHAPE
 purchased	2	0	purchased
 fair trade certified by fair trade usa fair trade certified ingredient	2	0	FAIR TRADE CERTIFIED BY FAIR TRADE USAⓇ FAIR TRADE CERTIFIED INGREDIENTS
-red fife	2	0	Red Fife
-trans-pterostilbene	2	0	trans-pterostilbene
 preservatived	2	0	PRESERVATIVED
 fresh apple grown in the usa	2	0	fresh apples grown in the USA
 fortium r40	2	0	FORTIUM R40
 thckener	2	0	thckener
 wasabl powder	2	0	Wasabl Powder
-tuber indicum	2	0	Tuber indicum
-praline grain	2	0	praline grains
 purac	2	0	PURAC
 to avoid discoloration	2	0	to avoid discoloration
-organic skullcap	2	0	Organic Skullcap
 popper	2	0	popper
 strawberry bite	2	0	strawberry bites
-compound drop	2	0	compound drops
-semi sweet drop	2	0	semi sweet drops
 snz1969	2	0	SNZ1969
 sprinkle blend	2	0	SPRINKLE BLEND
 mclass	2	0	mclasses
-fruity boba	2	0	FRUITY BOBA
-baby back rib	2	0	Baby Back Ribs
 beauty oligo	2	0	Beauty Oligo
 trace amount of genetically engineered material may be present	2	0	Trace Amounts Of Genetically Engineered Material May Be Present
 v macroantioxidant	2	0	V Macroantioxidants
 1/10th of 1 percent	2	0	1/10Th Of 1 Percent
-litopenaeus spp	2	0	Litopenaeus Spp
-kingfish	2	0	Kingfish
-disodium isonate	2	0	Disodium Isonate
 natural glycolipid	2	0	natural glycolipids
 edible plaque	2	0	Edible Plaque
 body love	2	0	Body Love
 plant extrative	2	0	Plant Extrative
 organic dried inca berry	2	0	Organic Dried Inca Berry
-callinecte toxote	2	0	Callinectes Toxotes
 red shade color	2	0	Red Shade Color
-yukon	2	3	Yukon
 emerald green color	2	0	Emerald Green Color
-freeze dried organic hawthorn berry	2	0	Freeze Dried Organic Hawthorn Berry
 up to a solution of	2	0	Up To A Solution Of
 tootsie fruit chew	2	0	Tootsie Fruit Chews
 pb chickn	2	0	Pb Chick'N
-pilaf	2	0	Pilaf
 natural strawberry flavored fruit piece	2	0	Natural Strawberry Flavored Fruit Pieces
-amaretto liquor	2	0	Amaretto Liquor
-sunfish	2	0	Sunfish
 organic solid	2	1	organic solids
 fulvic	2	0	Fulvic
-potassium borbate	2	0	POTASSIUM BORBATE
 aerial plant part	2	0	Aerial Plant Parts
-aquamin tm	2	0	Aquamin TM
-organic lucuma fruit	2	0	Organic Lucuma Fruit
-colored non pareil	2	0	colored non pareils
 anti caking blend	2	0	Anti - caking Blend
 isalt	2	0	Isalt
-raw honeycomb	2	0	Raw Honeycomb
 freservative	2	0	Freservative
-classic white morsel	2	0	classic white morsels
-gracilaria	2	0	Gracilaria
 57mg per serving	2	0	57mg PER SERVING
 occasional pit may be present	2	0	Occasional Pit May Be Present
 vegetarian diet	2	0	vegetarian diet
 wtaer	2	0	wtaer
-sugar2	2	0	sugar2
-baking enhancer	2	0	baking enhancer
 onions1	2	0	onions1
 glutenfree sprinkles/jimmy	2	0	gluten-free sprinkles/jimmies
 slurry	2	0	slurry
-dioxide silicon	2	0	Dioxide Silicon
 extended shelf life	2	0	extended shelf life
-sepia ink	2	0	sepia ink
 see print above the label	2	0	see print above the label
-backfat	2	0	backfat
-yu choy	2	0	yu choy
-sodium silco aluminate	2	0	sodium silco aluminate
 8alt	2	0	8alt
 propellent to dispense spray	2	0	propellent to dispense spray
 contian	2	0	contians
 mix solid	2	0	mix solids
 flavorette	2	0	flavorettes
-epinephelus spp	2	0	epinephelus spp
 red thumb	2	0	red thumb
 rod 40	2	0	rod #40
-pink shade	2	0	pink shade
 improve 200	2	0	improve 200
 evaporated apple preserved	2	0	evaporated apples preserved
 cereal ready-to-eat	2	0	cereals ready-to-eat
-chionoecete bairdii	2	0	chionoecetes bairdii
 mixture 1	2	0	mixture 1
 mixture 2	2	0	mixture 2
 cherre	2	0	cherres
 dolma	2	1	Dolmas
 domaine drouhin	2	0	domaine drouhin
 banana creme emulsion	2	0	banana creme emulsion
-tenox	2	0	tenox
-safflower sunflower	2	0	safflower sunflower
 prod of mexico	2	0	prod of mexico
 copycat	2	0	copycats
 kani	2	0	kani
 eight grain blend	2	0	eight grain blend
 from a corn source	2	0	from a corn source
-gianduja paste	2	0	gianduja paste
 chili mixture	2	0	chilli mixture
 blond	2	0	blond
-chimayo	2	0	chimayo
-fd&c blue 3	2	0	fd&c blue #3
 hungarian hot	2	0	Hungarian hot
 germination	2	0	germination
 other crop	2	0	other crop
 riacin	2	0	riacin
-carbonmonoxide	2	0	carbonmonoxide
 chocolaty caramel filled turtle	2	0	chocolaty caramel filled turtles
 orange colored morsel	2	0	orange colored morsels
 emplex	2	0	emplex
-organic aronia berry puree	2	0	organic aronia berry puree
 natural apple emulsion	2	0	natural apple emulsion
 guava shell	2	0	Guava shells
 promote color	2	0	promote color
 texture retention	2	0	texture retention
 natural sorbet stabilizer	2	0	natural sorbet stabilizer
-gummi worm	2	0	Gummi worms
 red mo	2	0	red mo
 exberry pink blossom	2	0	exberry pink blossom
 sour batard	2	0	sour batard
@@ -3825,20 +2429,13 @@ vegetable nutrient blend	2	0	vegetable nutrient blend
 black raspberry mini cup	2	0	black raspberry mini cups
 pectn	2	0	pectn
 organic ancient grain prep	2	0	organic ancient grains prep
-certified organic lucuma	2	0	Certified organic lucuma
-sushi ebi	2	0	sushi ebi
 only on the rind	2	0	only on the rind
-chocolaty caramel cup	2	0	chocolaty caramel cups
 roasted poblano fajita blend	2	1	roasted poblano fajita blend
 sun ripened grain	2	0	Sun ripened grains
-nongmo commeal	2	0	non-gmo commeal
 green peperoncini	2	0	green peperoncini
-sodium silocoaluminate	2	0	sodium silocoaluminate
-pure maple powder	2	0	pure maple powder
 odontesthe regia	2	0	odontesthes regia
 enztme	2	0	enztmes
 buttercreme	2	0	buttercreme
-mono-and digliceride	2	0	mono-and diglicerides
 boysenberry ribbon	2	0	boysenberry ribbon
 sealing agent	2	0	sealing agent
 lemon jc conc	2	0	lemon jc conc
@@ -3848,11 +2445,9 @@ drumstick bisque	2	0	drumstick bisque
 processedwithalkali	2	0	processedwithalkali
 spinach ball	2	0	spinach balls
 hungarian	2	0	hungarian
-roasted tomato bruschetta	2	0	roasted tomato bruschetta
 art liq	2	0	art. liq
 barndad fiberdx	2	0	barndad's fiberdx
 lactic adic	2	0	lactic adic
-toasted arbol chili pod	2	0	Toasted arbol chili pods
 jambalaya	2	0	jambalaya
 butterscotch disc	2	0	butterscotch discs
 panarome	2	0	panarome
@@ -3861,31 +2456,22 @@ fiberplex	2	0	fiberplex
 atomic fireball	2	0	Atomic fireballs
 snowmen	2	0	snowmen
 mlik	2	0	mlik
-roasted garlic panini	2	0	Roasted garlic panini
 bourbon barrel aged	2	0	Bourbon barrel aged
 non-blended grade a	2	0	non-blended grade a
-organic honeysuckle	2	0	organic honeysuckle
-brewed hop	2	0	brewed hops
 uziza	2	0	uziza
 udah	2	0	udah
 dehydrated potato slice preserved	2	0	Dehydrated potato slices preserved
-fd&c red 13	2	0	fd&c red 13
-orange juice1	2	0	orange juice1
 penicilium camemberti	2	0	penicilium camemberti
 natural applewood	2	0	natural applewood
 for the retention of color	2	0	for the retention of color
 dark blue green color	2	0	dark blue green color
 strawberry twirl	2	0	strawberry twirl
-spinach stuffed shell	2	0	Spinach stuffed shells
-mindful chikn3	2	0	mindful chik'n3
-pastel confetti	2	0	pastel confetti
 lemon flavored fruit piece	2	0	lemon flavored fruit pieces
 orange flavored compound	2	0	orange flavored compound
 as apreservative	2	0	as apreservative
 bread toast	2	0	bread toast
 as emulsyfier	2	0	as emulsyfier
 diglycedire	2	0	diglycedires
-diced pineapple core	2	0	diced pineapple core
 moka paste	2	0	moka paste
 tomato extra-heavy puree	2	0	tomatoes extra-heavy puree
 nongmo corn derivative	2	0	non-gmo corn derivative
@@ -3901,32 +2487,20 @@ ruby gold	2	0	ruby gold
 amarosa	2	0	amarosa
 emmentaler aop	2	0	Emmentaler AOP
 spcy	2	0	spcies
-carolina reaper powder	2	0	carolina reaper powder
 potato/corn duro	2	0	potato/corn duros
 refuel	2	0	REFUEL
-organic san marzano puree	2	0	ORGANIC SAN MARZANO PUREE
 natural flavorsi	2	0	NATURAL FLAVORSI
-basil1	2	0	basil1
 rotein blend	2	0	rotein blend
-smoked with natural hardwood	2	0	Smoked with natural hardwoods
 emulsion for cloudiness	2	0	emulsion for cloudiness
-mono-and dyglyceride	2	0	MONO-AND DYGLYCERIDES
 carragenin	2	0	carragenins
 cooked breakfast crumble	2	0	cooked breakfast crumbles
 cereal loop	2	0	Cereal Loops
 almono	2	0	almonos
 mole	2	0	MOLE
 necessary nutrient	2	0	necessary nutrient
-broccoli1	2	0	BROCCOLI1
-red bell pepper1	2	0	RED BELL PEPPER1
-garlic puree1	2	0	GARLIC PUREE1
 notice how many you can pronounce	2	0	notice how many you can pronounce!
 malitiol	2	0	MALITIOL
-sodium silicoalluminate	2	0	SODIUM SILICOALLUMINATE
 piecrust piece	2	0	PIECRUST PIECES
-dried yolk powder	2	0	DRIED YOLK POWDER
-fd&c certified food color	2	0	FD&C CERTIFIED FOOD COLOR
-artifcial color	2	0	ARTIFCIAL COLORS
 processed aid	2	0	PROCESSED AID
 vitmain d3	2	0	VITMAIN D3
 to maintai freshness	2	0	TO MAINTAI FRESHNESS
@@ -3934,17 +2508,13 @@ lemon on	2	0	LEMON ON
 field green	2	2	FIELD GREENS
 multi colored flake	2	0	MULTI COLORED FLAKES
 vanullan	2	0	VANULLAN
-organic raw lucuma	2	0	ORGANIC RAW LUCUMA
 wter	2	0	WTER
 strawberry fruit prep	2	0	STRAWBERRY FRUIT PREP
 bhs	2	0	BHS
 blueberry granulate	2	0	BLUEBERRY GRANULATE
-fd&c red 0	2	0	FD&C RED #0
 tehq	2	0	TEHQ
 chili negro	2	0	CHILE NEGROS
-cred no 40	2	0	CRED NO 40
 alkail	2	0	ALKAIL
-sodium silicoluminate	2	0	SODIUM SILICOLUMINATE
 eucalyptus/ eucalipto	2	0	EUCALYPTUS/ EUCALIPTO
 apricot treated	2	0	APRICOTS TREATED
 proteolitic enzime	2	0	PROTEOLITIC ENZIMES
@@ -3955,12 +2525,12 @@ watre	2	0	WATRE
 splice	2	0	SPLICE
 cajun blend	2	0	CAJUN BLEND
 stabilizer tragachante	2	0	STABILIZER TRAGACHANTE
+polygycerol ester of fatty acid	2	0	POLYGYCEROL ESTERS OF FATTY ACIDS
 corn stix	2	0	CORN STIX
 potassium sorbet preservative	2	0	POTASSIUM SORBET PRESERVATIVE
 green gel color	2	0	GREEN GEL COLOR
 violet gel color	2	0	VIOLET GEL COLOR
 cranberris	2	0	CRANBERRIS
-l caucasasicus	2	0	L. CAUCASASICUS
 indicate certified organic	2	0	INDICATES CERTIFIED ORGANIC
 2x	2	0	2X
 when decorette added may also	2	0	WHEN DECORETTES ADDED MAY ALSO
@@ -3974,15 +2544,12 @@ skinless breast	2	0	SKINLESS BREAST
 pop rock	2	0	POP ROCKS
 aceto balsamico di modena igp organic	2	0	ACETO BALSAMICO DI MODENA IGP" ORGANIC
 alkau	2	0	ALKAU
-canolal	2	0	canolal
 carragreen	2	0	carragreen
 to retard spolage	2	0	to retard spolage
 apple coated	2	0	APPLES COATED
-disodium insolate	2	0	disodium insolate
 casava	2	0	CASAVA
 raspberry spiral	2	0	RASPBERRY SPIRAL
 vnegar	2	0	VNEGAR
-fd&c re 40	2	0	fd&c re #40
 polysorate 80	2	0	polysorate 80
 falvor	2	0	falvor
 aged redpepper	2	0	aged redpeppers
@@ -3991,8 +2558,6 @@ sodium dioxcide	2	0	sodium dioxcide
 creme substitute	2	0	creme substitute
 blue raspberry flossine	2	0	blue raspberry flossine
 cherry flossine	2	0	cherry flossine
-propyleneglycol mono	2	0	propyleneglycol mono
-palisade hop	2	0	palisades hops
 apricot color	2	0	apricot color
 mono sterate	2	0	mono sterate
 natral	2	0	natral
@@ -4001,35 +2566,24 @@ bai mu dan	2	0	bai mu dan
 unsweet	2	0	unsweet
 red serrano	2	0	red serrano
 nonalcoholic	2	0	nonalcoholic
-distilled monogyceride	2	0	distilled monogycerides
-hickory smoke liquid	2	0	hickory smoke liquid
 natural boniato	2	0	natural boniato
 red cabbage exteact	2	0	red cabbage exteact
-fair trade acai puree1	2	0	FAIR TRADE ACAI PUREE1+
-organic acai1	2	0	ORGANIC ACAI1
-bananas1	2	0	BANANAS1
 oats1	2	0	OATS1
-cashews1	2	0	CASHEWS1
 bechamel preparation in powder	2	0	BECHAMEL PREPARATION IN POWDER
 anitcaking agent	2	0	ANITCAKING AGENT
 permitted plant-based emulsifier	2	0	PERMITTED PLANT-BASED EMULSIFIERS
 palmfruit	2	0	PALMFRUIT
 electric pink	2	0	ELECTRIC PINK
-dark choco flake	2	0	DARK CHOCO FLAKES
 anti boil-over powder	2	0	ANTI BOIL-OVER POWDER
 vegan american style shred	2	0	VEGAN AMERICAN STYLE SHREDS
 organic sea buckthorn berry powder	2	0	ORGANIC SEA BUCKTHORN BERRY POWDER
 cured withwater	2	0	CURED WITHWATER
 salted caramel flavored drop	2	0	SALTED CARAMEL FLAVORED DROPS
-partly smoked	2	0	PARTLY SMOKED
 as described below for each color	2	0	AS DESCRIBED BELOW FOR EACH COLOR
 uncaria tormentosa	2	0	UNCARIA TORMENTOSA
-mold-inhibitor	2	0	MOLD-INHIBITOR
 sweet brine	2	0	SWEET BRINE
 matzah ball	2	0	MATZAH BALL
 natural elavor	2	0	NATURAL ELAVOR
-evaporated cane powder	2	0	EVAPORATED CANE POWDER
-sea salt caramel ribbon	2	0	SEA SALT CARAMEL RIBBON
 parpain	2	0	PARPAIN
 yellow corn mel	2	0	YELLOW CORN MEL
 cashewmay	2	0	CASHEWMAY
@@ -4058,7 +2612,6 @@ palml	2	0	PALML
 onion x000d powder	2	0	Onion x000D Powder
 garlic x000d powder	2	0	Garlic x000D Powder
 to preseve freshness	2	0	TO PRESEVE FRESHNESS
-hot smoke from beechwood	2	0	HOT SMOKE FROM BEECHWOOD
 up-cycled brewer grain	2	0	UP-CYCLED BREWER'S GRAIN
 organic ingredientsfair trade certified by fair trade usa	2	0	ORGANIC INGREDIENTSFAIR TRADE CERTIFIED BY FAIR TRADE USA
 circle scoby	2	0	CIRCLE SCOBY
@@ -4076,12 +2629,12 @@ all-purpose	2	0	ALL-PURPOSE
 sulfitting agent	2	0	SULFITTING AGENTS
 french sub	2	0	FRENCH SUB
 grape red	2	0	GRAPES RED
-artificial blue color	2	0	ARTIFICIAL BLUE COLOR
 lemon coated	2	0	LEMONS COATED
 violet color	2	0	VIOLET COLOR
 pyrodoxine hcl	2	0	PYRODOXINE HCL
 appethyl	2	0	APPETHYL
 fract	2	0	FRACT
+dester of fatty acid	2	0	DESTERS OF FATTY ACIDS
 dried chine	2	0	DRIED CHINES
 cutic	2	0	CUTIC
 not raw	2	0	NOT RAW
@@ -4095,13 +2648,8 @@ grain meat binder	2	0	GRAIN MEAT BINDER
 anti-cking agent	2	0	ANTI-CKING AGENT
 multipurpose	2	0	MULTIPURPOSE
 pink himalayan	2	0	Pink Himalayan
-creme brulee blend	2	0	Creme Brulee Blend
 green kingdom blend	2	0	GREEN KINGDOM BLEND
 shine blend	2	0	SHINE BLEND
-mindful chikn2	2	0	MINDFUL CHIK'N2
-organic dried dragonfruit powder	2	0	ORGANIC DRIED DRAGONFRUIT POWDER
-orange color gel	2	0	ORANGE COLOR GEL
-purple color gel	2	0	PURPLE COLOR GEL
 cherry cortrate	2	0	CHERRY CORTRATE
 vanllin	2	0	VANLLIN
 red compound	2	0	RED COMPOUND
@@ -4118,26 +2666,19 @@ organic aca puree	2	0	ORGANIC ACA PUREE
 organic aca	2	0	ORGANIC ACA
 globe	2	0	GLOBE
 mango puree blended	2	0	MANGO PUREE BLENDED
-plant based burger crumble	2	0	PLANT BASED BURGER CRUMBLE
 omega green blend	2	0	OMEGA GREEN BLEND
 wellness support blend	2	0	WELLNESS SUPPORT BLEND
 zero net carb blend	2	0	ZERO NET CARB BLEND
 organic mayawell prebiotic pregave	2	0	ORGANIC MAYAWELL PREBIOTIC PREGAVE
 natural and artificial e	2	0	natural and artificial E
-granulated garlic1	2	0	GRANULATED GARLIC1
 canoloa	2	0	CANOLOA
 blue creme ribbon	2	0	BLUE CREME RIBBON
 citrus aber	2	0	CITRUS ABER
-mini caramel turtle	2	0	MINI CARAMEL TURTLES
 natural log cultivation	2	0	NATURAL LOG CULTIVATION
 onion by weight	2	0	ONION BY WEIGHT
-antifoaming agent added	2	0	ANTIFOAMING AGENT ADDED
-red bell peppers1	2	0	RED BELL PEPPERS1
 crunchy cereal ball	2	0	CRUNCHY CEREAL BALLS
-fd&c yellow 40	2	0	FD&C YELLOW #40
 grapefruit coated	2	0	GRAPEFRUITS COATED
 raw cashews-steam pasteurized	2	0	RAW CASHEWS-STEAM PASTEURIZED
-mold inhibator	2	0	MOLD INHIBATOR
 sorbital k	2	0	SORBITAL K
 betacoretene	2	0	BETACORETENE
 short bellaire brown	2	0	SHORT'S BELLAIRE BROWN
@@ -4146,11 +2687,9 @@ certified organic-pure	2	0	CERTIFIED ORGANIC-PURE
 shin mi ryo	2	0	SHIN MI RYO
 raw rev next gen blend	2	0	RAW REV NEXT GEN BLEND
 antho berry powder	2	0	ANTHO BERRY POWDER
-kale1	2	0	KALE1
 datam	2	0	DATAM
 flavorng	2	0	FLAVORNGS
 pegan	2	0	PEGANS
-sodium silicoalumnate	2	0	SODIUM SILICOALUMNATE
 vanlla	2	0	VANLLA
 gu amino blend	2	0	GU AMINO BLEND
 gu antioxidant blend	2	0	GU ANTIOXIDANT BLEND
@@ -4170,12 +2709,9 @@ organic haricot vert	2	0	ORGANIC HARICOTS VERTS
 pre dusted with	2	0	PRE DUSTED WITH
 aromatic chemical	2	0	AROMATIC CHEMICALS
 benzodihydropyrone	2	0	BENZODIHYDROPYRONE
-organic red fife	2	0	ORGANIC RED FIFE
 encased in sheep encasing	2	0	ENCASED IN SHEEP ENCASING
 texture improver	2	0	Texture Improver
 permitted color substance	2	0	permitted colouring Substance
-dark choc piece	2	0	Dark Choc Pieces
-antioxidant1	2	0	Antioxidant1
 threadfin bream-nemipterus spp	2	0	Threadfin Bream-Nemipterus spp
 zanthoxylum powder	2	0	Zanthoxylum Powder
 onchorhynchus tshawytscha	2	0	Onchorhynchus tshawytscha
@@ -4199,7 +2735,6 @@ pixian douban	2	1	PIXIAN DOUBAN
 mixture of preservative	2	0	MIXTURE OF PRESERVATIVES
 chili puya	2	0	CHILE PUYA
 for shelf stability	2	0	FOR SHELF STABILITY
-red 43 lake	2	0	RED 43 LAKE
 vitimin 03	2	0	VITIMIN 03
 whole food blend	2	0	WHOLE FOOD BLEND
 chinese hot popper paste	2	0	CHINESE HOT POPPER PASTE
@@ -4217,13 +2752,10 @@ preserved in brine	2	0	PRESERVED IN BRINE
 fruit conserve	2	0	FRUIT CONSERVE
 natural flavring	2	0	NATURAL FLAVRINGS
 chili limon	2	0	CHILI LIMON
-yelloe 5 dye	2	0	YELLOE #5 DYE
 preservative in rind	2	0	PRESERVATIVES IN RIND
 strawberry alling	2	0	STRAWBERRY ALLING
 real sport blend	2	0	REAL SPORT BLEND
-plant based crumble	2	0	PLANT BASED CRUMBLES
 keto sweetener blend	2	0	KETO SWEETENER BLEND
-mono-and digylceride	2	0	MONO-AND DIGYLCERIDES
 yellow corn on the cob	2	0	YELLOW CORN ON THE COB
 dried red tart chery	2	0	DRIED RED TART CHERIES
 crme bite	2	0	CRME BITES
@@ -4231,7 +2763,6 @@ steakless strip	2	0	STEAKLESS STRIPS
 lettuce blnd arcadian harvest	2	0	LETTUCE BLND ARCADIAN HARVEST
 incl boston	2	0	INCL BOSTON
 blueberry emulsion	2	0	BLUEBERRY EMULSION
-smoked chili morita	2	0	SMOKED CHILE MORITA
 natural plavoring	2	0	NATURAL PLAVORING
 torula yoast	2	0	TORULA YOAST
 texas toast crouton crumble	2	0	TEXAS TOAST CROUTON CRUMBLE
@@ -4250,9 +2781,7 @@ original crumble	2	0	ORIGINAL CRUMBLE
 smartsugar	2	0	SMARTSUGAR
 lachancea fermentati	2	0	LACHANCEA FERMENTATI
 acetobacter tropicalis	2	0	ACETOBACTER TROPICALIS
-organic red dragon fruit	2	0	ORGANIC RED DRAGON FRUIT
 excess consumption may result in a laxative effect	2	0	EXCESS CONSUMPTION MAY RESULT IN A LAXATIVE EFFECT
-leavening agent e500ii	2	0	LEAVENING AGENTS E500II
 7 oz	2	0	7 OZ
 sodium content has been lowered from 689 to	2	0	SODIUM CONTENT HAS BEEN LOWERED FROM 689 TO
 natacmyin	2	0	NATACMYIN
@@ -4267,14 +2796,11 @@ icing figurine	2	0	ICING FIGURINES
 chocolaty spoon	2	0	CHOCOLATY SPOON
 green icing tube	2	0	GREEN ICING TUBE
 teal icing tube	2	0	TEAL ICING TUBE
-plant-based crumble	2	0	PLANT-BASED CRUMBLE
 pan fry until crispy	2	0	PAN FRY UNTIL CRISPY
 ched blend	2	0	CHED BLEND
 nlaoin	2	0	NLAOIN
 follo aold	2	0	FOLLO AOLD
 citrio aold	2	0	CITRIO AOLD
-organic pandan leaf	2	0	ORGANIC PANDAN LEAF
-yelllow 6	2	0	YELLLOW 6
 splo	2	0	SPLOS
 buttery blend	2	0	BUTTERY BLEND
 hershey mr	2	0	HERSHEY'S MR
@@ -4286,23 +2812,18 @@ lucky star flake	2	0	LUCKY STAR FLAKE
 aa from brazil	2	0	AA FROM BRAZIL
 by ds n 012-2006-sa	2	0	BY DS N 012-2006-SA
 red hot schug	2	0	RED HOT S'CHUG
-mini pastel confetti sequin	2	0	MINI PASTEL CONFETTI SEQUIN
 fermentation	2	0	FERMENTATION
 1 billion cfu at time of manufacture	2	0	1 BILLION CFU AT TIME OF MANUFACTURE
 mono/diester of fat/fatty acid	2	0	MONO/DIESTERS OF FAT/FATTY ACIDS
 pre- servative	2	0	PRE- SERVATIVE
 streusel topping also	2	0	STREUSEL TOPPING ALSO
-yellow fd&c 5 yellow fd&c 5	2	0	YELLOW FD& C#5 YELLOW FD & C #5
 emulsif er	2	0	EMULSIF ER
 derived form fruit	2	0	DERIVED FORM FRUITS
-applewood smoked green serrano	2	0	APPLEWOOD SMOKED GREEN SERRANO
 fasw084	2	0	FASW084
-white gaeta	2	0	WHITE GAETA
 calabrese	2	0	CALABRESE
 vegan culinary creme	2	0	VEGAN CULINARY CREME
 organic baby greenleaf	2	0	ORGANIC BABY GREENLEAF
 30ppm	2	0	<30PPM
-navy dark red kidney	2	0	NAVY DARK RED KIDNEY
 oakwood	2	0	OAKWOOD
 caramel wash	2	0	CARAMEL WASH
 gardein plant based chickn	2	0	GARDEIN PLANT BASED CHICK'N
@@ -4315,9 +2836,7 @@ tuscan paste	2	0	TUSCAN PASTE
 seasonal green	2	0	SEASONAL GREENS
 mononitrate b1	2	0	MONONITRATE B1
 for natural ph control	2	0	FOR NATURAL PH CONTROL
-orange roughy fillet	2	0	ORANGE ROUGHY FILLETS
 bettercreme	2	0	BETTERCREME
-kashi seven grain blend	2	0	KASHI SEVEN GRAIN BLEND
 red jelly ring	2	0	RED JELLY RINGS
 r11899	2	0	R11899
 inert matter	2	0	INERT MATTER
@@ -4341,16 +2860,13 @@ siphoviridae	2	0	SIPHOVIRIDAE
 ll5	2	0	LL5
 white dasheen	2	0	WHITE DASHEEN
 fruity crisp piece	2	0	FRUITY CRISP PIECES
-mindful chikn	2	0	MINDFUL CHIK'N
 orgen-kid	2	0	ORGEN-KID
 orgen-c	2	0	ORGEN-C
 lime crystalette	2	0	LIME CRYSTALETTES
 brolite	2	0	BROLITE
 electrolyte replenishment blend	2	0	ELECTROLYTE REPLENISHMENT BLEND
 energy optimizer blend	2	0	ENERGY OPTIMIZER BLEND
-distilled monoglycride	2	0	DISTILLED MONOGLYCRIDES
 proprietary green blend	2	0	PROPRIETARY GREEN BLEND
-sichimi togarashi	2	0	SICHIMI TOGARASHI
 par-fried in canola	2	0	PAR-FRIED IN CANOLA
 micrococcus subsp	2	0	MICROCOCCUS SUBSP
 vita ex	2	0	VITA EX
@@ -4367,16 +2883,12 @@ clean carbohydrate blend	2	0	CLEAN CARBOHYDRATE BLEND
 clean lipid blend	2	0	CLEAN LIPID BLEND
 3.4-dihydroxyphenyl	2	0	3,4-DIHYDROXYPHENYL
 standardized for alkaloid	2	0	STANDARDIZED FOR ALKALOIDS
-dough condtioner	2	0	DOUGH CONDTIONERS
 cheesecake flavored confectionary piece	2	0	CHEESECAKE FLAVORED CONFECTIONARY PIECES
-natural mold in hibitor	2	0	NATURAL MOLD IN HIBITOR
-natural mo ld inhibitor	2	0	NATURAL MO LD INHIBITOR
 1/10 of benzote	2	0	1/10 OF BENZOTE
 apricot pit	2	0	APRICOT PITS
 blend of root vegetabe	2	0	BLEND OF ROOT VEGETABES
 vitaveggie	2	0	VITAVEGGIE
 from blakeslea trispora	2	0	FROM BLAKESLEA TRISPORA
-organic fonio	2	0	ORGANIC FONIO
 not used in kosher for passover product	2	0	NOT USED IN KOSHER FOR PASSOVER PRODUCT
 malt-oligo saccharide	2	0	MALT-OLIGO SACCHARIDE
 leaf green color	2	0	LEAF GREEN COLOR
@@ -4397,7 +2909,6 @@ can	1	0	can
 plant-based	1	1	Plant-based
 synthetic	1	0	SYNTHETIC
 san	1	0	San
-permitted natural food color	1	0	PERMITTED NATURAL FOOD COLOUR
 skipjack	1	0	skipjack
 sponge	1	0	sponge
 organic cordycep powder	1	0	organic cordyceps powder
@@ -4452,7 +2963,6 @@ drop	1	0	drops
 chili red	1	0	chili red
 all-natural	1	0	all-natural
 brand	1	0	brand
-beechwood smoked	1	0	beechwood smoked
 1 oz	1	1	1 oz
 sal in varying proportion	1	0	sal in varying proportions
 icing mixture	1	0	icing mixture
@@ -4460,7 +2970,6 @@ black gram split	1	0	Black Gram Split
 identical to natural	1	0	identical to natural
 100 gram	1	0	100 grams
 picante	1	0	PICANTE
-beet red powder	1	0	beet red powder
 covered	1	0	covered
 tropical fruit	1	0	Tropical fruit
 wash	1	0	wash
@@ -4479,9 +2988,7 @@ de111	1	0	DE111
 strawberry freeze-dried	1	0	STRAWBERRIES FREEZE-DRIED
 lotus	1	0	Lotus
 oil packet	1	0	OIL PACKET
-organic hawthorn berry	1	0	organic hawthorn berries
 is plant origin	1	0	is plant origin
-p shermanii	1	0	P. Shermanii
 surface treated	1	0	surface treated
 marinated vegetable	1	0	marinated vegetables
 vegetable product	1	0	vegetable product
@@ -4504,8 +3011,6 @@ favor enhancer	1	0	favor enhancer
 reduced mononitrate	1	0	reduced mononitrate
 dark amber maple	1	0	dark amber maple
 dehydrated vegetable in varying proportion	1	0	dehydrated vegetables in varying proportions
-sodium hydrogen carbonate e500ii	1	0	sodium hydrogen carbonate e500ii
-scotch bonnet powder	1	0	Scotch bonnet powder
 belly	1	0	belly
 anti	1	0	anti
 less of mono	1	0	less of mono
@@ -4543,7 +3048,6 @@ brown roux	1	0	Brown roux
 snow	1	0	snow
 lactic acid acid	1	0	lactic acid acid
 acidity minimum	1	0	acidity minimum
-organic maple sap	1	0	organic maple sap
 edible wafer paper	1	0	edible wafer paper
 distilled from grain	1	0	Distilled from grain
 lemon infusion	1	1	lemon infusion
@@ -4553,19 +3057,16 @@ heavy	1	0	Heavy
 cordycep powder	1	0	Cordyceps Powder
 napa valley	1	0	napa valley
 certified vegan	1	0	CERTIFIED VEGAN
-red jalapeno mash	1	0	Red Jalapeno Mash
 vegetarian fed	1	0	vegetarian fed
 organic khorasan flake	1	0	Organic Khorasan Flakes
 blend of fruit	1	0	blend of fruit
 canola powder	1	0	canola powder
 new mexico	1	0	new mexico
-organic lemon emulsion	1	0	organic lemon emulsion
 strawberry layer	1	0	Strawberry Layer
 creamy love	1	0	Creamy Love!
 japanese	1	0	Japanese
 hydrolyzed canola	1	0	Hydrolyzed canola
 organic whole	1	0	ORGANIC WHOLE
-natural mod inhibitor	1	0	Natural Mod Inhibitor
 pineapple emulsion	1	0	pineapple emulsion
 organic shell	1	0	organic shells
 unsmoked	1	0	unsmoked
@@ -4591,7 +3092,6 @@ tortilla pocket	1	0	tortilla pockets
 roasted vegetable in varying proportion	1	0	Roasted vegetables in varying proportions
 waffle fry	1	0	Waffle Fries
 southwest	1	0	southwest
-lemon buttercream	1	0	LEMON BUTTERCREAM
 donut ingredient	1	0	donut ingredients
 both	1	0	both
 halved	1	0	halved
@@ -4623,7 +3123,6 @@ potato 1	1	0	potato 1
 chopped snicker	1	0	chopped snickers
 barbeque	1	0	Barbeque
 hog	1	0	hog
-dark red kidney	1	0	dark red kidney
 fumeric	1	0	fumeric
 guanosine	1	0	guanosine
 corn dioxide	1	0	corn dioxide
@@ -4646,12 +3145,10 @@ mesenteroide	1	0	mesenteroides
 organic sheep	1	0	ORGANIC SHEEP'S
 natural derived color	1	0	Natural Derived Colors
 all purpose	1	0	all purpose
-california chili pod	1	0	California chili pods
 add food enhancer	1	0	ADD FOOD ENHANCER
 square	1	0	Squares
 from plant	1	0	from plants
 no 4	1	0	No.4
-lucuma fruit powder	1	0	Lucuma fruit powder
 activated carbon	1	0	ACTIVATED CARBON
 butterscotch flavored drop	1	0	butterscotch flavored drops
 non-animal source	1	0	Non-Animal Source
@@ -4673,26 +3170,17 @@ additive derived from plant	1	0	Additive derived from plant
 pot roast	1	0	pot roast
 taboule	1	1	Taboulé
 green gram whole	1	0	Green Gram Whole
-dark brown color	1	0	dark brown color
 corn ball	1	0	corn balls
 concentrate color	1	0	concentrates colours
 fully cooked boneless	1	0	fully cooked boneless
-semi sweet	1	0	Semi Sweet
 marion	1	0	marion
 blended fruit powder	1	0	Blended Fruit Powder
 organic nonfat	1	0	Organic nonfat
 super soft	1	0	super soft
-sodium silicon aluminate	1	0	sodium silicon aluminate
 hcl	1	0	hcl
-fd&c food color	1	0	fd&c food colors
-unsweetened choc	1	0	unsweetened choc
 corn derivative	1	0	corn derivative
-organic aronia berry	1	0	organic aronia berry
-red gem	1	0	red gems
-strawberry lemonade	1	0	strawberry lemonade
 dried corn husk	1	0	Dried corn husks
 aged	1	0	aged
-red dragonfruit puree	1	0	RED DRAGONFRUIT PUREE
 corn acid	1	0	corn acid
 chili color	1	0	chili color
 red clover blossom	1	0	red clover blossoms
@@ -4701,32 +3189,25 @@ whole roasted	1	0	Whole Roasted
 confectionary	1	0	CONFECTIONARY
 lactic acid preservative	1	0	lactic acid preservative
 distilled grain	1	0	DISTILLED GRAIN
-pitted kalamata	1	0	pitted kalamata
 belgian dark	1	0	Belgian dark
 fig puree min	1	0	fig puree min
 natural fermentation	1	0	NATURAL FERMENTATION
 selected corn treated	1	0	SELECTED CORN TREATED
-fd&c yellow 4	1	0	FD&C YELLOW NO. 4
 white mold	1	0	WHITE MOLD
 dehydrated granular	1	0	DEHYDRATED GRANULAR
 ingredient not in regular half half	1	0	INGREDIENT NOT IN REGULAR HALF & HALF
 may be sweetened	1	0	MAY BE SWEETENED
 partially made	1	0	PARTIALLY MADE
-canola safflower	1	0	CANOLA SAFFLOWER
 organic pekoe	1	0	ORGANIC PEKOE
 jam of mixed fruit	1	0	JAM OF MIXED FRUITS
 less than of the following	1	0	less than of the following
 snack ring	1	0	SNACK RING
 hard winter	1	0	HARD WINTER
 three meat	1	0	THREE MEATS
-fd&c red 10	1	0	FD&C RED #10
-semi sweet choc	1	0	SEMI SWEET CHOC
 from non-meat source	1	0	from non-meat sources
 segment	1	0	segments
 stone ground white corn treated	1	0	Stone ground white corn treated
-natural hickory smoked	1	0	natural hickory smoked
 crust premix	1	0	crust premix
-aronia fruit	1	0	aronia fruit
 vegetable derived color	1	0	vegetable derived color
 polsorbate 80	1	1	polsorbate 80
 dipteryx alata	1	2	Dipteryx alata
@@ -4735,9 +3216,7 @@ previously frozen	1	1	Previously frozen
 organic cepe	1	1	organic cepes
 nongmo horchata	1	1	non-gmo horchata
 7 drain	1	1	7 drain
-celery potsticker	1	1	celery potstickers
 natural flaver organic organic powder	1	1	natural flaver organic organic powder
-organic anaheim	1	1	organic anaheim
 rbgh-free nonfat	1	1	rbgh-free non-fat
 amazing grass powder	1	1	amazing grass powder
 sweet potato latke	1	1	Sweet potato latkes
@@ -4745,7 +3224,6 @@ potato knish	1	1	Potato knishes
 aji puree	1	1	aji puree
 northern style cornbread	1	1	northern style cornbread
 kale ingredient may vary by seasonal availability	1	1	kale ingredients may vary by seasonal availability
-breaded eggplant circle	1	2	BREADED EGGPLANT CIRCLES
 apple fruit drop	1	2	APPLE FRUIT DROPS
 steam sterilized	1	2	STEAM STERILIZED
 steam pasterization	1	2	STEAM PASTERIZATION
@@ -4764,8 +3242,6 @@ blue marble jack	1	1	Blue Marble Jack
 add a trivial amount of total fat per serving	1	1	ADDS A TRIVIAL AMOUNT OF TOTAL FAT PER SERVING
 mozarlla perle	1	1	MOZARLLA PERLE
 reverse osmosis purified nater	1	1	REVERSE OSMOSIS PURIFIED NATER
-gingerbread crumble	1	1	GINGERBREAD CRUMBLE
-organic freeze-dried dragonfruit powder	1	1	ORGANIC FREEZE-DRIED DRAGONFRUIT POWDER
 veganaise	1	1	VEGANAISE
 organic chili lime garnish	1	1	ORGANIC CHILE LIME GARNISH
 organic aai powder	1	1	ORGANIC AAI POWDER
@@ -4822,7 +3298,6 @@ tran fat og	0	0	Trans Fat Og
 dessert	0	0	DESSERTS
 plant based emulsifier	0	0	plant based emulsifier
 organically grown ingredient	0	0	organically grown ingredients
-dark choc compound	0	0	Dark Choc Compound
 pisum sativum	0	1	PISUM SATIVUM
 fresco	0	0	FRESCO
 natural identical	0	0	Natural Identical
@@ -4845,7 +3320,6 @@ fact	0	1	facts
 total weight	0	0	total weight
 than of mono	0	0	than of mono
 cup	0	0	cup
-choc paste	0	0	Choc Paste
 fruit product	0	0	FRUIT PRODUCTS
 monocalcium ph	0	0	monocalcium ph
 ol	0	0	ol
@@ -4878,7 +3352,6 @@ choco creme	0	0	CHOCO CREME
 msc	0	0	msc
 good	0	0	good
 cure or	0	0	cure or
-dark choc	0	0	dark choc
 iron oxide red	0	0	iron oxide red
 puree de fruit	0	0	purée de fruit
 caramelized	0	0	caramelized
@@ -4916,7 +3389,6 @@ fat i	0	0	fat i
 citr	0	1	citr
 hull	0	0	Hull
 caramel pigment	0	0	caramel pigment
-red 7 lake	0	0	red 7 lake
 mango in varying proportion	0	0	mango in varying proportions
 fatty	0	0	fatty
 total of vegetable	0	0	total of vegetables
@@ -4975,7 +3447,6 @@ other food-grade ingredient	0	0	other food-grade ingredients
 permitted non organic ingredient	0	0	Permitted non organic ingredient
 cytidine	0	0	CYTIDINE
 meat product	0	0	meat product
-aronia powder	0	0	aronia powder
 sweet corn in grain	0	0	Sweet corn in grains
 nutritional	0	0	NUTRITIONAL
 mono emulsifier	0	0	mono emulsifiers
@@ -4986,7 +3457,6 @@ good life	0	0	Good life
 sterol	0	0	sterol
 plant based sweetener	0	0	Plant Based Sweetener
 monocalcium p	0	0	monocalcium p
-white choc	0	0	White Choc
 color effect	0	0	coloring effect
 kologisk ingredien	0	1	Økologisk ingrediens
 ses	0	1	ses
@@ -4994,11 +3464,8 @@ cell	0	0	cells
 protected from light	0	0	protected from light
 pdo	0	0	pdo
 omega 6	0	0	oméga 6
-red 6 lake	0	0	red 6 lake
 color safflower concentrate	0	0	colouring safflower concentrate
-as magnesium malate	0	0	as Magnesium Malate
 herbal	0	0	herbal
-as cognizin	0	0	As Cognizin
 product that	0	0	Products that
 acid acid	0	0	acid acid
 sodium c	0	0	sodium c
@@ -5019,6 +3486,7 @@ c acid	0	0	C Acid
 hop product	0	0	hop products
 trace mineral complex	0	0	Trace Mineral Complex
 a oryzae	0	0	A. oryzae
+no added sugar	0	0	NO ADDED SUGAR
 decaffeinated roast	0	0	decaffeinated roast
 vegetable each day	0	0	vegetables each day
 calorie 80	0	0	Calories 80
@@ -5034,7 +3502,6 @@ organic cotton	0	0	Organic cotton
 carbonate ammonium acid	0	0	carbonate ammonium acid
 sodium bi	0	0	Sodium Bi
 yellow sunset fcf	0	0	yellow sunset fcf
-mono a	0	0	mono - a
 monosodium g	0	0	MONOSODIUM G
 acidity regulator as permitted food conditioner	0	0	acidity regulator as permitted food conditioner
 vegetarian	0	0	vegetarians
@@ -5047,7 +3514,6 @@ thickener agent	0	0	thickener agent
 usda organic	0	0	usda organic
 dark compound	0	0	Dark Compound
 betapower	0	0	BetaPower
-butterscotch piece	0	0	butterscotch pieces
 non-animal origin	0	0	Non-Animal Origin
 baking paper	0	0	baking paper
 acidity regulator acid	0	0	Acidity Regulator Acid
@@ -5056,7 +3522,6 @@ rapeseed in varying amount	0	0	rapeseed in varying amounts
 product organically grown	0	0	Product organically grown
 as prepared	0	0	as prepared
 2 serving	0	0	● 2 servings
-white choc compound	0	0	White Choc Compound
 dimagnesium malate	0	0	DiMagnesium Malate
 super green	0	0	Super Greens
 whole fruit puree	0	0	Whole fruit puree
@@ -5066,7 +3531,6 @@ mix fruit	0	0	MIX FRUIT
 preservative agent	0	0	Preservative Agent
 malt concentrate	0	0	Malt Concentrate
 spring	0	0	spring
-complex food additive	0	0	complex food additive
 energy drink	0	0	ENERGY DRINK
 ail des our	0	1	ail des ours
 certified organically grown	0	0	Certified organically grown
@@ -5089,7 +3553,6 @@ cocktail	0	0	cocktails
 color retention agent	0	0	Colour Retention Agent
 steam	0	1	Steam
 great	0	0	great
-wood smoked	0	0	Wood smoked
 veggie powder blend	0	0	VEGGIE POWDER BLEND
 sinensis	0	0	sinensis
 potato mash	0	0	Potato Mash
@@ -5116,8 +3579,6 @@ fat in varying proportion	0	0	fats in varying proportions
 concentrated safflower	0	0	Concentrated Safflower
 calcium disodium e	0	0	calcium disodium e
 sp k	0	0	Sp.k
-popping boba	0	0	popping boba
-amarillo no 6	0	0	amarillo No. 6
 see top	0	0	see top
 lactic concentrate	0	0	lactic concentrate
 permitted artificial food color	0	0	Permitted Artificial Food Colors
@@ -5140,7 +3601,6 @@ shoot	0	0	shoot
 which is fermented	0	0	which is fermented
 per portion	0	0	per portion
 prepared and	0	0	prepared and
-choc flake	0	0	choc flakes
 whole cell	0	0	whole cell
 lemon yellow	0	0	lemon yellow
 as packed	0	0	as packed
@@ -5159,7 +3619,6 @@ vegetable derived emulsifier	0	0	vegetable derived emulsifier
 bake	0	1	BAKE
 filling agent	0	0	filling agent
 layer	0	0	Layer
-wood rosin	0	0	wood rosin
 blend of pasteurized cow	0	0	blend of pasteurised cow's
 double concentrated	0	0	double concentrated
 omega 9	0	0	omega 9
@@ -5172,9 +3631,9 @@ permitted food additive of plant	0	0	permitted food additives of plants
 dried whole	0	0	Dried whole
 fat in the lactic part	0	0	fat in the lactic part
 vegetable derived	0	0	vegetable derived
-equivalent to plant sterol	0	0	equivalent to plant sterols
 oi	0	0	Oi
 partially reconstituted vegetable	0	0	Partially Reconstituted Vegetables
+tran fatty acid	0	0	trans fatty acids
 clear	0	0	clear
 dried vegetable in varying proportion	0	0	dried vegetables in varying proportions
 used as part of flavor agent	0	0	Used as part of flavouring agent
@@ -5183,18 +3642,15 @@ fat-reduced	0	0	fat-reduced
 not more than	0	0	not more than
 energy per	0	0	ENERGY PER
 blood	0	0	Blood
-smoked liquid	0	0	smoked liquid
 sweet dusting	0	0	Sweet Dusting
 mix berry	0	0	Mix berry
 pentahydrate	0	0	pentahydrate
 khorasan	0	0	khorasan
 organic fermented sprout blend	0	0	Organic fermented sprout blend
 polish	0	0	Polish
-amarillo no 5	0	0	AMARILLO NO.5
 by dried weight	0	0	by dried weight
 each drop	0	0	each drop
 farmed in vietnam	0	0	farmed in Vietnam
-nutritional additive	0	0	Nutritional additives
 raised in vietnam	0	0	raised in vietnam
 lactic agent	0	0	lactic agent
 pulp from concentrate	0	0	pulp from concentrate
@@ -5212,7 +3668,6 @@ lp	0	1	lp
 hand	0	0	hands
 drink responsibly	0	0	drink responsibly
 total less than	0	0	total less than
-san colorant	0	0	SANS COLORANTS
 mark	0	0	mark
 made using product	0	0	Made using product
 hydrated	0	0	hydrated
@@ -5267,7 +3722,6 @@ protected from heat	0	0	protected from heat
 all shell part	0	0	all shell parts
 safflower yellow	0	0	safflower yellow
 mix fruit pulp	0	0	Mix fruit Pulp
-vegan meat substitute	0	0	vegan meat substitute
 edible decoration	0	0	Edible Decorations
 store upright	0	1	Store upright
 sensitivity	0	1	sensitivities
@@ -5295,7 +3749,6 @@ full	0	0	full
 sheep string	0	0	Sheep string
 lemon whole	0	0	lemon whole
 oryzae	0	0	oryzae
-praline filled	0	0	praline filled
 disodium i	0	0	disodium i
 tomato p	0	0	TOMATO P
 calcium d	0	0	CALCIUM D
@@ -5306,6 +3759,7 @@ iron as	0	0	Iron as
 wood	0	0	wood
 strain	0	0	strain
 1 pouch	0	0	1 pouch
+no artificial color	0	0	no artificial colours
 serving size 1 cup	0	0	serving size 1 cup
 1 billion cfu/serving	0	0	1 billion CFU/serving
 protect from light	0	0	protect from light
@@ -5325,10 +3779,8 @@ free-range yellow	0	0	free-range yellow
 partially defatted	0	0	partially defatted
 material	0	0	Material
 low calorie	0	0	low calorie
-fd&c amarillo 5	0	0	FD&C amarillo #5
 prefried	0	0	prefried
 baking improver	0	0	Baking Improver
-raw lucuma	0	0	raw lucuma
 sunflower blossom	0	0	SUNFLOWER BLOSSOMS
 west	0	0	west
 occur	0	0	occurs
@@ -5351,7 +3803,6 @@ protect from heat and	0	0	protect from heat and
 delta	0	0	delta
 strach	0	0	strach
 s cerevisiae	0	0	S. cerevisiae
-forest fruit puree	0	0	forest fruit puree
 filet	0	0	filet
 for food purpose	0	0	For food purposes
 food additive used are of plant	0	0	Food Additives Used Are Of Plant
@@ -5407,7 +3858,6 @@ supplement	0	0	Supplement
 skin conditioner	0	0	skin conditioner
 organically cultivated	0	0	Organically cultivated
 nte	0	0	nte
-as calcium malate	0	0	as Calcium Malate
 sulfate monohydrate	0	0	sulfate monohydrate
 com vegan	0	0	COM VEGAN
 organic apple pomace	0	0	organic apple pomace
@@ -5426,7 +3876,6 @@ never from concentrate	0	0	Never from concentrate
 dihydrate	0	0	Dihydrate
 alaska	0	0	Alaska
 partially minced	0	0	partially minced
-salted dark choc compound	0	0	Salted Dark Choc Compound
 preparation de fruit	0	0	préparation de fruits
 hydrolyzed pearl	0	0	Hydrolyzed Pearl
 or sheep	0	0	/or sheep
@@ -5469,7 +3918,6 @@ rind is not edible	0	0	rind is not edible
 horse	0	0	horse
 red fd	0	0	red fd
 vegan fermentation	0	0	vegan fermentation
-raw lucuma fruit	0	0	Raw Lucuma Fruit
 from time to time	0	0	from time to time
 mixture of	0	0	mixture of
 dog	0	0	dog
@@ -5508,7 +3956,6 @@ stabilizer agent	0	0	Stabilizer Agent
 3 serving	0	0	3 servings
 plant emulsifier	0	0	Plant Emulsifiers
 berry bite	0	0	Berry Bites
-compound colorant	0	0	compound colorants
 ferment lactic	0	0	ferments lactic
 protect	0	0	protect
 bottom heat	0	0	bottom heat
@@ -5531,9 +3978,7 @@ responsibly	0	0	responsibly
 curd powder	0	0	CURD POWDER
 love it	0	0	love it
 not after	0	0	not after
-from magnesium malate	0	0	from Magnesium Malate
 magnesium chelate	0	0	Magnesium Chelate
-multi grain	0	0	multi grain
 wi	0	0	wi
 pasteurized condensed	0	0	Pasteurized condensed
 which carbohydrate	0	0	which carbohydrate
@@ -5547,26 +3992,20 @@ animal origin	0	0	animal origin
 radish red	0	0	Radish Red
 plant-based piece	0	0	plant-based pieces
 burger meat	0	0	burger meat
-organic aquamin	0	0	Organic Aquamin
 goat curd	0	0	goat curd
 pastry conditioner	0	0	Pastry Conditioner
 moisture retainer	0	0	moisture retainer
 vegetarian origin	0	0	Vegetarian Origin
 oil in varying proportion	0	0	Oil in Varying Proportions
-as aquamin	0	0	as Aquamin
 ammonium b	0	0	ammonium b
-caramel iv color	0	0	Caramel IV Color
 strained	0	0	strained
 queen	0	0	queen
 all additive used are of plant	0	0	ALL ADDITIVES USED ARE OF PLANT
-beta vulgaris l	0	0	Beta vulgaris L
 mtcc 5856	0	0	MTCC 5856
 de mexico	0	0	de México
 identical to natural and artificial	0	0	identical to natural and artificial
 sal preservative	0	0	sal preservative
 double concentrate	0	0	double concentrate
-cherry additive	0	0	cherry additive
-colored choc drop	0	0	COLOURED CHOC DROPS <
 silicone resin	0	0	silicone resin
 aceto balsamico di modena g g	0	0	Aceto Balsamico di Modena g.g
 extender	0	0	Extender
@@ -5574,13 +4013,11 @@ breakfast crumble	0	0	breakfast crumble
 antioxidant green	0	0	Antioxidant Greens
 botanical blend	0	0	Botanical Blend
 chinese prickly ash	0	0	chinese prickly ash
-monosodium mate	0	0	monosodium mate
 acidity control	0	0	acidity control
 microbial origin	0	0	microbial origin
 hydrochloride monohydrate	0	0	hydrochloride monohydrate
 food color fd	0	0	food colors fd
 cholesterol free	0	0	cholesterol free!
-blueberry additive	0	0	blueberry additive
 drink cold	0	0	drink cold
 nature color	0	0	nature colour
 energy and	0	0	Energy and
@@ -5598,7 +4035,6 @@ see ingredient list for	0	0	See ingredient list for
 other processed product	0	0	other processed products
 5 gram	0	0	5 grams
 five grain blend	0	0	Five Grain Blend
-butter scotch	0	0	butter scotch
 himalayan pink	0	0	Himalayan Pink
 pulled	0	0	pulled
 religious belief	0	1	religious beliefs
@@ -5620,12 +4056,10 @@ per pack	0	0	per pack
 potato mixture	0	0	Potato Mixture
 food aid	0	0	food aids
 koncentreret skummetmaelk	0	2	Koncentreret skummetmælk
-acid solution	0	0	Acid Solution
 lowfat coca powder	0	0	low fat coca powder
 fat reduced coca powder	0	0	Fat Reduced Coca Powder
 made in new zealand from imported	0	0	MADE IN NEW ZEALAND FROM IMPORTED
 rbst free	0	2	rBST Free
-sodium chloride ip	0	0	Sodium Chloride IP
 naturally vegan	0	0	Naturally Vegan
 canola in varying proportion	0	0	canola in varying proportions
 total solid	0	0	Total solids
@@ -5648,10 +4082,8 @@ dehydrated garlic granular	0	0	dehydrated garlic granular
 b6 e b12	0	0	B6 e B12
 fleur	0	0	fleur
 sunflower i	0	0	SUNFLOWER I
-color beet red	0	0	colouring beet red
 heat on full power	0	0	Heat on full power
 highly defatted	0	0	highly defatted
-hawthorn berry fruit	0	0	hawthorn berry fruit
 kaffir leaf	0	0	ใบมะกรูด Kaffir Leaves
 strawberry flavor only	0	0	STRAWBERRY FLAVORS ONLY
 it fraction in varying proportion	0	0	it's fractions in varying proportions
@@ -5696,7 +4128,6 @@ whole peeled	0	0	Whole Peeled
 ferment 100 g product prepared from	0	0	ferments.100 g product prepared from
 powder mixture	0	0	Powder mixture
 permitted food additive of non-animal origin	0	0	PERMITTED FOOD ADDITIVES OF NON-ANIMAL ORIGIN
-fd&c amarillo 6	0	0	FD&C amarillo 6
 made using organic ingredient	0	0	made using organic ingredients
 plant based ingredient	0	0	Plant Based Ingredients
 citrus sp	0	0	Citrus sp
@@ -5739,7 +4170,6 @@ herbal mixture	0	0	herbal mixture
 see on the back	0	0	see on the back
 not made	0	0	not made
 tomato product	0	0	tomato products
-yellow tail	0	0	yellow tail
 sat fat less than	0	0	sat fat less than
 varying proportion by weight	0	0	varying proportions by weight
 sodium s	0	0	sodium s
@@ -5860,7 +4290,6 @@ tarra	0	1	TARRA
 ground peeled tom	0	1	GROUND PEELED TOM
 dried ye	0	1	DRIED YE
 modified cellulse	0	1	modified cellulse
-organic dough softener	0	1	Organic Dough Softener
 lignan	0	1	lignans
 edmame	0	1	edmame
 organic sprouted len	0	1	organic sprouted len

@@ -14,7 +14,7 @@ are never uploaded.
 | Page | What it does |
 |---|---|
 | **Check a label** (`/`) | Paste, photograph or type a label. Score, what's in it, sugar, calories, fat, salt, and a plain-words card for every risky ingredient. Recognizes cosmetics by itself. |
-| **Ingredients** (`/ingredients/`) | Search 50,873 food ingredient names, plus 552 pages with what the FDA, the EU and the WHO say. |
+| **Ingredients** (`/ingredients/`) | Search 52,321 food ingredient names, plus 552 pages with what the FDA, the EU and the WHO say. |
 | **Products** (`/products/`) | 416,454 US foods by brand, name or barcode, graded the same way ([where the data comes from](data-pipeline/README.md)). |
 | **How it works** (`/about/`) | The method and its limits, for visitors. |
 | **Settings and data** (`/account/`) | Light or dark, and data saved by the old recipe tools. |

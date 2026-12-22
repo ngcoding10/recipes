@@ -1,0 +1,299 @@
+# Substances the WHO's cancer agency (IARC) puts in group 1 (causes cancer), 2A (probably) or 2B (possibly).
+# Taken from the agency's published list of classifications (2019 PDF, monographs.iarc.who.int), plus acrolein, crotonaldehyde and
+# arecoline (vol. 128) and isoeugenol (vol. 134). Jobs, infections, fuels, dusts and mixtures are left out. A name that has its own
+# reviewed rating (src/data/additives.ts) keeps it. One line per substance: group <TAB> name|other name
+1	1,2-Dichloropropane
+1	1,3-Butadiene
+1	2-Naphthylamine
+1	3,4,5,3',4'-Pentachlorobiphenyl|PCB-126
+1	4-Aminobiphenyl
+1	aristolochic acid|aristolochia|serpentaria|virginia snakeroot|birthwort
+1	Azathioprine
+1	Benzidine
+1	benzidine-based dye
+1	bis(chloromethyl)ether|chloromethyl methyl ether
+1	Busulfan
+1	Chlorambucil
+1	Chlornaphazine
+1	Cyclophosphamide
+1	Cyclosporine
+1	Diethylstilbestrol
+1	Ethylene oxide
+1	Etoposide
+1	Melphalan
+1	ortho-Toluidine|o-Toluidine
+1	Phenacetin
+1	Polychlorinated biphenyls
+1	Semustine
+1	Tamoxifen
+1	Thiotepa
+1	Treosulfan
+1	Trichloroethylene
+1	Vinyl chloride
+2A	1-Nitropyrene
+2A	1,2-Dimethylhydrazine
+2A	1,2,3-Trichloropropane
+2A	1,3-Propane sultone
+2A	2-Nitrotoluene
+2A	4-Chloro-ortho-toluidine
+2A	5-Methoxypsoralen
+2A	6-Nitrochrysene
+2A	acrolein
+2A	Adriamycin
+2A	Azacitidine
+2A	Bischloroethyl nitrosourea
+2A	Captafol
+2A	Chloral
+2A	Chloral hydrate
+2A	Chloramphenicol
+2A	Chlorozotocin
+2A	Cisplatin
+2A	Diazinon
+2A	Dichloromethane|Methylene chloride
+2A	dieldrin|aldrin
+2A	Diethyl sulfate
+2A	Dimethyl sulfate
+2A	Dimethylcarbamoyl chloride
+2A	Epichlorohydrin
+2A	Ethylene dibromide
+2A	Glycidol
+2A	Hydrazine
+2A	Malathion
+2A	Methyl methanesulfonate
+2A	N-Ethyl-N-nitrosourea
+2A	N-Methyl-N-nitrosourea
+2A	N-Methyl-N'-nitro-N-nitrosoguanidine
+2A	N-Nitrosodiethylamine
+2A	N-Nitrosodimethylamine
+2A	N,N-Dimethylformamide
+2A	Pioglitazone
+2A	Polybrominated biphenyls
+2A	Procarbazine hydrochloride
+2A	Styrene-7,8-oxide
+2A	Teniposide
+2A	Tetrabromobisphenol A
+2A	Tetrachloroethylene|Perchloroethylene
+2A	Tetrafluoroethylene
+2A	Vinyl bromide
+2A	Vinyl fluoride
+2B	1-Amino-2,4-dibromoanthraquinone
+2B	1-Bromopropane
+2B	1-Chloro-2-methylpropene
+2B	1-Hydroxyanthraquinone
+2B	1-tert-Butoxypropan-2-ol
+2B	1,1-Dimethylhydrazine
+2B	1,1,1,2-Tetrachloroethane
+2B	1,1,2,2-Tetrachloroethane
+2B	1,2-Dibromo-3-chloropropane
+2B	1,2-Dichloroethane
+2B	1,2-Diethylhydrazine
+2B	1,2-Epoxybutane
+2B	1,3-Dichloro-2-propanol
+2B	1,3-Dichloropropene
+2B	1,3-Dinitropyrene
+2B	1,4-Dichloro-2-nitrobenzene
+2B	1,4-Dioxane
+2B	1,6-Dinitropyrene
+2B	1,8-Dinitropyrene
+2B	2-Amino-4-chlorophenol
+2B	2-Chloronitrobenzene
+2B	2-Ethylhexyl acrylate
+2B	2-Methyl-1-nitroanthraquinone
+2B	2-Methylaziridine|Propyleneimine
+2B	2-Methylimidazole
+2B	2-Nitroanisole
+2B	2-Nitrofluorene
+2B	2-Nitropropane
+2B	2,3-Dibromopropan-1-ol
+2B	2,4-Diaminoanisole
+2B	2,4-Diaminotoluene
+2B	2,4-Dichloro-1-nitrobenzene
+2B	2,4-Dinitrotoluene
+2B	2,4-Hexadienal
+2B	2,6-Dimethylaniline
+2B	2,6-Dinitrotoluene
+2B	3-Chloro-2-methylpropene
+2B	3-Monochloro-1,2-propanediol
+2B	3-Nitrobenzanthrone
+2B	3,3'-Dichloro-4,4'-diaminodiphenyl ether
+2B	3,3'-Dichlorobenzidine
+2B	3,3'-Dimethoxybenzidine|ortho -Dianisidine
+2B	3,3'-Dimethylbenzidine|ortho -Tolidine
+2B	3,7-Dinitrofluoranthene
+2B	3,9-Dinitrofluoranthene
+2B	4-Chloro-ortho-phenylenediamine
+2B	4-Chloronitrobenzene
+2B	4-methyl-2-pentanone|mibk
+2B	4-Methylimidazole
+2B	4-Nitropyrene
+2B	4-Vinylcyclohexene
+2B	4-Vinylcyclohexene diepoxide
+2B	4,4'-Diaminodiphenyl ether
+2B	4,4'-Methylenedianiline
+2B	4,4'-Thiodianiline
+2B	5-Methylchrysene
+2B	5-Nitroacenaphthene
+2B	Acetaldehyde
+2B	Acetamide
+2B	Acrylonitrile
+2B	alpha-Methylstyrene
+2B	Amsacrine
+2B	Anthraquinone
+2B	Antimony trioxide
+2B	Aramite
+2B	arecoline
+2B	Auramine
+2B	Azaserine
+2B	Aziridine
+2B	Benzyl violet 4B
+2B	beta-Butyrolactone
+2B	beta-Myrcene|myrcene
+2B	beta-Propiolactone
+2B	Bleomycins
+2B	Bracken fern
+2B	Bromochloroacetic acid
+2B	Bromodichloromethane
+2B	Caffeic acid
+2B	Carbazole
+2B	Carbon tetrachloride
+2B	Carrageenan, degraded|Poligeenan
+2B	Catechol
+2B	Chlordane
+2B	Chlordecone|Kepone
+2B	Chlorendic acid
+2B	Chloroprene
+2B	Chlorothalonil
+2B	Chrysene
+2B	CI Acid Red 114
+2B	CI Basic Red 9
+2B	CI Direct Blue 15
+2B	cobalt sulfate|cobalt chloride
+2B	coconut oil diethanolamine condensate|coconut diethanolamide
+2B	crotonaldehyde|2-butenal
+2B	Cumene
+2B	Cycasin
+2B	Dacarbazine
+2B	Dantron
+2B	Daunomycin
+2B	Dibromoacetic acid
+2B	Dibromoacetonitrile
+2B	Dichloroacetic acid
+2B	Dichlorvos
+2B	Diethanolamine
+2B	Diglycidyl resorcinol ether
+2B	Digoxin
+2B	Dihydrosafrole
+2B	Diisopropyl sulfate
+2B	Dimethylarsinic acid
+2B	Disperse Blue 1
+2B	Ethyl acrylate
+2B	Ethyl methanesulfonate
+2B	Ethylbenzene
+2B	ethylene dichloride
+2B	Fumonisin B1
+2B	Furfuryl alcohol
+2B	Glu-P-1
+2B	Glu-P-2
+2B	Glycidaldehyde
+2B	Griseofulvin
+2B	HC Blue No. 1
+2B	Heptachlor
+2B	Hexachlorobenzene
+2B	Hexachloroethane
+2B	Hexamethylphosphoramide
+2B	Hydrochlorothiazide
+2B	Isobutyl nitrite
+2B	isoeugenol
+2B	Isoprene
+2B	isopropylbenzene
+2B	Lasiocarpine
+2B	Magenta
+2B	MeIQx
+2B	Melamine
+2B	Merphalan
+2B	Methyl acrylate
+2B	Methyl isobutyl ketone
+2B	Methylarsonic acid
+2B	Methylazoxymethanol acetate
+2B	Methylthiouracil
+2B	Metronidazole
+2B	Michler's base
+2B	Mirex
+2B	Mitomycin C
+2B	Mitoxantrone
+2B	Molybdenum trioxide
+2B	Monocrotaline
+2B	N-Methyl-N-nitrosourethane
+2B	N-Nitrosodi-n-butylamine
+2B	N-Nitrosodi-n-propylamine
+2B	N-Nitrosodiethanolamine
+2B	N-Nitrosomethylethylamine
+2B	N-Nitrosomethylvinylamine
+2B	N-Nitrosomorpholine
+2B	N-Nitrosopiperidine
+2B	N-Nitrosopyrrolidine
+2B	N-Nitrososarcosine
+2B	N,N- Dimethyl-p-toluidine
+2B	N,N-Dimethylacetamide
+2B	N,N'-Diacetylbenzidine
+2B	Nafenopin
+2B	nickel
+2B	Niridazole
+2B	Nitrilotriacetic acid
+2B	Nitrobenzene
+2B	Nitrofen
+2B	Nitromethane
+2B	Ochratoxin A
+2B	ortho-Aminoazotoluene|o-Aminoazotoluene
+2B	ortho-Anisidine|o-Anisidine
+2B	ortho-Phenylenediamine|o-Phenylenediamine
+2B	ortho-Phenylenediamine dihydrochloride|o-Phenylenediamine dihydrochloride
+2B	Oxazepam
+2B	para-Aminoazobenzene|p-Aminoazobenzene
+2B	para-Chloroaniline|p-Chloroaniline
+2B	para-Cresidine|p-Cresidine
+2B	para-Dichlorobenzene|p-Dichlorobenzene
+2B	para-Dimethylaminoazobenzene|p-Dimethylaminoazobenzene
+2B	para-Nitroanisole|p-Nitroanisole
+2B	Parathion
+2B	Pentosan polysulfate sodium
+2B	Perfluorooctanoic acid
+2B	Phenazopyridine hydrochloride
+2B	Phenobarbital
+2B	Phenolphthalein
+2B	Phenoxybenzamine hydrochloride
+2B	Phenyl glycidyl ether
+2B	Phenytoin
+2B	Ponceau 3R
+2B	Ponceau MX
+2B	Primidone
+2B	propylene oxide
+2B	Propylthiouracil
+2B	Pyridine
+2B	Quinoline
+2B	Riddelliine
+2B	Sodium ortho-phenylphenate
+2B	Sterigmatocystin
+2B	Streptozotocin
+2B	Sulfallate
+2B	Sulfasalazine
+2B	Tetrachlorvinphos
+2B	Tetrahydrofuran
+2B	Tetranitromethane
+2B	Thioacetamide
+2B	Thiouracil
+2B	Toluene diisocyanates
+2B	Toxaphene|Polychlorinated camphenes
+2B	trans,trans-2,4-hexadienal|2,4-hexadienal, trans,trans|sorbic aldehyde
+2B	Triamterene
+2B	Trichlormethine|Trimustine hydrochloride
+2B	Trichloroacetic acid
+2B	Trimethylolpropane triacrylate
+2B	Trp-P-1
+2B	Trp-P-2
+2B	Trypan blue
+2B	Vanadium pentoxide
+2B	vinyl acetate monomer
+2B	Vinylidene chloride
+2B	Zalcitabine
+2B	Zidovudine

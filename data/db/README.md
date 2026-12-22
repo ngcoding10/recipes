@@ -11,6 +11,8 @@
 | `inci.json` | 22,286 cosmetic ingredient names | Open Beauty Facts / EU CosIng (ODbL) |
 | `annex.json` | Banned, restricted and approved cosmetic substances | EU CosIng annexes II–VI |
 | `nutrition-model.json` | Nutrition estimator | `scripts/db/features.mjs`, then `train-nutrition.py`, on USDA labels |
+| `extra-names.tsv` | Names read and rated by hand, one line per rating, for spellings no other list knows | Written by hand from `unrated.tsv` |
+| `iarc.tsv` | Every substance the WHO's cancer agency puts in group 1, 2A or 2B (jobs, infections, fuels and dusts left out). Comes right after the hand-reviewed entries, so no rule can file one of these under something harmless | [IARC list of classifications](https://monographs.iarc.who.int/list-of-classifications), 2019 PDF, plus volumes 128 and 134 |
 | `unrated.tsv` | Output: names nothing could rate, most common first. The to-do list. | |
 
 **Whole Foods.** 7,294 labels from Whole Foods and its 365 brand are in here, taken from the two open

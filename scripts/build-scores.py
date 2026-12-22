@@ -153,7 +153,7 @@ C|Selenium sulfide$|Selenium sulfide is listed by the US NTP as reasonably antic
 L|Chlorine bleach (hypochlorite)$|Reacts with organic matter to form chloroform (IARC 2B) and other disinfection by-products; the EU banned chlorine as a flour bleach.
 L|2-Butoxyethanol$|Caused liver tumours (haemangiosarcoma) in male mice in an NTP study; IARC Group 3.
 L|Fluoride$|An NTP rat study (1990) found equivocal evidence of bone tumours in male rats; IARC Group 3. Strong evidence that it prevents tooth decay.
-C|Amaranth (Red 2)$|The US banned it in 1976 after rat studies suggested tumours; the EU allows it only in aperitif wines and fish roe.
+C|Red 2 (amaranth dye)$|The US banned it in 1976 after rat studies suggested tumours; the EU allows it only in aperitif wines and fish roe.
 C|Red 2G$|Converts to aniline (IARC 2A) in the body; the EU suspended it in 2007.
 """
 

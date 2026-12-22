@@ -2,36 +2,36 @@
  "built": "2026-12-22",
  "words": 45349,
  "languages": 17,
- "food": 50873,
+ "food": 52321,
  "cosmetics": 24145,
- "names": 71055,
- "wholeFoods": 4811,
- "reviewed": 343,
- "explained": 253,
+ "names": 72706,
+ "wholeFoods": 4861,
+ "reviewed": 344,
+ "explained": 258,
  "foodTiers": [
-  24145,
-  17199,
-  4781,
-  4748
+  24146,
+  17706,
+  5160,
+  5309
  ],
  "cosmeticTiers": [
-  14557,
-  4266,
+  14553,
+  4264,
   470,
-  4852
+  4858
  ],
  "foodBasis": [
-  2953,
+  3120,
   3609,
-  44311
+  45592
  ],
  "cosmeticBasis": [
-  983,
-  2578,
-  20584
+  1054,
+  2512,
+  20579
  ],
  "labels": 1171475,
- "usMentionsRated": 99.57,
- "wfMentionsRated": 99.36,
+ "usMentionsRated": 99.7,
+ "wfMentionsRated": 99.48,
  "wfLabels": 7294
 }

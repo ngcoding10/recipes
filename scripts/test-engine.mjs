@@ -110,6 +110,42 @@ test('a risky additive cannot hide inside a longer phrase', () => {
   for (const x of ['puffed amaranth', 'amaranth seed', 'acetylated monoglycerides', 'choline bitartrate', "Frank's hot sauce", 'bacon flavor', 'pepperoni seasoning', 'natural flavors and colors', 'swiss chard']) assert.deepEqual(reds(x), [], x);
   const split = E.analyze('Ingredients: soybean oil with TBHQ', { kind: 'food' }).items; eq(split.length, 2); eq(split[1].rating.tier, 3); eq(split[0].tier, 1, 'the oil is not blamed for the TBHQ');
 });
+test('names that used to be read wrongly', () => {
+  const is = { // expected rating → names as printed
+    'Refined (enriched) flour': ['unbromated flour', 'wheat flour-unbleached', 'enriched unbleached unbromated wheat flour'], 'Whole grains': ['unbleached unbromated whole wheat flour'], 'Bleached flour': ['bleached unbromated flour', 'enriched bleach flour'],
+    'Flavoring substance': ['santalyl phenylacetate', 'p,alpha,alpha-trimethylbenzyl alcohol', 'geranyl acetate'], 'Tocopherols (vitamin E)': ['dl-alpha-tocopheryl acetate'], 'Acetate preservatives': ['sodium diacetate', 'acetic acid'], 'Alcohol (ethanol)': ['ethyl alcohol'],
+    'Allura red (Red 40)': ['cred #40', 'FD&C rd 40', 'red 40lake', 'red fd&c 40', 'red 40 lake', 'color added red 40'], 'Tartrazine (Yellow 5)': ['FD&C colors yellow #5 lake', 'yellow5', 'FD&C 5', 'yelow 5'], 'Sunset yellow (Yellow 6)': ['artificial color yellow #6', 'yellow fd&c 6'], 'Brilliant blue (Blue 1)': ['blu 1', 'blue i lake'], 'Artificial color (not named)': ['fd&c yellow', 'fd&c red 5', 'artificial green color'],
+    'Red meat': ['beef including beef juices', 'baby pork back rib in sauce', 'meat from feral swine'], 'Cheese': ['unsmoked provolone cheese', 'provolone cheese not smoked'], 'Processed meat': ['smoked bacon', 'smoked turkey breast', 'uncured smoked ham'], 'Milk': ['condensed skim milk', "full cream cow's milk"], 'Sugar': ['sweetened condensed skim milk', 'condensed milk', 'maraschino cherries', 'yogurt coating', 'cane sugar1'], 'Prepared food': ['breaded chicken patty', 'dark chocolate ice cream', 'egg substitute', 'yogurt pretzel balls'],
+    'TBHQ': ['tbqh', 'tenox'], 'Polysorbate 80': ['polisorbate 80'], 'Carrageenan': ['cargeenan'], 'Sucralose': ['sucrlose'], 'Sulfites': ['sulfurous anhydride'], 'Taurine': ['oftaurine'], 'Mono- and diglycerides of fatty acids': ['mono', 'glycerol esters of fatty acids', 'diglycerides of fatty acids'],
+    'Smoked foods': ['smoked paprika powder', 'smoked gouda cheese', 'smoked oysters', 'hardwood smoked sugar', 'ground chipotle', 'smoked garlic'],
+    'Olive oil': ['oil olive'], 'Artificial flavor': ['natural and artificial pomegranate'], 'Broth and stock': ['chicken soup powder'], 'Vegetables': ['dried wheat grass'], 'Brominated vegetable oil': ['bromonated soybean oil'], 'Gum base': ['chicle'], 'Glycerol ester of wood rosin': ['rosin'], 'Dried fruit': ['raisin', 'golden raisins'], 'Fruit': ['cotton candy grapes'], 'L-carnitine': ['l-cartine'], 'Calcium disodium EDTA': ['calcium disodium ethylenediaminetetraacetic acid'],
+    'Maltodextrin': ['malto-dextrins'], 'Sodium / calcium stearoyl lactylate': ['sodium stearyl lactate'], 'Fully hydrogenated / interesterified fat': ['interesterifled soybean oil'], 'Butter and ghee': ['enzyme modified butter'], 'Propionates': ['cultured dextrose'], 'Annatto': ['annatto color'], 'Sodium bicarbonate / carbonates': ['ins 500ii'],
+  };
+  for (const [name, list] of Object.entries(is)) for (const x of list) eq(E.lookup(x)?.rating.name, name, x);
+  for (const x of ['non hydrogenated vegetable oil blend', 'sulfite free coconut', 'non-dairy cocoa butter', 'non-hydrogenated margarine', 'trans fat free shortening', 'non-alcoholic beer']) ok((E.lookup(x)?.rating.tier ?? 0) < 2, x);
+  ok(!E.lookup('non-dairy') && !E.lookup('no preservatives added'), 'a claim is not an ingredient');
+  ok(E.lookup("no nitrites added")?.rating.name === 'Processed meat', 'only cured meat says this');
+});
+test('brackets and roles are read in context', () => {
+  const sc = (x) => E.analyze('Ingredients: ' + x); const red = (x) => sc(x).concerns.filter((i) => i.tier === 3).map((i) => i.rating.name);
+  for (const x of ['sugar, gelatin (pork)', 'collagen peptides (bovine)', 'gelatin (from beef)', 'water, natural flavor (beef)', 'cheese (milk, enzymes (porcine))', 'collagen (grass-fed bovine hide)', 'bovine colostrum', 'oats, amaranth', 'ferrous sulfite', 'hydrolyzed yeast protein']) eq(red(x).join(), '', x);
+  for (const x of ['meatballs (beef, water)', 'filling (pork, salt)', 'gelatin, pork', 'pork', 'broth (water, pork)', 'beef (beef, salt)']) ok(x.startsWith('broth') || red(x).includes('Red meat'), x);
+  ok(!red('chocolate, caramel (sugar, corn syrup, milk, butter)').length); ok(red('water, caramel color').length && red('sugar, caramel').length, 'a bare caramel may be the dye');
+  for (const x of ['colour (amaranth, tartrazine)', 'colour: amaranth', 'sugar, colour amaranth']) ok(red(x).includes('Red 2 (amaranth dye)'), x);
+});
+test('an ordinary word next to a risky name does not change its rating', () => {
+  const words = [(x) => x + ' powder', (x) => 'natural ' + x, (x) => 'organic ' + x, (x) => 'added ' + x, (x) => x + ' blend', (x) => x + ' solution', (x) => 'contains ' + x, (x) => x + ' (preservative)', (x) => 'less than 2% of ' + x]; let n = 0; const lost = [];
+  for (const a of L.ADDITIVES) { const d = [a.domain ?? 'any'].flat(); if (!d.includes('any') && !d.includes('food')) continue;
+    for (const al of a.aliases) { if (al.length < 4 || al.endsWith('-') || /^e\d|^\d/.test(al) || !(E.lookup(al)?.rating.tier >= 2)) continue; for (const f of words) { n++; if (!E.analyze('Ingredients: ' + f(al)).flat.some((i) => i.rating?.tier >= 2)) lost.push(f(al)); } } }
+  ok(n > 7000 && lost.length / n < 0.012, `${lost.length} of ${n} lost: ${lost.slice(0, 12).join('; ')}`);
+});
+test('no substance on the cancer agency list is filed under something harmless', () => {
+  const rows = readFileSync(join(ROOT, 'data/db/iarc.tsv'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')); ok(rows.length > 280);
+  for (const l of rows) for (const x of l.split('\t')[1].split('|')) { const r = E.lookup(x)?.rating; ok(r?.carc && r.tier === 3, `${x} → ${r?.name}`); }
+  for (const x of ['isoeugenol', 'furfuryl alcohol', 'propylene oxide', 'pyridine', 'myrcene', 'hydrazine', 'serpentaria']) ok(E.analyze(`Ingredients: water, ${x}`).score <= 24, x);
+  for (const x of ['raisins', 'mustard', 'nickel-free salt', 'styrian pumpkin seed oil', 'chromium picolinate', 'cobalamin', 'furfuryl acetate', 'coconut oil', 'ion exchange whey protein isolate', 'corn endosperm oil', 'edta']) ok(!E.lookup(x)?.rating.carc, x);
+  for (const x of ['perfluorohexane', 'octafluorocyclobutane', 'styrene-divinylbenzene resin', 'glutaraldehyde', 'toluene', 'dimethylamine-epichlorohydrin copolymer']) ok((E.lookup(x)?.rating.tier ?? 0) >= 2, x);
+});
 test('sugar, calories, fat, salt, fibre and protein rows', () => {
   const f = (t, o) => Object.fromEntries(E.analyze('Ingredients: ' + t, o).facts.map((x) => [x.id, x]));
   const cola = f('carbonated water, high fructose corn syrup, caramel color, phosphoric acid'); eq(cola.sugar.level, 3); ok(cola.sugar.estimated && !cola.sugar.good);

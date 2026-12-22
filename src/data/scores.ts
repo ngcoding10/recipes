@@ -393,7 +393,7 @@ export const SCORES: Record<string, [ScoreSpec] | [ScoreSpec, ScoreSpec]> = {
   "Urea": [[92]],
   "Castor oil": [[85]],
   "Phytic acid": [[90]],
-  "Amaranth (Red 2)": [[0, "classified", "The US banned it in 1976 after rat studies suggested tumours; the EU allows it only in aperitif wines and fish roe."]],
+  "Red 2 (amaranth dye)": [[0, "classified", "The US banned it in 1976 after rat studies suggested tumours; the EU allows it only in aperitif wines and fish roe."]],
   "Red 2G": [[0, "classified", "Converts to aniline (IARC 2A) in the body; the EU suspended it in 2007."]],
   "Patent Blue V": [[55]],
   "Withdrawn synthetic food dyes": [[15]],

@@ -109,10 +109,14 @@ Essential oils rich in estragole, methyleugenol or safrole|link|1|Strong plant o
 Pulegone and beta-myrcene|possible|2|Natural compounds in mint oils and hops.|Both are listed as possible carcinogens from animal studies.
 Chlorine bleach (hypochlorite)|link|2|Bleach, used to disinfect.|It reacts with food to make traces of chloroform, a possible carcinogen.
 Fluoride|link|1|The cavity fighter in toothpaste and some water.|One old rat study had an unclear bone tumour signal, so the no-risk rule flags it. It really does protect teeth, so talk to a dentist before skipping it.
-Amaranth (Red 2)|possible,us|2|An old red dye.|The US banned it in 1976 after rat studies pointed to tumours.
+Red 2 (amaranth dye)|possible,us|2|An old red dye.|The US banned it in 1976 after rat studies pointed to tumours.
 Red 2G|probable,eu|3|A red dye once used in sausages.|Your body turns it into aniline, a probable carcinogen. Europe pulled it in 2007.
 Withdrawn synthetic food dyes|untested,us,eu|2|Dyes that aren't allowed in food any more.|Regulators took them off the list over safety. They shouldn't be in anything you buy.
 Veterinary antibiotics (delisted E-numbers)|untested,eu|2|Antibiotics once used as preservatives.|Using antibiotics in food helps breed resistant bacteria. They're off the list now.
+Known carcinogen (IARC group 1)|known|3|A chemical on the world cancer agency's list, in the top group.|It causes cancer in people. That's as sure as the list gets. It has no business in food.
+Probable carcinogen (IARC group 2A)|probable|3|A chemical on the world cancer agency's list, in the second-highest group.|It probably causes cancer in people. The animal proof is strong and the human proof is catching up.
+Possible carcinogen (IARC group 2B)|possible|2|A chemical on the world cancer agency's list, in the "possible" group.|It might cause cancer, mostly going by animal studies. This app doesn't gamble on "might".
+Industrial processing chemical|mystery|1|Factory stuff: a resin, solvent or cleaner used while making food.|It's meant to be washed or filtered out before you eat. It almost never shows up on a label, because it isn't really an ingredient.
 Prohibited in US food|us|3|Something the FDA has banned from food.|It's on the FDA's do-not-use list. It shouldn't be here at all.
 Heavy metals (lead, cadmium, arsenic, chromium VI, nickel)|known,brain,metals|3|Toxic metals from soil, water and pipes.|There's no safe amount of lead, and arsenic and cadmium are known carcinogens.
 Taurine|link,stim|1|The energy drink amino acid. Your body makes some too.|In mice, leukaemia cells that were already there grew faster on taurine. Nobody has shown it starts cancer, so this is us playing it safe.

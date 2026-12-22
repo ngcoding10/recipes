@@ -77,6 +77,9 @@ export function detectKind(text: string): Kind {
   return c >= 2 && c > f ? 'cosmetic' : 'food';
 }
 
+/** Ratings of things made from an animal that are not its meat, and the ways a label names that animal. */
+const SOURCED = /^(?:=(?:Gelatin|Collagen peptides|Lysozyme|Natural flavour|Artificial flavour|Animal fats|Broth and stock|Whey|Stearic acid|Glycerol|Mono- and di|Yeast extract|Chlorophyll)|collagen|casing|flavor|supp|peptide|proteinother|milkpart|aid)/;
+const ANIMAL = /^(?:from |derived from |of )?(?:(?:kosher|halal|organic|grass-? ?fed|pasture-? ?raised|dried|fresh|hydrolyzed) )*(?:pork|porcine|pig|hog|swine|beef|bovine|cow|calf|veal|lamb|sheep|ovine|goat|animal|meat)(?: (?:skin|hide|bone|stomach|pancrea\w*|source|origin|derived|based))*$/;
 const CURED_HEAD = new RegExp(`\\b(?:${CURE}|(?:chicken|turkey|beef|pork) frank|(?:cured|smoked) (?:\\w+ )*(?:turkey|chicken|pork|beef|meat))\\b`); const NOT_CURED = /flavor|season|spice|imitation|vegan|vegetarian|veggie|meatless|plant|\bfat\b|sauce|\btype\b|\bstyle\b|\bcasing/;
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
 /** A score's colour band: 0 green, 1 yellow, 2 orange, 3 red. */
@@ -166,7 +169,13 @@ export class Engine {
     };
     const gradeOne = (node: LabelNode): Item => {
       const kids = node.kids.flatMap(grade);
-      const found = this.lookup(node.name, kind); const noise = !found?.hit.inside && isNoise(key(node.name)) && !this.vocab.map.has(key(node.name));
+      const nk = kind === 'food' ? key(node.name) : '';
+      let found = this.lookup(nk === 'amaranth' && /colou?r|dye/i.test(node.role ?? '') ? 'amaranth dye' : node.name, kind);
+      // "Gelatin (pork)" says where the gelatin comes from; nobody is eating pork
+      if (found && SOURCED.test(found.rating.id)) for (const k of kids) if (ANIMAL.test(key(k.node.name))) Object.assign(k, { noise: true, rating: undefined, hit: undefined, tier: null, score: null });
+      // "Caramel (sugar, corn syrup, milk)" is the sweet, not the colouring
+      if (found?.rating.id === 'caramel' && !/colou?r/.test(nk) && kids.some((k) => k.rating && !k.rating.additive)) found = { ...found, rating: this.ratings.get('prepared')! };
+      const noise = !found?.hit.inside && isNoise(key(node.name)) && !this.vocab.map.has(key(node.name));
       const r = noise ? undefined : found?.rating; let score = r ? scoreUnder(r, profile) : null; let tier: Tier | null = score === null ? null : tierOf(score);
       // "Seasoning (salt, garlic)" is judged by what is in the brackets, not as a mystery blend.
       if (r && r.basis === 'group' && /prepared|seasoning|Seasoning|Sauce/.test(r.cat + r.name) && kids.some((k) => k.rating)) { tier = null; score = null; }

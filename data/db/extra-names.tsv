@@ -1,0 +1,123 @@
+# Names found on real labels that no other list knows. One line per rating: rating <TAB> names, comma separated.
+# The rating is an id from the ratings table ("=Vegetables", "culture"), or ~name to follow a name that is already rated.
+# Added by hand after reading data/db/unrated.tsv. Leave a name out when you are not sure what it is.
+=Fish and seafood	chinook, sockeye, coho, steelhead, chilean seabass, dissostichus eleginoides, orange roughy, walleye, yellowfin, yellowtail, ahi, ahi tuna, saury, pacific saury, croaker, yellow croaker, redfish, amberjack, kingfish, cobia, hogfish, goatfish, lizardfish, cutlassfish, conger, sunfish, round scad, threadfin, thresher shark, lake whitefish, whitefish, whelk, ventresca, gravlax, sushi ebi, merluccius productus, limanda aspera, sardina pilchardus, sardina pilchardus walbaum, sardinops sagax, sardinops melanostictus, engraulis encrasicolus, engraulidae, sprattus sprattus, scomber scombrus, auxis thazard, xiphias gladius, melanogrammus aeglefinus, hippoglossus stenolepis, ictalurus punctatus, sebastes alutus, epinephelus spp, callinectes sapidus, callinectes spp, callinectes toxotes, chionoecetes opilio, chionoecetes japonicus, chionoecetes bairdii, scylla spp, penaeus spp, penaeus aztecus, farfantepenaeus aztecus, litopenaeus spp, litopenaeus vannamei, l vannamei, argopecten purpuratus, zygochlamys patagonica, cephalopod, tentacle, sepia ink, squid ink
+=Red meat	baby back rib, neckbone, filet mignon, ground angus, buffalo meat, meat loaf, meatloaf, cooked meatloaf made, cooked meatball made, meatball made, gyro meat, concentrated meat, organic grass-fed meat, whole boned hog, fresh boned hog, meat from feral swine
+=Processed meat	cocktail frank, frank made, sliced frank made
+=Smoked foods	nova lox, smoked whitefish, lox
+=Animal fats	backfat, pork backfat, fatback
+=Fruit	guanabana, guanabana puree, guanabana pulp, tejocote, tejocote pulp, lucuma, pouteria lucuma, lucuma fruit, pitaya, dragonfruit, dragonfruit puree, dragonfruit powder, red dragon fruit, aronia, aronia berry, aronia berry powder, marion berry, marionberry, saskatoon berry, saskatoon berry powder, yumberry, hawthorn berry, hawthorn pulp, dried hawthorn berry, hawthorne, sea buckthorn powder, seabuckthorn powder, breadnut, muskmelon, tangelo, sudachi, cupuacu, kokum, chikoo, lilikoi puree, physalis, physalis peruviana, dried inca berry, noni, morinda citrifolia, malpighia emarginata, myrciaria dubia, camucamu, dried camucamu, euterpe oleracea, vaccinium myrtillus, rubus idaeus, punica granatum, vitis vinifera, citrus sinensis, citrus grandis, lycium barbarum, ziziphus jujuba, musa paradisiaca, phyllanthus emblica, emblica officinalis, baobob fruit powder, forest fruit, wildberry, pineapple core, pineapple mash, grapefruit pulp sac, mandarin orange whole segment, lemon flavedo, orange flavedo, medjool, sambucus nigra, aristotelia chilensis, jackfruit, macapuno, wild blueberry, crushed cherry pit
+=Vegetables	russet, broccolini, broccoli sprout concentrate, sunchoke, kumara, redskin potato, yukon, eschalot, eshalot, frisse, green oak leaf, red oak leaf, baby oak leaf, oak leaf, red tango, green tango, green romaine, red romaine, lola rosa, mesclun, napa, kyoto nappa, choy sum, yu choy, callaloo, loroco, fernaldia pandurata, gourd, sugar snap, sweet potato conc, ube, ube puree, kalette, raddichio, ollucus, pacaya, chayote, banana blossom, lotus rootlet, spinacia oleracea, brassica oleracea, brassica oleracea italica, brassica oleracea acephala, beta vulgaris, cynara scolymus, isolated carrot product, isolated potato product, floret powder, onion red, vidalia onion by weight, cactus pad, opuntia, spiny gourd, bruschetta, pico del gallo, yucca, baby corn cob, crimson tomato, pomodori di napoli, italian plum tomato, san marzano puree, moroheiya, daikon radish sprout, sunflower sprout
+mushroom	crimini, black trumpet, bolete, cordyceps sinensis, pleurotus ostreatus, ganoderma lucidum, cloud ear, sliced baby bella, a bisporus, nameko, tuber borchii, tuber indicum, tuber albidum pico, sheathed woodtuft, shiro kikurage, shitake powder
+seaweed	hiziki, seatangle, ascophyllum nodosum, alaria esculenta, porphyra yezoensis, gracilaria, aphanizomenon flos-aquae
+=Legumes	great northern, navy bean, blackeye, red kidney, light red kidney, dark red kidney, white cannellini, large lima, baby lima, small lima, white lima, azuki, inari, aquafaba, bluerunner, mortgage lifter, roasted gram, cooked whole pinto, prepared pinto, red pinto, dried epp powder, beancurd
+=Nuts and seeds	soynut, dry roasted soynut, honey toasted soynut, pignolia, candlenut, sesamein, tehina, sunbutter, flaxmeal, brown flaxmeal, salvia hispanica, salvia hispanica l, plukenetia volubilis, cyperus esculentus, sunflower nutmeat, mesquite pod powder
+=Whole grains	fonio, wheatberry, cooked wheatberry, red wheatberry, kaniwa, canahua, job tears, adlay powder, avena sativa, triticum aestivum, triticum dicoccum, emmer triticum dicoccum, burghul, multigrain, seven grain, sprouted ancient grain, ancient grain, ancient african grain, puffed ancient grain, hydrated ancient grain, cooked multigrain, steel cut, wheatmeal, kernza perennial grain, cooked kashi pilaf, kashi pilaf, milo, corn groat, red fife, aleurone, pumpernickel
+=White rice, pasta and refined grains	ziti, cavatappi, enriched cavatappi, cooked cavatappi, acini di pepe, stuffed shell, enriched fettuccini, pennini rigati, lo mein, yellow corn meal enriched, white corn meal enriched, degermed yellow corn meal, corn grain, pilaf, popped sorghum
+prepared	wonton wrapper, wonton skin, scone, blueberry scone, potsticker, vegetable potsticker, french toast, texas toast, taco shell, tart shell, cannoli shell, crepe, churro, crispy fry, potato fry, hashbrown, omelet, porridge, snickerdoodle, snickerdoodle piece, shortbread, shortbread piece, shortcake piece, gingerbread, cheesecake, creme brulee, mousse, veggie stick, veggie straw, vegetable straw, potato straw, multigrain straw, garlic knot, ingredient breadstick, sourdough bread bowl, doughnut hole, momo, panini, hoagie, papadum, roti, tabbouleh, soup powder, lavosh, eggnog, lemonade, pink lemonade, limeade, lemonade concentrate, fruit punch, cola, tepache, cold brew latte, puff pastry square, battermix, tempura flake, multigrain flake, maple flake, feuilletine, crouton crumble, garlic crouton crumble, buffalo crouton crumble, strawberry compote, blueberry compote, veloute, flavored fruit piece, colored fruit piece, strawberry flavored fruit piece, blueberry flavored fruit piece, impossible burger, beyond meat, beefless crumble, vegan crumble, plant-based crumble, chikn, plant based chikn, mindful chikn, stuffing mixture, dough premix, tortilla premix, cornbread mix, fluff pastry
+=Sugar	gumdrop, gummy bear, gummi bear, gummy worm, gumball, jawbreaker, lollipop, lemon drop, tootsie roll midgee, laffy taffy, sour patch kid, honeycomb, honeycomb piece, butterscotch, butterscotch morsel, brittle, fudge layer, buttercream, frosting ribbon, icing pen, fondant icing, confetti, non pareil, nonpareil, white non pareil, colored non pareil, confetti sequin, snowflake decoration, white frangipani, white creme, nougat creme, persipan, malt ball, nulomoline, invert, levulose, xylose, ribose, dextro, saccharose, organic saccharose, palatinose, evaporated cane, evaporated cane crystal, turbinado, blackstrap, organic evaporated cane, raw organic sugarcane, unrefined dehydrated sugarcane, sugarcane, azcar, azcar de caa, lemon curd, caramel ribbon, salty caramel ribbon, white confectionery drop, creme de menthe cup, blue non pareil, sugared cereal piece
+=Sweetened chocolate	choc, choco flake, choco piece, choc compound, dark choco flake, fudge cup, nestle toll house morsel, nestle toll house premier white morsel, white morsel, classic white morsel, semi sweet drop, semi sweet mini gem, m&m, m&m minis, mini m&m, reese piece, mini reese piece, reese piece minis, reese mini piece, butterfinger, butterfinger piece, nestle butterfinger, snicker piece, milky way piece, ganache, gianduja, gianduja paste, ruby couverture, white couverture, white bark, nutella, caramel turtle, compound drop, dark compound coating
+=Cocoa	trinitario, dutch coco, cacao nib
+sweetnat	maple sap, maple sap concentrate, carbonated maple sap, maple powder, organic maple, natural maple, raw honeycomb, agave crystal
+=Cheese	dubliner, monterey, fior di latte, myzithra, blue shropshire, tomini, dry curd
+=Milk	millk, pasteurized skim, grade a nonfat, part-skim milk
+=Yogurt and kefir	labne, cultured nonfat, organic sour creme powder
+milkpart	milk derivative
+=Whey / milk proteins	alpha-lactalbumin, colostrum
+=Eggs	yolk powder, sugared yolk, frozen sugared yolk
+=Plant milks	sesamemilk, flaxmilk, almondbase, hazelnutmilk
+=Broth and stock	au jus, au jus concentrate
+=Soy sauce, fish sauce and miso	doubanjiang, coco aminos, bragg aminos
+=Mustard and hot sauce	hoisin, dijonnaise, habanero mash, jalapeno mash, red habanero mash, carolina reaper mash, strawberry habanero mash
+sauce	chimichurri, chimichurri paste, buffalo sauce base
+=Western pickles, olives and sauerkraut	kalamata, calamata, manzanilla olive, leccino, gaeta, nocellara, peppadew, caperberry, cucumber in brine, giardiniera mix
+=Herbs and spices	anaheim, chili pod, red chili pod, whole chili pod, red chili whole, dried red chili pod, bhut jolokia, naga jolokia, bhut jolokia powder, carolina reaper, moruga scorpion, scotch bonnet, chili pequin, chili piquin, ground chili piquin, chili molido, chili caribe, chimayo, cascabel, cubanelle, aji amarillo, green serrano, red peperoncini, shichimi, shichimi togarashi, mahleb, mahlab, bishop weed, carom, kalonji, nigella sativa, recao, chadon beni, kasoori methi, amchoor, zahtar, berbere, berbere powder, gumbo file, file powder, pandan leaf, kaffir lime leaf powder, kaffir peel, lemon rappe, zingiber officinale, alpinia galanga root, foeniculum vulgare, mentha piperita, mentha spicata, ocimum sanctum, ocimum gratissimum, perilla frutescens, backhousia citriodora, schinus terebinthifolius, staranise powder, nutmug, origanum, beefsteak leaf, basilico genovese dop, basilico genovese pdo, osmanthus, hops, citra hop, cascade hop, dried corn silk
+=Cinnamon	cinnamomum burmannii, cassia bark
+=Tea	guayusa, guayusa leaf, organic guayusa, brewed organic guayusa, camellia sinensis, honeybush, aspalathus linearis, mate leaf, peach brew
+=Coffee	mocha paste, mocha, mocha concentrate
+=Glycyrrhizin (licorice)	glycyrrhiza glabra
+botanical	propolis, bee propolis, royal jelly, royal jelly powder, horsetail, horse tail, horsetail leaf, equisetum bogotense, shave grass, silybum marianum, lepidium meyenii, lepidium meyenii walp, medicago sativa, matricaria recutita, urtica dioica, gentian root, wormwood, cassia angustifolia, siraitia grosvenorii extract blend, uva ursi, uva ursi leaf, mullein leaf, wild cherry bark, yarrow, catnip, quassia, boldo leaf, banaba leaf, lagerstroemia speciosa, phyllanthus niruri, phyllanthus niruri l, shatavari root, red raspberry leaf, oatstraw, skullcap, cat claw, sarsaparilla, sarsaparilla root, indian sarsaparilla root, irvingia gabonensis, raspberry ketone, ahiflower, fulvic acid, triphala fruit, smallanthus sonchifolius, stonebreaker, bai yanang, manuka leaf, piper aduncum, carqueja, capsaicin, astragin
+supp	cla, conjugated linoleic acid blend, gaba, gamma aminobutyric acid, 5-htp, hyaluronic acid, cognizin, svetol, dihydrocapsiate, trans-pterostilbene, a-gpc, gpc, atp, plant sterol, plant sterol ester, plant stanol ester, natural plant sterol, phospholipid, purified polyphenol, citrus bioflavonoid, lemon bioflavonoid, magnesium l-threonate
+=Added vitamins and minerals	aquamin, aquamin mg, aquamin tm, dexpanthenol, calcium malate, magnesium malate, calcium chelate, iron chelate, iron derivative, iron reduced, iron/electrolytic, rdcd irn, iron nutrient, iron sulfate, phosphorous, folk acid, flow acid, folc acd, riboflvn, riboravin, ribo avin, tiamin, nicain, njacin, miacin, monitrate, mononitrite, panthothenic acid, calcium d-panthothenate, vitashine d3 lichen powder, vegd3, lithothamnion spp, dolomite, b-complex, calcium proportionate
+=Tocopherols (vitamin E)	tocotrienol, tocotrienols, alpha tocophrl
+peptide	aspartic acid, l-cystine dihydrochloride, l-cystene
+insect	acheta domesticus
+proteinother	zein
+collagen	grenetin
+=Dietary fibres (inulin, psyllium)	scfo, scfos, gos, pgx, polyglycoplex, organic agavin, soluble corn product, corn carbohydrate
+=Starches (unmodified)	kuzu, boba, boba bubble, boba pearl, cornstrach, cornstach, cornstartch, crn strch, pre-gela
+=Modified starch	mdfd fd strch, mdifd fd strch, food strach-modified, mod food starch blend
+=Maltodextrin	maltrin, tapiocadextrin, maltodexin
+=Dextrose / glucose syrup	crn syrp, dxtrse, extrose, corn sweetner, jarabe de maz, malt diastatic
+nutoil	coleseed, evoo blend
+=Olive oil	evoo
+=Refined seed oils	canola/sunflower, sunflower/safflower, corn canola, corn sunflower, canola sunflower, sunflower safflower, safflower sunflower, sunflower canola, cottonseed sunflower, cottonseed canola, rapeseed/cottonseed, cottonseed/rapeseed, canola/soya, blended oil 75/25, blend of canola, sybn ol, canolaol, oil for frying
+fatunspec	pan spray, quick release pan spray, vegan butter blend, earth balance, triglyceride, structured lipid, shorting, fractionated vegetable fat
+=MCT oil	captrin, medium chan triglyceride
+flavoil	lemon emulsion, orange emulsion, banana emulsion, wintergreen, eucalyptus leaf oil, orange flavored emulsion, lemon flavored emulsion
+flavor	nat flvr, tutti frutti, tutti fruitti, flavorant, natural flaovr, scent enhancer, garlic emulsion, natural essence blend
+fema	heliotropine, heliotropine crystal, benzodihydropyrone fcc, natural terpene, vanillyl compound
+=Artificial flavour	artfcl flvr, art flav
+~vanillin	vainillin, vanilllin, vanillian, vanilian, ethyl vanilin
+culture	l fermentum, l salivarius, l gasseri, l brevis, l delbrueckii, l bulgaris, l mesenteroides, l pseudomesenteroides, l ramnosus, l caucasacsicus, p freudenreichii, p camemberti, b coagulans, bacilus subtilis, bifidus regularis, shermanii, s florentinus, saccharomyces florentinus, saccharomyces boulardii, kluyveromyces marxianus, pediococcus acidilactici, e faecium, paracoccus, rhizopus oligosporus, rhizopus oligosporous, r oligosporus, penicilium roqueforti, penicilium roquefortii, pencillium roqueforti, geotrichium mold, harmless white mold, harmless blue mold, lactospore, medusomyces gisevi, lactic fermentation culture, rejuvelac, 1 billion cfu
+=Yeast	bakers yst
+=Lysozyme / invertase (enzymes)	digezyme, serrazime, acrylaway, aminogen, pentopan, chymax, rennel, bromelian, nzyme, enzme, exzyme, emzyme, enxyme
+=Propionates	microgard, calcium pro
+=Nisin	nisaplin
+=Natamycin	natamax, nata max, natamyon
+=Sulphites	sulfurous anhydride, sulfur added, sodium metabisulfide, sodium metabisuphite, apricot unsulfured no so2 except, as so2, as s02
+=TBHQ	tenox
+=Erythorbates	sodium erythrocyte
+=Potassium sorbate	potassium borbate, ptssm srbte
+=Sorbic acid	sorbic add
+=Sodium benzoate	sodium bensoate
+=Sucralose	sucrlose
+=Saccharin	sucrazit
+=Erythritol	erythetol, truvia, truvia brand sweetener, swerve
+=Xylitol	xyitol
+=Steviol glycosides (stevia)	rebaudiana a, rebaudiana-a, sugarcane derived reb-m, rebaudiana, fse glucosylstevoside
+=Monk fruit	momordica grosvenori, momordica grosvenorii, siraitia grosvenorii, grosvenor momordica fruit
+=Carrageenan	cargeenan, carragenaan, cargenan
+=Xanthan gum	keltrol
+gumother	mastic, chio mastiha, sahlab
+=Konjac	konnyaku, konjac noodle base
+=Cellulose	mcc, microcrystalline
+=Methylcellulose and cellulose ethers	hpc, hydroxypropylcellulose
+=DATEM and other E472 esters	panodan, daten, dalem
+=Mono- and diglycerides of fatty acids	myverol, distilled mono glyceride, vegetable mono-glyceride, vegetable monoglyeride, diglycerdy, diglycende, diglycery, diglycrid, mono-and digyceride, mono-and diglycerde, fatty acid glyceride, emulsified by mono
+=Ethoxylated mono- and diglycerides	polyglycerate 60
+=Propylene glycol esters of fatty acids	propyene glycol monoester, propyleneglycol monoester, propylyene glycol monoester, proplyene glycol monoester, proplyene glycol mono ester, propylene monester, propylence glycol mono, propyln glycl mono, lactic acid monoester
+=Sodium / calcium stearoyl lactylate	sodium stearyol, sodium steoryl lactilate, sodm styl lctylte, oleyl lactilic acid
+=Disodium guanylate / inosinate	ribotide, guanyalate, disodium isonate
+=Citric acid / citrates	citrus acid, lemon acid, citrc acd, ctrc acd, citrial, sodium curate, sodium sitrate, sodium citrite
+=Malic / fumaric / succinic acid	apple acid, maltic, monosodium malate, furneric acid
+=Phosphate additives	stpp, tcp, mcp, triclcm phosphte, sodium acid pyrosphate, sodium acid pyrophate, sodium pyrophossphate, sodium pyrophasphate, disodium diphosphat, tapioka sapp
+=Sodium aluminium phosphate	sodm almnm phsphte, sodm alminm phsphate
+=Aluminium sulphates / aluminium silicates	sodium dilicoaluminate, sodium silco aluminate, almnm slphte
+=Silicon dioxide	syloid, dioxide silicon
+=Sulphate salts	sodium hydrogen sulfate, gypsum
+=Sodium bicarbonate / carbonates	bkng sda, bicarb
+=Baking powder	leavening system, double-acting, double acting
+=Calcium / magnesium / potassium chloride	bittern, nigari
+=Hydroxides / oxides (processing)	soda lye, limewater, calcium hydrate
+=Dimethylpolysiloxane	dimethyl silicon, methyisilicone, methysilicone
+=Packaging gases	c02, propellant gas, carbonic gas, propellant to dispense spray
+=Waxes (beeswax, candelilla, carnauba, shellac)	lacresin, resinous glaze, beeswax white
+=Brilliant blue (Blue 1)	blue fcf, bright blue fcf, bule 1, blur 1
+=Carmine / cochineal	camine, caramine color
+=Beta-carotene	betatene, betacaroten color, from panaferd
+=Apocarotenal	apocartenol
+=Annatto	ammatto, annat tocolor
+=Curcumin (turmeric)	turmacin, turmipure gold, yellow-kurkuma
+mica	candurin
+natcolor	natural black color, natural blue pigment, nat color, jagua blue, blue majik
+artcolor	art color, artificial color packet, concentrated dye, lemon yellow color gel
+color	white color, brown color, black color, pink color, color packet, color gel, orange gel, red gel, green color gel, pink food color, red colorant, colorant, color additive, permitted food color, food color gel, red edible glitter, rainbow glitter, edible gold glitter, pink shade, green colored morsel, colored sprinkle mixture, coloradded, color added blend
+unspecadd	dough stabilizer, dough softener, dough relaxer, dough strengthener, doughconditioner, dough improver, dough improver blend, dough emulsifier, dough conditoner, bread improver blend, bread softener, danish improver, bakery improver, baking enhancer, releasing agent, pan release, pan releaser, separating agent, dusting agent, anti-dusting, antidusting, anti dusting agent, whitening agent, fat replacer, food additive, additive, other additive, stabilizing agent, emulsion stabilizer, clouding agent, cloudifier, natural cloud, neutral cloud, buffer, buffering agent, surfactant, shelf life extender, shelf-life extender, shelf-life improver, microwave agent, anti-foaming agent, anti foaming agent, anti foam, defoamer, foam control, processing acid, acid blend, tortilla preservative, corn preservative, food preservative, liquid preservative, mold inhibitori, non stick agent, non-stick agent, celery paste aid, cure accelerator, acrylate copolymer, flavorpack, sweetness enhancer, vegetable emulsifier, food grade emulsifier, oil emulsifier, antioxidant agent, corn binder, humectant powder, rind preservative
+alcohol	moonshine, genuine tennessee moonshine, chardonnay, california chardonnay, amontillado, amontillado medium, amaretto liquor, shochu, organic shochu, sangria, organic sangria, pastis
+petal	butterfly pea powder, clematis, japanese honeysuckle, honeysuckle, hydrangea petal, rosebud, red rosebud
+=Smoke flavouring	smoke liquid, natural hickory, natural woodsmoke, woodsmoke, smoke from beechwood, cold smoke from beechwood
+co	carbon-monoxide
+=Bleached flour	bleaching agent
+=Water	h2o, purified h2o, artesian, reverse osmosis, hydrogenated water blend
+=Salt	nacl, brine solution, bb brine, pickling brine, microsalt, sodium chloride min

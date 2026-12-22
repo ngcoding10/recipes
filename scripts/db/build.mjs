@@ -10,11 +10,11 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadLib, readJson } from './lib.mjs';
-import { buildVocab } from './vocab.mjs';
+import { buildVocab, iarcNames } from './vocab.mjs';
 
 const L = await loadLib(); const OUT = join(ROOT, 'public/data/db'); const IN = 'data/db/';
 const put = (f, v) => { const s = JSON.stringify(v); writeFileSync(join(OUT, f), s); return s.length; };
-const vocab = buildVocab(L, readJson(IN + 'taxonomy.json'));
+const vocab = buildVocab(L, readJson(IN + 'taxonomy.json'), readFileSync(join(ROOT, IN, 'extra-names.tsv'), 'utf8'), readFileSync(join(ROOT, IN, 'iarc.tsv'), 'utf8')); const iarc = new Map(iarcNames(L, readFileSync(join(ROOT, IN, 'iarc.tsv'), 'utf8')));
 const synonyms = new Map(Object.entries(readJson(IN + 'translations.json').map));
 
 // ---- FDA: 3,970 substances. A name we already know keeps its rating; the rest go by technical effect. ----
@@ -58,6 +58,8 @@ const foodRows = [...rows.values()].filter((r) => !onlySkin(r));
 const foodIds = foodRows.map((r) => r[0]); const foodIx = new Map(foodIds.map((id, i) => [id, i]));
 const missing = new Set([...vocab.map.values()].filter((t) => !foodIx.has(t))); if (missing.size) throw new Error('unknown targets: ' + [...missing]);
 
+vocab.danger = L.dangerOf(vocab, (t) => { const r = rows.get(t); return r && { score: r[3], additive: !!(r[8] & 1) }; }); // same hidden-additive check as on a full label
+
 // ---- entries: one per distinct ingredient; spellings and packing words fold into it ----
 const lines = readFileSync(join(ROOT, IN, 'names.tsv'), 'utf8').trim().split('\n').slice(1).map((l) => l.split('\t'));
 const entries = new Map(); const unrated = []; const seenNames = new Set(); const tally = { mentions: 0, rated: 0, wf: 0, wfRated: 0 };
@@ -74,18 +76,20 @@ for (const [k, n, wf, us, raw] of lines) {
   if (!hit) { const en = synonyms.get(k); if (en) { hit = L.resolve(en, vocab, false); if (hit) { tally.rated += U; tally.wfRated += W; seenNames.add(k); continue; } } unrated.push([k, U, W, raw]); continue; }
   tally.rated += U; tally.wfRated += W; seenNames.add(k);
   if (hit.how === 'typo') { const e = entries.get(L.core(hit.via)); if (e) { e.n += N; e.v++; } continue; }
-  const id = L.core(k); add(id, pretty(id === k && L.key(raw) === k ? raw : k), hit.to, BASIS[hit.how], N, W, id === k);
+  const id = L.core(k); add(id, pretty(id === k && L.key(raw) === k ? raw : k), hit.to, hit.to.startsWith('iarc') ? 1 : BASIS[hit.how], N, W, id === k);
 }
 const fromLabels = entries.size;
 for (const [k, o] of official) { const id = L.core(k); seenNames.add(k); if (!entries.has(id)) add(id, pretty(o.name), o.to, 1, 0, 0, true); else if (entries.get(id).basis === 2) entries.get(id).basis = 1; }
 const afterFda = entries.size;
-for (const [k, t] of vocab.map) { if (/^e\d|^in \d|^\d/.test(k)) continue; seenNames.add(k); const id = L.core(k); if (!entries.has(id)) add(id, pretty(k), t, vocab.reviewed.has(k) ? 0 : 2, 0, 0, true); }
+for (const [k, t] of vocab.map) { if (/^e\d|^in \d|^\d/.test(k) || iarc.get(k) === t) continue; // the cancer list is for looking names up, not for padding the count
+  seenNames.add(k); const id = L.core(k); if (!entries.has(id)) add(id, pretty(k), t, vocab.reviewed.has(k) ? 0 : 2, 0, 0, true); }
 
 // ---- cosmetics ----
 const cmap = new Map(); const crev = new Set(); const cset = (k, t, rev) => { if (!k || k.length < 2 || cmap.has(k)) return; cmap.set(k, t); if (rev) crev.add(k); };
 const skin = (a) => { const d = [].concat(a.domain ?? 'any'); return d.includes('any') || d.includes('cosmetic'); };
 const cosmeticFirst = [...L.ADDITIVES].filter(skin).sort((a, b) => Number(!a.domain) - Number(!b.domain));
 for (const a of cosmeticFirst) { cset(L.key(a.name.replace(/\(.*?\)/g, '')), '=' + a.name, true); for (const al of a.aliases) if (!al.endsWith('-')) cset(L.key(al), '=' + a.name, true); }
+for (const [k, t] of iarc) cset(k, t, true);
 const annex = readJson(IN + 'annex.json'); const inci = readJson(IN + 'inci.json');
 const hair = new Set(inci.filter((x) => x[1] === 'hair-dyeing').map((x) => L.key(x[0]))); const ckey = (n) => L.key(n);
 const plainRow = (p) => (p ? [p.tags.join(), p.sure, p.is, p.deal] : 0);
@@ -140,6 +144,7 @@ sizes.f = shards('f', list, foodIx); sizes.c = shards('c', [...cosEntries.values
 const letters = {}; for (const [k, en] of synonyms) (letters[/^[a-z]/.test(k) ? k[0] : '0'] ??= {})[k] = en;
 sizes.t = Object.entries(letters).map(([l, m]) => put(`t/${l}.json`, m)).reduce((a, b) => a + b, 0);
 const top = list.filter((e) => e.n > 0).sort((a, b) => b.n - a.n).slice(0, 400).map((e) => [e.name, foodIx.get(e.to), e.n, e.basis]); sizes.top = put('top.json', top);
+for (const e of list) if (!foodIx.has(e.to)) throw new Error(`"${e.name}" points at "${e.to}", which is not a food rating`);
 const tierCount = (l, rs, ix) => [0, 1, 2, 3].map((t) => l.filter((e) => L.tierOf(rs[ix.get(e.to)][3]) === t).length);
 const basisCount = (l) => [0, 1, 2].map((b) => l.filter((e) => e.basis === b).length);
 const stats = { built, words: synonyms.size, languages: readJson(IN + 'translations.json').langs.length, food: list.length, cosmetics: cosEntries.size, names: seenNames.size, wholeFoods: list.filter((e) => e.wf > 0).length, reviewed: foodRows.filter((r) => r[8] & 8).length, explained: foodRows.filter((r) => r[12]).length, foodTiers: tierCount(list, foodRows, foodIx), cosmeticTiers: tierCount([...cosEntries.values()], cosRows, cosIx), foodBasis: basisCount(list), cosmeticBasis: basisCount([...cosEntries.values()]), labels: 1171475, usMentionsRated: +(100 * tally.rated / tally.mentions).toFixed(2), wfMentionsRated: +(100 * tally.wfRated / tally.wf).toFixed(2), wfLabels: 7294 };
