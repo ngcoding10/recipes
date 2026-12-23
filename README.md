@@ -5,7 +5,7 @@ Paste a food label, get a score from 1 to 100, and find out what the odd ingredi
 The site is static (GitHub Pages) and does its work in the visitor's browser: the label text and photos
 are never uploaded.
 
-- **Live site:** https://ngcoding10.github.io/recipes/ (also served at https://ascoding11.github.io/recipes/; see [`docs/ASCODING.md`](docs/ASCODING.md))
+- **Live site:** https://ngcoding10.github.io/recipes/ (a second copy on ASCoding is possible but not set up; see [`docs/ASCODING.md`](docs/ASCODING.md))
 - **Built with:** [Astro](https://astro.build) and React islands, no CSS framework. Look and feel: [`DESIGN.md`](DESIGN.md)
 - **How it grades:** [`docs/SCORING.md`](docs/SCORING.md), and how that compares to Yuka: [`docs/YUKA.md`](docs/YUKA.md)
 
@@ -69,8 +69,9 @@ a minute or two after the green ✓.
 
 > The `github-pages` environment is locked to the
 > `claude/recipe-library-site-y0b77e` branch, so that is the branch that
-> publishes. To publish from `main` as well: **Settings → Environments →
-> github-pages → Deployment branches** → "No restriction".
+> publishes. A push to `main` only runs the tests and the build. To publish from `main` instead: **Settings → Environments →
+> github-pages → Deployment branches** → "No restriction", and change the branch name in the `deploy` job of
+> `.github/workflows/deploy.yml`.
 
 ## Accounts and AI (recipe tools only)
 

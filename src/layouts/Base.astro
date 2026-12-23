@@ -59,6 +59,12 @@ const INFO = [
       // Apply a saved light/dark choice before first paint (no flash). "system" = follow the device.
       try { var t = localStorage.getItem('pantry.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
+    <script is:inline>
+      // A form whose script hasn't loaded yet would reload the page and lose what was typed. Hold it; see src/lib/early.ts.
+      document.addEventListener('submit', function (e) {
+        if (e.target.closest('astro-island[ssr]')) { e.preventDefault(); e.target.dataset.sent = '1'; }
+      }, true);
+    </script>
     {RECIPES && <script is:inline>
       // Shared-element page transition: the photo of the recipe you open grows into the recipe page,
       // and shrinks back into its card when you go back. Browsers without view transitions just load.

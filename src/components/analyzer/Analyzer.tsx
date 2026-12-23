@@ -7,6 +7,7 @@ import type { Kind } from '../../lib/engine/engine';
 import { getEngine, grade } from '../../lib/analyzer/load';
 import { EMPTY, filled, readFacts, toNutrition, type Field, type Form } from '../../lib/analyzer/facts';
 import { toView, type View } from '../../lib/analyzer/view';
+import { typedEarly } from '../../lib/early';
 import { SAMPLES, type Sample } from '../../data/samples';
 import { CameraIcon } from './icons';
 import Result from './Result';
@@ -46,7 +47,8 @@ export default function Analyzer({ base, first }: { base: string; first: View })
     try { const { readPhoto } = await import('../../lib/analyzer/photo'); const t = await readPhoto(file, (s, d) => { setBusy(s); setProgress(d); }); setBusy(''); setProgress(0); if (!t) { setError('No text found in that photo. Try a closer, straighter one in good light.'); return; } setText(t); submit(t); }
     catch (e) { setBusy(''); setProgress(0); setError(e instanceof Error && e.message ? e.message : 'That photo could not be read. You can paste the text instead.'); }
   };
-  useEffect(() => { // a label handed over by the Products page or a shared link
+  useEffect(() => { // a label typed before the script arrived, or handed over by the Products page or a shared link
+    const early = typedEarly(box.current); if (early.value.trim()) { setText(early.value); warm(); if (early.sent) submit(early.value); }
     try { const t = sessionStorage.getItem('pantry.scanText'); if (t) { sessionStorage.removeItem('pantry.scanText'); setText(t); submit(t); } } catch { /* private mode */ }
     const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1500)); idle(() => { if (matchMedia('(min-width: 900px)').matches) warm(); });
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -2,12 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { getEngine, search, type Match } from '../../lib/analyzer/load';
 import { cardOf } from '../../lib/analyzer/view';
+import { typedEarly } from '../../lib/early';
 import { SearchIcon } from './icons';
 import { IngredientRow } from './Result';
 
 export default function Lookup({ base, picks, autoFocus }: { base: string; picks: string[]; autoFocus?: boolean }) {
-  const [q, setQ] = useState(''); const [hits, setHits] = useState<Match[] | null>(null); const [error, setError] = useState(false); const n = useRef(0);
-  useEffect(() => { const s = new URLSearchParams(location.search).get('q'); if (s) setQ(s); }, []);
+  const [q, setQ] = useState(''); const [hits, setHits] = useState<Match[] | null>(null); const [error, setError] = useState(false); const n = useRef(0); const box = useRef<HTMLInputElement>(null);
+  useEffect(() => { const s = typedEarly(box.current).value || new URLSearchParams(location.search).get('q'); if (s) setQ(s); }, []);
   useEffect(() => {
     const me = ++n.current; if (q.trim().length < 2) { setHits(null); return; }
     const t = setTimeout(() => { search(base, q).then((h) => { if (me === n.current) { setHits(h); setError(false); } }).catch(() => { if (me === n.current) setError(true); }); }, 90);
@@ -17,7 +18,7 @@ export default function Lookup({ base, picks, autoFocus }: { base: string; picks
     <div className="az-look">
       <form role="search" onSubmit={(e) => e.preventDefault()} className="az-look__form">
         <SearchIcon /><label className="visually-hidden" htmlFor="az-q">Ingredient name or E-number</label>
-        <input id="az-q" type="search" value={q} autoFocus={autoFocus} onFocus={() => { getEngine(base).catch(() => {}); }} onChange={(e) => setQ(e.target.value)} placeholder="Ingredient or E-number" autoComplete="off" spellCheck={false} />
+        <input id="az-q" ref={box} type="search" value={q} autoFocus={autoFocus} onFocus={() => { getEngine(base).catch(() => {}); }} onChange={(e) => setQ(e.target.value)} placeholder="Ingredient or E-number" autoComplete="off" spellCheck={false} />
       </form>
       <div className="az-look__try">{picks.map((p) => <button key={p} type="button" className="choice" aria-pressed={q.toLowerCase() === p.toLowerCase()} onClick={() => setQ(p)}>{p}</button>)}</div>
       <div aria-live="polite" className="az-look__out">

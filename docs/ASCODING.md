@@ -1,6 +1,9 @@
 # The Pantry on ASCoding
 
-The Pantry is served from two addresses, built from this one repository:
+> **Not set up (December 2026):** https://ascoding11.github.io/recipes/ is a 404 until the steps below are done. ASCoding
+> can simply link to the live site instead, which needs none of this.
+
+The Pantry can be served from two addresses, built from this one repository:
 
 | Address | Comes from |
 |---|---|

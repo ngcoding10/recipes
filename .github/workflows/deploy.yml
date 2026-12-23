@@ -52,8 +52,11 @@ jobs:
         with:
           path: ./dist
 
+  # Only the branch the github-pages environment allows may publish (see Publish in README.md). On main the tests and
+  # the build still run, but publishing would be refused and show every push there as failed.
   deploy:
     needs: build
+    if: github.ref_name == 'claude/recipe-library-site-y0b77e'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

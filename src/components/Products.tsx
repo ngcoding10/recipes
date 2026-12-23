@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { grade } from '../lib/analyzer/load';
 import { toView, type View } from '../lib/analyzer/view';
 import { productNutrition, typeOfCategory, type NutritionRow } from '../lib/engine/nutrition';
+import { typedEarly } from '../lib/early';
 import { FEW, fuzzyOver, withFuzzy } from '../lib/search';
 import Result from './analyzer/Result';
 
@@ -34,7 +35,7 @@ export default function Products({ base }: { base: string }) {
   const [brands, setBrands] = useState<BrandRow[] | null>(null); const [q, setQ] = useState(''); const [brandKey, setBrandKey] = useState(''); const [filter, setFilter] = useState('');
   const [sort, setSort] = useState<'best' | 'worst' | 'name'>('best'); const [open, setOpen] = useState<string | null>(null); const [limit, setLimit] = useState(PAGE);
   const [shard, setShard] = useState<Shard | null>(null); const [loading, setLoading] = useState(false); const [notice, setNotice] = useState('');
-  const cache = useRef(new Map<number, Promise<Shard>>()); const ready = useRef(false);
+  const cache = useRef(new Map<number, Promise<Shard>>()); const ready = useRef(false); const box = useRef<HTMLInputElement>(null);
 
   const loadShard = (i: number) => {
     let p = cache.current.get(i);
@@ -51,8 +52,8 @@ export default function Products({ base }: { base: string }) {
 
   useEffect(() => {
     json<BrandRow[]>(`${base}/data/brands.json`).then(setBrands).catch(() => setNotice('The product list could not be loaded. Check your connection and reload.'));
-    const p = new URLSearchParams(window.location.search);
-    setQ(p.get('q') ?? ''); setBrandKey(p.get('brand') ?? ''); setFilter(p.get('f') ?? ''); setOpen(p.get('open')); if (p.get('upc')) void lookupUpc(p.get('upc')!);
+    const p = new URLSearchParams(window.location.search); const early = typedEarly(box.current);
+    setQ(early.value || (p.get('q') ?? '')); setBrandKey(p.get('brand') ?? ''); setFilter(p.get('f') ?? ''); setOpen(p.get('open')); if (p.get('upc')) void lookupUpc(p.get('upc')!); else if (early.sent && /^[\d\s]{6,}$/.test(early.value)) void lookupUpc(early.value);
     ready.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -121,7 +122,7 @@ export default function Products({ base }: { base: string }) {
     <div className="pr">
       <form className="db-search" onSubmit={submit} role="search">
         <label className="visually-hidden" htmlFor="prod-q">Brand, product or barcode</label>
-        <input id="prod-q" type="search" className="input" placeholder="Brand, brand + product, or barcode" value={q} autoComplete="off" onChange={(e) => { setQ(e.target.value); setNotice(''); if (brandKey) setBrandKey(''); setOpen(null); }} />
+        <input id="prod-q" ref={box} type="search" className="input" placeholder="Brand, brand + product, or barcode" value={q} autoComplete="off" onChange={(e) => { setQ(e.target.value); setNotice(''); if (brandKey) setBrandKey(''); setOpen(null); }} />
         <button type="submit" className="btn btn--primary">Search</button>
       </form>
       {notice && <p className="notice notice--amber" role="status">{notice}</p>}
