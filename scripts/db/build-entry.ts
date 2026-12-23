@@ -14,4 +14,4 @@ export { PLAIN } from '../../src/data/plain';
 export { CANCER_TAGS, HAZARDS } from '../../src/config/hazards';
 export { ADDITIVES } from '../../src/data/additives';
 export { sourcesForAdditive, sourcesForFlag } from '../../src/lib/sources';
-export { COSMETIC, GRADES, PROFILES, gradeOf } from '../../src/config/grading';
+export { COSMETIC, EVERYDAY, GRADES, PROFILES, gradeOf } from '../../src/config/grading';

@@ -20,5 +20,6 @@ const NOISE = new Set(('red green yellow blue white black brown pink orange gold
   + 'to for of in on by at as from the a an and or if used with per each may contain contained containing made min minimum max maximum percent less than more least one two three i ii iii iv v vi x xx quot span class allergen com www org net http https sector smile slat varying variable proportion proportions trace amount find out ra see farming agriculture origin make flowing retard spoilage provide tartness added nutrient specie variety stabilized').split(' '));
 /** True when a segment holds no substance at all ("processed with alkali", "red", "to retard spoilage"). */
 export function isNoise(k: string): boolean {
+  if (/\bbitter orange\b|\bgreen s\b/.test(k)) return false; // colour and taste words, but a real thing together
   return k.split(' ').every((w) => NOISE.has(w) || DROP.has(w.replace(/-/g, '')) || /^[\d.,%/-]+$/.test(w) || w.length < 2);
 }

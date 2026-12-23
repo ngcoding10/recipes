@@ -1,7 +1,7 @@
 /**
  * Yuka-style risk tiers for the reviewed entries in additives.ts: the second, softer grading
  * profile. The default (no-risk) profile ignores the overrides below for anything with a cancer
- * link and always calls it high risk; see src/lib/engine/grade.ts.
+ * link and calls it high risk, except the everyday foods listed in src/config/grading.ts.
  *
  * Tier: 0 green (risk-free) · 1 yellow (limited) · 2 orange (moderate) · 3 red (high risk).
  *
@@ -17,10 +17,10 @@ export type Tier = 0 | 1 | 2 | 3;
 
 export const TIER_OVERRIDE: Record<string, { tier: Tier; score: number; why?: string }> = {
   'Alcohol-based flavour extracts': { tier: 0, score: 86, why: 'Flavour extract carried in alcohol. The amount of alcohol left in a serving is negligible.' },
-  'Alcohol (ethanol)': { tier: 2, score: 45, why: 'Alcoholic drinks are IARC Group 1. As a carrier for flavours the amount is tiny.' },
+  'Alcohol (ethanol)': { tier: 1, score: 55, why: 'Alcoholic drinks are IARC Group 1. As a carrier for flavours the amount is tiny.' },
   'Smoked foods': { tier: 1, score: 58, why: 'Smoking leaves traces of PAHs. Occasional amounts, like smoked paprika in a seasoning, add little.' },
   'Traditional Asian pickled vegetables': { tier: 1, score: 62, why: 'IARC Group 2B, based on high traditional intakes. High in salt; also a fermented vegetable.' },
-  'Red meat': { tier: 2, score: 42, why: 'IARC Group 2A, probably carcinogenic at high intakes. WCRF advises no more than 350–500 g cooked a week.' },
+  'Red meat': { tier: 1, score: 58, why: 'IARC Group 2A, probably carcinogenic at high intakes. WCRF advises no more than 350–500 g cooked a week.' },
   'Processed meat': { tier: 3, score: 12, why: 'IARC Group 1: eating it regularly raises colorectal cancer risk.' },
   'Palm oil': { tier: 2, score: 38, why: 'About half saturated fat, and refining can form glycidyl esters. Yuka does not penalise it as an additive; it shows up through saturated fat.' },
   'Bleached flour': { tier: 1, score: 54, why: 'Refined flour whitened with benzoyl peroxide or chlorine. Bleaching is not allowed in the EU.' },
@@ -33,6 +33,7 @@ export const TIER_OVERRIDE: Record<string, { tier: Tier; score: number; why?: st
   'Hydrolysed vegetable protein': { tier: 1, score: 56, why: 'Acid hydrolysis can leave 3-MCPD (IARC Group 2B), which regulators limit. Also a source of free glutamate.' },
   'Vitamin A (retinol and retinyl esters)': { tier: 0, score: 90 },
   'Hexane (solvent-extracted oils)': { tier: 2, score: 40 }, 'Carbon black (cosmetic)': { tier: 2, score: 40 }, 'Arbutin': { tier: 2, score: 40 },
+  'Acetate preservatives': { tier: 1, score: 60, why: 'Vinegar in another form. One 2026 cohort study linked it to cancer; Germany\'s BfR doubts the study.' },
   'Baking powder': { tier: 1, score: 62 },
 };
 

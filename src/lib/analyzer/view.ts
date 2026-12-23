@@ -3,7 +3,7 @@
  * can render a sample at build time and the browser can render a pasted label the same way.
  */
 import { HAZARDS, type HazardId } from '../../config/hazards';
-import type { GradeId, ProfileId } from '../../config/grading';
+import { EVERYDAY, type GradeId, type ProfileId } from '../../config/grading';
 import type { Analysis, Item, Rating, Source, Tier } from '../engine/engine';
 import type { Fact } from '../engine/nutrition';
 import { fold } from '../engine/text';
@@ -44,8 +44,10 @@ function headline(a: Analysis, reds: Item[]): string {
   }
   const mild = a.concerns.filter((i) => i.rating!.additive).length;
   if (a.kind === 'cosmetic') return mild ? `Nothing high-risk. ${plural(mild, 'ingredient')} to know about.` : 'Nothing to worry about in here.';
+  // "Go easy on the red meat": the everyday foods that cost points
+  const easy = [...new Set(a.concerns.filter((i) => i.counted && !i.rating!.additive).map((i) => EVERYDAY[i.rating!.id.slice(1)]?.say ?? (i.rating!.id === 'alcohol' ? 'alcohol' : '')).filter(Boolean))].slice(0, 2);
   const worst = a.facts.filter((f) => !f.good && f.id !== 'fiber' && f.id !== 'protein').sort((x, y) => y.level - x.level)[0];
-  const food = worst ? ` ${worst.text}${worst.estimated ? ', by our guess' : ''}.` : '';
+  const food = easy.length ? ` Go easy on the ${easy.join(' and ')}.` : worst ? ` ${worst.text}${worst.estimated ? ', by our guess' : ''}.` : '';
   return (mild ? `Nothing high-risk. ${plural(mild, 'additive')} worth knowing about.` : 'No risky additives.') + food;
 }
 

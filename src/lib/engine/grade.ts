@@ -1,10 +1,12 @@
 /**
  * One rating per ingredient, under both grading profiles:
- *   noRisk (the default): any cancer link, even a possible one, is high risk. Never softer than Yuka-style.
+ *   noRisk (the default): any cancer link, even a possible one, is high risk, except the short list of
+ *   everyday foods in src/config/grading.ts. Never softer than Yuka-style.
  *   yuka: the tier Yuka published, or its published test applied to our evidence.
  */
 import { ADDITIVES, type Additive, type Carc } from '../../data/additives';
 import { PLAIN, type Plain } from '../../data/plain';
+import { EVERYDAY } from '../../config/grading';
 import { COUNTED_FATS, FOOD_CATEGORIES, NOT_COUNTED, TIER_OVERRIDE, type Tier } from '../../data/yuka-style';
 import { FAMILIES } from './families';
 import type { Target } from './match';
@@ -34,24 +36,26 @@ const CANCER: Record<string, number> = { known: 2, probable: 4, possible: 6, lin
 export const carcScore = (c: Carc, tags: string[] = []): number => CANCER[tags.find((t) => CANCER[t]) ?? (c.level === 'classified' ? 'possible' : 'link')];
 
 function rateEntry(a: Additive): Rating {
-  const o = TIER_OVERRIDE[a.name]; const plain = PLAIN.get(a.name);
+  const o = TIER_OVERRIDE[a.name]; const plain = PLAIN.get(a.name); const every = EVERYDAY[a.name];
   const own: Tier = a.carc ? (a.carc.level === 'classified' ? 3 : 2) : tierOf(a.score);
   const tier = a.yuka ? PUBLISHED[a.yuka] : o ? o.tier : own;
   const [lo, hi] = BAND[tier];
   // Keep our own number when it already sits in the tier's band; otherwise the nearest sensible point in it.
   const base = o && !a.yuka ? o.score : a.carc ? (tier === 3 ? (a.carc.level === 'classified' ? 5 : 15) : Math.round((lo + hi) / 2)) : a.score;
   const yuka = Math.max(lo, Math.min(hi, base));
-  const score = Math.min(yuka, a.carc ? carcScore(a.carc, plain?.tags) : a.score);
+  const score = Math.min(yuka, every ? every.score : a.carc ? carcScore(a.carc, plain?.tags) : a.score);
+  const carc = every && every.score >= 75 ? undefined : a.carc; // too little of it to put a cancer tag on
   const cat = a.cat ?? 'other';
   const additive = COUNTED_FATS.has(a.name) || (!FOOD_CATEGORIES.has(cat) && !NOT_COUNTED.has(a.name));
-  return { id: '=' + a.name, name: a.name, cat, score, yuka, why: a.why ?? '', evidence: a.evidence ?? '', e: a.code || undefined, additive, published: !!a.yuka, basis: 'reviewed', carc: a.carc, plain, entry: a };
+  return { id: '=' + a.name, name: a.name, cat, score, yuka, why: a.why ?? '', evidence: a.evidence ?? '', e: a.code || undefined, additive, published: !!a.yuka, basis: 'reviewed', carc, plain, entry: a };
 }
 
 const RATINGS = new Map<Target, Rating>();
 for (const a of ADDITIVES) if (!RATINGS.has('=' + a.name)) RATINGS.set('=' + a.name, rateEntry(a));
 for (const [id, f] of Object.entries(FAMILIES)) {
   const plain = PLAIN.get(f.label);
-  RATINGS.set(id, { id, name: f.label, cat: f.cat, score: f.carc ? carcScore(f.carc, plain?.tags) : f.score, yuka: f.score, why: f.why, evidence: '', additive: !!f.additive, published: false, basis: 'group', carc: f.carc, plain });
+  const every = EVERYDAY[f.label];
+  RATINGS.set(id, { id, name: f.label, cat: f.cat, score: every ? every.score : f.carc ? carcScore(f.carc, plain?.tags) : f.score, yuka: f.score, why: f.why, evidence: '', additive: !!f.additive, published: false, basis: 'group', carc: f.carc, plain });
 }
 
 export function rating(t: Target): Rating | undefined { return RATINGS.get(t); }

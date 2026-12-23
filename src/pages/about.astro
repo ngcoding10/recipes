@@ -2,14 +2,16 @@
 import Base from '../layouts/Base.astro';
 import db from '../data/db-stats.json';
 import products from '../data/product-stats.json';
+import { EVERYDAY, PROFILES } from '../config/grading';
 import '../styles/tools.css';
 import '../styles/analyzer.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const n = (x: number) => x.toLocaleString('en-US'); const graded = products.products - products.unreadable; const pct = (x: number) => Math.round((100 * x) / graded);
-const TIERS = [[3, 'High risk', '1–24', 'Any cancer link, or strong evidence of another harm'], [2, 'Moderate risk', '25–49', 'Real evidence of a problem, short of the above'], [1, 'Limited risk', '50–74', 'Minor, or only for some people'], [0, 'No known risk', '75–100', 'Nothing found worth flagging']] as const;
+const TIERS = [[3, 'High risk', '1–24', 'An additive with any cancer link, or strong evidence of another harm'], [2, 'Moderate risk', '25–49', 'Real evidence of a problem, short of the above'], [1, 'Limited risk', '50–74', 'Minor, or only for some people'], [0, 'No known risk', '75–100', 'Nothing found worth flagging']] as const;
+const SLACK = Object.values(EVERYDAY).filter((v) => v.label).map((v) => [v.label, v.because, v.score >= 75 ? '0' : `−${PROFILES.norisk.penalty[v.score >= 50 ? 1 : 2]}`] as const);
 ---
 
-<Base title="How it works — The Pantry" description="How The Pantry turns an ingredient list into a score from 1 to 100, why any cancer link counts as high risk, and where the ratings come from.">
+<Base title="How it works — The Pantry" description="How The Pantry turns an ingredient list into a score from 1 to 100, why additives with a cancer link count as high risk, and where the ratings come from.">
   <article class="container container--narrow idp">
     <header class="page-head" style="padding-inline:0">
       <h1 class="page-head__title">How it works</h1>
@@ -20,7 +22,7 @@ const TIERS = [[3, 'High risk', '1–24', 'Any cancer link, or strong evidence o
       <h2>The points</h2>
       <table class="az-sum"><tbody>
         <tr><th scope="row">Nutrition<small>Sugar, calories, saturated fat and salt against fiber, protein, fruit and veg. This is the Nutri-Score formula.</small></th><td>60</td></tr>
-        <tr><th scope="row">Additives<small>Each additive takes points off by risk: 6, 15 or 30.</small></th><td>30</td></tr>
+        <tr><th scope="row">Additives<small>Each additive takes points off by risk: 6, 15 or 30. So do the foods listed further down.</small></th><td>30</td></tr>
         <tr><th scope="row">Organic<small>Only if the label says so.</small></th><td>10</td></tr>
       </tbody></table>
       <p>75 and up is Excellent, 50 is Good, 25 is Poor, and anything lower is Bad.</p>
@@ -33,8 +35,15 @@ const TIERS = [[3, 'High risk', '1–24', 'Any cancer link, or strong evidence o
 
     <section class="idp__sec">
       <h2>The cancer rule</h2>
-      <p>If an official body lists an ingredient as a known, probable or possible carcinogen, it's high risk. The same goes when a study has linked it to cancer, or when it can carry a substance that causes cancer. One of those in a product caps the whole score at 24, which is Bad.</p>
-      <p>It's stricter than most apps, and it's strict on purpose. It also has a cost: {pct(products.gradeCounts.bad)}% of the {n(graded)} US products we graded come out Bad, and everyday foods like red meat, palm oil and vanilla extract get caught. Every card says how solid the evidence is, so you can tell a well-proven risk from an early warning.</p>
+      <p>If an official body lists an additive as a known, probable or possible carcinogen, it's high risk. The same goes when a study has linked it to cancer, or when it can carry a substance that causes cancer. One of those in a product caps the whole score at 24, which is Bad. Bacon, ham and other cured meats get the same treatment.</p>
+      <p>It's stricter than most apps, and it's strict on purpose: {pct(products.gradeCounts.bad)}% of the {n(graded)} US products we graded come out Bad. Every card says how solid the evidence is, so you can tell a well-proven risk from an early warning.</p>
+    </section>
+
+    <section class="idp__sec">
+      <h2>Foods that get some slack</h2>
+      <p>These have a cancer link on paper too, but it's about eating a lot, or a trace, or one shaky study. So they lose a few points instead of sinking the whole product. This is our own call, and this is the full list.</p>
+      <table class="az-sum"><tbody>{SLACK.map(([name, because, off]) => <tr><th scope="row">{name}<small>{because}</small></th><td>{off}</td></tr>)}</tbody></table>
+      <p>Three things depend on the rest of the label. Meat with a lot of salt on its nutrition facts counts as cured, because that's what prosciutto and jerky are. Alcohol is still high risk when it's the main ingredient. Celery powder counts as a cure when there's meat on the label; in a soup or a juice, it's just celery.</p>
       <p>Prefer the usual way? Switch a result to Yuka-style. It follows the method Yuka publishes, where a high-risk additive caps the score at 49. We aren't connected to Yuka, and the numbers will be close, not identical.</p>
     </section>
 

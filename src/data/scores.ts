@@ -129,7 +129,7 @@ export const SCORES: Record<string, [ScoreSpec] | [ScoreSpec, ScoreSpec]> = {
   "Artificial flavour": [[48]],
   "Natural flavour": [[70]],
   "Caffeine (added)": [[58], [88]],
-  "Alcohol (ethanol)": [[0, "classified", "Ethanol in alcoholic beverages: IARC Group 1 (carrier and toner amounts are far smaller)"]],
+  "Alcohol (ethanol)": [[0, "classified", "Ethanol in alcoholic beverages: IARC Group 1 (carrier and toner amounts are far smaller)"], [70]],
   "Carrageenan": [[0, "linked", "Degraded form (poligeenan) is IARC 2B; breast-cancer association in NutriNet-Santé (2024)"]],
   "Processed Eucheuma seaweed": [[0, "linked", "Semi-refined carrageenan; degraded carrageenan is IARC 2B"]],
   "Polysorbate 80": [[0, "linked", "Promoted colon tumours in a mouse study (2017); ethoxylated, may carry 1,4-dioxane (IARC 2B)"]],

@@ -51,10 +51,11 @@ export function dangerOf(v: Vocab, rating: (t: Target) => { score: number; addit
 /** The worst high-risk additive named inside this text, if any. */
 export function dangerIn(k: string, d: Danger): { to: Target; via: string } | undefined {
   if (/naturally[- ]occur/.test(k)) return undefined; // "no nitrites except those naturally occurring in celery"
-  const w = wordsOf(k); let best: { to: Target; via: string } | undefined; let score = 25;
+  const w = wordsOf(k); let best: { to: Target; via: string } | undefined; let score = 50;
   const denied = (i: number) => { let j = i - 1; while (j > 0 && /^(?:added|artificial)$/.test(w[j])) j--; return NOT_IN.has(w[j]); };
   for (let i = 0; i < w.length; i++) for (const [a, t] of d.names.get(w[i]) ?? []) {
     if (!a.every((x, j) => w[i + j] === x)) continue;
+    if (a[0] === 'bleach' && w.includes('flour')) continue; // "bleach flour" is bleached flour
     const own = ESTER.test(k) && /glyceride|acetic acid/.test(a.join(' '));
     if (!own && !denied(i) && w[i + a.length] !== 'free' && (d.score(t) < score || (best?.to === 'artcolor' && d.score(t) <= score))) { best = { to: t, via: a.join(' ') }; score = d.score(t); }
     break; // the longest name at this word wins

@@ -79,6 +79,9 @@ export function detectKind(text: string): Kind {
 
 /** Ratings of things made from an animal that are not its meat, and the ways a label names that animal. */
 const SOURCED = /^(?:=(?:Gelatin|Collagen peptides|Lysozyme|Natural flavour|Artificial flavour|Animal fats|Broth and stock|Whey|Stearic acid|Glycerol|Mono- and di|Yeast extract|Chlorophyll)|collagen|casing|flavor|supp|peptide|proteinother|milkpart|aid)/;
+/** mg of sodium per 100 g. Seasoned fresh meat stays under about 700; dry-cured ham and jerky start around 1,500. Above 6,000 it is a soup base or a rub. */
+const CURED = [1000, 6000];
+const CELERY = '=Celery powder / cultured celery extract'; const MEATY = /\b(?:meat|beef|pork|ham|bacon|sausage|turkey|chicken|jerky|uncured|hot dogs?|franks?|salami|pepperoni)\b/i;
 const ANIMAL = /^(?:from |derived from |of )?(?:(?:kosher|halal|organic|grass-? ?fed|pasture-? ?raised|dried|fresh|hydrolyzed) )*(?:pork|porcine|pig|hog|swine|beef|bovine|cow|calf|veal|lamb|sheep|ovine|goat|animal|meat)(?: (?:skin|hide|bone|stomach|pancrea\w*|source|origin|derived|based))*$/;
 const CURED_HEAD = new RegExp(`\\b(?:${CURE}|(?:chicken|turkey|beef|pork) frank|(?:cured|smoked) (?:\\w+ )*(?:turkey|chicken|pork|beef|meat))\\b`); const NOT_CURED = /flavor|season|spice|imitation|vegan|vegetarian|veggie|meatless|plant|\bfat\b|sauce|\btype\b|\bstyle\b|\bcasing/;
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
@@ -97,7 +100,7 @@ function ratingsOf(f: CoreFile): Map<Target, Rating> {
     id: r[0], name: r[1], cat: r[2], tier: tierOf(r[3]), score: r[3], yuka: r[4], why: r[5], evidence: r[6], e: r[7] || undefined,
     additive: !!(r[8] & 1), trace: !!(r[8] & 2), published: !!(r[8] & 4), basis: r[8] & 8 ? 'reviewed' : 'group', serious: !!(r[8] & 16),
     carc: r[9] === 1 ? 'classified' : r[9] === 2 ? 'linked' : undefined, carcWhy: r[10] || undefined, sources: r[11].map((i) => { const [o, title, url] = f.sources[i]; return { org: f.orgs[o], title, url }; }),
-    tags: r[12] ? (r[12][0].split(',') as HazardId[]) : [], sure: r[12] ? r[12][1] : undefined, is: r[12] ? r[12][2] : undefined, deal: r[12] ? r[12][3] : undefined,
+    tags: r[12] ? (r[12][0].split(',').filter(Boolean) as HazardId[]) : [], sure: r[12] ? r[12][1] : undefined, is: r[12] ? r[12][2] : undefined, deal: r[12] ? r[12][3] : undefined,
   } as Rating]));
 }
 
@@ -187,6 +190,7 @@ export class Engine {
       const k = key(h); const d = dangerIn(k, this.vocab.danger!) ?? (CURED_HEAD.test(k) && !NOT_CURED.test(k) ? { to: '=Processed meat', via: CURED_HEAD.exec(k)![0] } : undefined); const r = d && d.to !== 'artcolor' && this.ratings.get(d.to); if (!r) continue;
       const score = scoreUnder(r, profile); items.push({ node: { raw: d!.via, name: d!.via, minor: true, kids: [], top: items.length, depth: 0 }, hit: { to: d!.to, how: 'rule', via: d!.via }, rating: r, tier: tierOf(score), score, noise: false, counted: false, kids: [] });
     }
+    if (kind === 'food') this.inContext(items, parsed.body, profile, o.nutrition);
     const flat: Item[] = [];
     const walk = (i: Item) => { if (!i.noise || i.kids.length) flat.push(i); i.kids.forEach(walk); }; items.forEach(walk);
     const seen = new Map<Target, Item>();
@@ -196,6 +200,20 @@ export class Engine {
     const base = { kind, profile, items, flat: real, concerns, total: real.length, rated: real.length - unrated.length, unrated, claims: parsed.claims, allergens: parsed.allergens };
     if (kind === 'cosmetic') return { ...base, ...this.scoreCosmetic([...seen.values()]), organic: false, drink: false, facts: [], produce: 0 };
     return { ...base, ...this.scoreFood(items, [...seen.values()], profile, parsed.organic, parsed.body, o) } as Analysis;
+  }
+
+  /** Three ratings that depend on the rest of the label. */
+  private inContext(items: Item[], body: string, p: Profile, n?: Nutrition | null) {
+    const all: Item[] = []; const walk = (i: Item) => { all.push(i); i.kids.forEach(walk); }; items.forEach(walk);
+    // celery powder next to meat is a cure; in a soup or a juice it is celery
+    const veg = this.ratings.get('=Vegetables');
+    if (veg && !all.some((i) => i.rating && /^=(?:Processed meat|Red meat|Poultry)$/.test(i.rating.id)) && !MEATY.test(body)) for (const i of all) if (i.rating?.id === CELERY && !/cultur|ferment/i.test(i.node.name)) Object.assign(i, { rating: veg, score: scoreUnder(veg, p), tier: tierOf(scoreUnder(veg, p)) });
+    // a splash of wine in a sauce is one thing, a drink made of it another
+    const first = items.find((i) => i.rating && i.rating.id !== '=Water');
+    // "pork, sea salt" with 2 g of sodium per 100 g is prosciutto, not a pork chop
+    const cured = this.ratings.get('=Processed meat');
+    if (cured && n && n.sodium >= CURED[0] && n.sodium < CURED[1] && first?.rating && /^=(?:Red meat|Poultry)$/.test(first.rating.id) && /\bsalt/i.test(body) && !/\b(?:rinds?|skins?|crackling?s?|cracklins?|broth|stock|bouillon|soup|dehydrated|freeze)\b/i.test(body)) Object.assign(first, { rating: cured, score: scoreUnder(cured, p), tier: tierOf(scoreUnder(cured, p)) });
+    if (p.id === 'norisk' && first?.rating && /^(?:=Alcohol \(ethanol\)|alcohol)$/.test(first.rating.id) && !/vanill|extract/i.test(body)) { first.score = 2; first.tier = 3; }
   }
 
   /** What the nutrition estimator sees for a label; train-nutrition uses the same function. */
@@ -231,7 +249,11 @@ export class Engine {
       const cost = Math.min(left, p.penalty[i.tier!] * (W.additives / 30)); i.counted = true; left -= cost; worst = Math.max(worst, i.tier!) as Tier;
       lines.push({ text: i.rating!.name, points: -Math.round(cost), tier: i.tier! });
     }
-    // no-risk: a food with a cancer link (processed meat, palm oil) caps the score like an additive does
+    // no-risk: everyday foods with a catch (red meat, palm oil) lose points by their band, like an additive
+    if (p.id === 'norisk') for (const i of distinct) if (!i.rating!.additive && i.rating!.carc && i.tier! > 0 && i.tier! < 3) {
+      const cost = Math.min(left, p.penalty[i.tier!] * (W.additives / 30)); i.counted = true; left -= cost; worst = Math.max(worst, i.tier!) as Tier; lines.push({ text: i.rating!.name, points: -Math.round(cost), tier: i.tier! });
+    }
+    // and a food that is high risk (processed meat, salted fish) caps the score like an additive does
     const red = distinct.filter((i) => i.tier === 3 && (i.rating!.additive || (p.id === 'norisk' && i.rating!.carc))); if (red.length) worst = 3;
     const organic = o.organic === undefined || o.organic === 'auto' ? organicGuess : o.organic;
     const raw = nPts + left + (organic ? W.organic : 0); const cap = Math.max(1, p.cap[worst] - (worst === 3 ? p.extraRed * (red.length - 1) : 0));

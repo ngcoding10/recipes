@@ -51,7 +51,7 @@ figure showing where it acts, two or three plain sentences, how sure the science
 
 ## What this site does differently
 
-- **Its default is stricter.** Any cancer link, even a possible one, is high risk and caps the product at 24. Yuka-style is one tap away.
+- **Its default is stricter.** An additive with any cancer link, even a possible one, is high risk and caps the product at 24. A short list of everyday foods loses a few points instead. Yuka-style is one tap away.
 
 - **It works without nutrition facts.** Yuka refuses to score a product without them. Here nutrition is
   *estimated* from the ingredient list and labelled as an estimate. On brands the model had never seen it is

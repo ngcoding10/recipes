@@ -206,6 +206,7 @@ L|Vitamin A (retinol|On skin: sped up skin tumours with UV light in an NTP mouse
 92|Plant milks$
 90|Green tea extract$
 92|Aloe vera$
+70|Alcohol (ethanol)$
 90|Glycyrrhizin (licorice)$
 """
 

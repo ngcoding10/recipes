@@ -62,10 +62,22 @@ test('weights, red cap and organic points', () => {
   eq(y('sucralose'), 49, 'Yuka-style: one high-risk additive caps at 49'); eq(y('xanthan gum'), 84, 'limited risk −6'); eq(y('phosphoric acid'), 75, 'moderate risk −15');
   eq(r('xanthan gum'), 84); eq(r('phosphoric acid'), 74, 'no-risk: moderate risk can never be Excellent'); eq(r('sucralose'), 24, 'no-risk: one high-risk ingredient is Bad'); eq(r('sucralose, aspartame'), 20, 'each further one costs 4 more');
 });
-test('any cancer link, even a possible one, is high risk and makes a food Bad', () => {
-  for (const f of ['core', 'cosmetics']) for (const x of readJson(`public/data/db/${f}.json`).ratings) if (x[9]) ok(x[3] < 25, `${f}: ${x[1]} ${x[3]}`);
-  for (const [t, w] of [['aspartame', 'possible'], ['potassium sorbate', 'link'], ['red meat', 'probable'], ['palm oil', 'link'], ['sodium nitrite', 'probable'], ['bacon', 'known']]) { const x = E.lookup(t).rating; ok(x.tags.includes(w), `${t}: ${x.tags}`); ok(E.analyze(`Ingredients: oats, water, ${t}`).score < 25, t); }
+const everyday = new Map(Object.entries(L.EVERYDAY).map(([k, v]) => [k.replace('flavour', 'flavor'), v]));
+test('an additive with any cancer link, even a possible one, is high risk and makes a food Bad', () => {
+  for (const x of readJson('public/data/db/core.json').ratings) if (x[9] && !everyday.has(x[1])) ok(x[3] < 25, `${x[1]} ${x[3]}`);
+  for (const x of readJson('public/data/db/cosmetics.json').ratings) if (x[9] && !everyday.has(x[1])) ok(x[3] < 25, `cosmetics: ${x[1]} ${x[3]}`);
+  for (const [t, w] of [['aspartame', 'possible'], ['potassium sorbate', 'link'], ['sodium nitrite', 'probable'], ['bacon', 'known'], ['salted fish', 'known'], ['aloe vera whole leaf extract', 'possible'], ['smoke flavor', 'possible']]) { const x = E.lookup(t).rating; if (t !== 'smoke flavor') ok(x.tags.includes(w), `${t}: ${x.tags}`); ok(E.analyze(`Ingredients: oats, water, ${t}`).score < 25, t); }
   ok(E.analyze('Ingredients: oats, water, sugar').score > 24, 'plain sugar is judged by nutrition, not capped');
+});
+test('everyday foods with a catch lose a few points, not the whole score', () => {
+  eq([...everyday.keys()].sort().join('; '), ['Acetate preservatives', 'Alcohol (ethanol)', 'Alcohol-based flavor extracts', 'Aloe vera', 'Bleached flour', 'Essential oils rich in estragole, methyleugenol or safrole', 'Palm oil', 'Red meat', 'Smoked foods', 'Traditional Asian pickled vegetables', 'Wine, beer and spirits in food'].join('; '), 'the list of exceptions grew or shrank');
+  const facts = { nutrition: { kcal: 60, satFat: 0.2, sugar: 2, sodium: 60, fiber: 4, protein: 4 } }; const s = (t, o = facts) => E.analyze(`Ingredients: tomatoes, water, basil${t}`, o).score; const base = s('');
+  eq(s(', vanilla extract'), base); for (const t of ['beef', 'white wine', 'smoked paprika', 'kimchi', 'acetic acid']) eq(s(`, ${t}`), base - 6, t); for (const t of ['palm oil', 'bleached wheat flour']) eq(s(`, ${t}`), Math.min(74, base - 15), t);
+  eq(s(', beef', { ...facts, profile: 'yuka' }), base, 'Yuka judges meat by its nutrition facts only');
+  for (const t of ['wine, sugar', 'water, vodka, lime juice']) ok(E.analyze('Ingredients: ' + t).score < 25, t); ok(E.analyze('Ingredients: water, alcohol, vanilla bean extractives').score > 24, 'a bottle of vanilla extract is not a drink');
+  const meat = (t, sodium) => E.analyze('Ingredients: ' + t, { nutrition: { kcal: 230, satFat: 4, sugar: 0, sodium, fiber: 0, protein: 28 } }).items[0].rating.name;
+  eq(meat('pork, sea salt', 2000), 'Processed meat'); eq(meat('beef, water, salt, spices', 350), 'Red meat'); eq(meat('fried pork rinds, salt', 1900) === 'Processed meat', false); eq(meat('roasted chicken, salt, sugar', 8300), 'Poultry');
+  const names = (t) => E.analyze('Ingredients: ' + t).concerns.map((i) => i.rating.name).join(); ok(!names('carrots, celery juice, celery powder').includes('Celery')); ok(names('turkey, water, sea salt, celery powder').includes('Celery')); ok(names('carrots, cultured celery juice').includes('Celery'));
 });
 test('scores stay in 1–100, and no-risk is never softer than Yuka-style', () => {
   for (const t of ['sugar', 'water', 'Ingredients: pork, salt, sodium nitrite', 'Ingredients: oats, almonds, dates, cinnamon', 'Sugar, corn syrup, red 40, yellow 5, titanium dioxide', 'aspartame, acesulfame K, sucralose, BHA, BHT']) {
@@ -129,15 +141,15 @@ test('names that used to be read wrongly', () => {
 test('brackets and roles are read in context', () => {
   const sc = (x) => E.analyze('Ingredients: ' + x); const red = (x) => sc(x).concerns.filter((i) => i.tier === 3).map((i) => i.rating.name);
   for (const x of ['sugar, gelatin (pork)', 'collagen peptides (bovine)', 'gelatin (from beef)', 'water, natural flavor (beef)', 'cheese (milk, enzymes (porcine))', 'collagen (grass-fed bovine hide)', 'bovine colostrum', 'oats, amaranth', 'ferrous sulfite', 'hydrolyzed yeast protein']) eq(red(x).join(), '', x);
-  for (const x of ['meatballs (beef, water)', 'filling (pork, salt)', 'gelatin, pork', 'pork', 'broth (water, pork)', 'beef (beef, salt)']) ok(x.startsWith('broth') || red(x).includes('Red meat'), x);
+  for (const x of ['meatballs (beef, water)', 'filling (pork, salt)', 'gelatin, pork', 'pork', 'broth (water, pork)', 'beef (beef, salt)']) ok(x.startsWith('broth') || sc(x).concerns.some((i) => i.rating.name === 'Red meat'), x);
   ok(!red('chocolate, caramel (sugar, corn syrup, milk, butter)').length); ok(red('water, caramel color').length && red('sugar, caramel').length, 'a bare caramel may be the dye');
   for (const x of ['colour (amaranth, tartrazine)', 'colour: amaranth', 'sugar, colour amaranth']) ok(red(x).includes('Red 2 (amaranth dye)'), x);
 });
 test('an ordinary word next to a risky name does not change its rating', () => {
   const words = [(x) => x + ' powder', (x) => 'natural ' + x, (x) => 'organic ' + x, (x) => 'added ' + x, (x) => x + ' blend', (x) => x + ' solution', (x) => 'contains ' + x, (x) => x + ' (preservative)', (x) => 'less than 2% of ' + x]; let n = 0; const lost = [];
   for (const a of L.ADDITIVES) { const d = [a.domain ?? 'any'].flat(); if (!d.includes('any') && !d.includes('food')) continue;
-    for (const al of a.aliases) { if (al.length < 4 || al.endsWith('-') || /^e\d|^\d/.test(al) || !(E.lookup(al)?.rating.tier >= 2)) continue; for (const f of words) { n++; if (!E.analyze('Ingredients: ' + f(al)).flat.some((i) => i.rating?.tier >= 2)) lost.push(f(al)); } } }
-  ok(n > 7000 && lost.length / n < 0.012, `${lost.length} of ${n} lost: ${lost.slice(0, 12).join('; ')}`);
+    for (const al of a.aliases) { if (al.length < 4 || /^(?!cultur).*celery/.test(al) /* depends on the rest of the label */ || al.endsWith('-') || /^e\d|^\d/.test(al) || !(E.lookup(al)?.rating.tier >= 2)) continue; for (const f of words) { n++; if (!E.analyze('Ingredients: ' + f(al)).flat.some((i) => i.rating?.tier >= 2)) lost.push(f(al)); } } }
+  ok(n > 6000 && lost.length / n < 0.012, `${lost.length} of ${n} lost: ${lost.slice(0, 12).join('; ')}`);
 });
 test('no substance on the cancer agency list is filed under something harmless', () => {
   const rows = readFileSync(join(ROOT, 'data/db/iarc.tsv'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')); ok(rows.length > 280);

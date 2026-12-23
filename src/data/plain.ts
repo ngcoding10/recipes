@@ -25,7 +25,7 @@ Sodium nitrite|probable|3|The salt that keeps bacon and deli meat pink.|In your 
 Potassium nitrite|probable|3|A curing salt for meat, like sodium nitrite.|Same story as sodium nitrite: it can turn into cancer-causing nitrosamines.
 Sodium nitrate|probable|3|A slow-acting curing salt for meat.|Your body turns some of it into nitrite, and nitrite can turn into cancer-causing nitrosamines.
 Potassium nitrate|probable|3|Saltpetre, the old-school curing salt.|Your body turns some of it into nitrite, and nitrite can turn into cancer-causing nitrosamines.
-Celery powder / cultured celery extract|link|2|Nitrite wearing a vegetable costume.|This is how "uncured" bacon gets cured. Celery is loaded with natural nitrate, so the chemistry ends up the same as the regular stuff.
+Celery powder / cultured celery extract|link|2|Nitrite wearing a vegetable costume.|This is how "uncured" bacon gets cured. Celery is loaded with natural nitrate, so the chemistry ends up the same as the regular stuff. In a soup or a juice, it's just celery.
 Partially hydrogenated oil (trans fat)|heart,us|3|Oil that's been hardened in a factory. This is trans fat.|One of the clearest bad guys in food. It pushes up bad cholesterol, lowers the good kind and clogs arteries.
 Brominated vegetable oil|hormone2,build,us,eu|2|Oil with bromine added, used to keep citrus soda cloudy.|Bromine builds up in your body fat and messed with the thyroid in animal tests. The US banned it in 2024.
 BHA (butylated hydroxyanisole)|possible,hormone|2|A lab-made preservative that stops fats going stale.|US health officials say it's reasonably expected to cause cancer in people. It also acts on hormones in lab tests.
@@ -67,9 +67,9 @@ TBHQ|link,immune|1|A petroleum-based preservative for fried snacks.|Big doses ca
 BHT (butylated hydroxytoluene)|link,hormone2|1|A petroleum-based preservative, common in cereal.|Some animal studies saw tumours grow faster with it, others didn't. It's also on watch for messing with hormones.
 Ethoxyquin|link,dna|2|A preservative for animal feed that ends up in fish and poultry.|It comes with an impurity that may damage DNA. Europe suspended it in feed.
 Hydrolysed vegetable protein|link|2|Protein broken down with acid until it tastes savoury.|The acid step can leave 3-MCPD behind, a possible carcinogen. It's also a quiet way to add MSG.
-Alcohol (ethanol)|known|3|Plain alcohol, often used to carry flavours.|Alcohol is a known carcinogen. As a flavour carrier it's a tiny splash, but it counts under a no-risk rule.
-Alcohol-based flavour extracts|known|3|Vanilla and friends, soaked in alcohol.|Vanilla extract is about a third alcohol, and alcohol is a known carcinogen. A serving holds only a trace, so this one is the rule being strict.
-Wine, beer and spirits in food|known|3|Booze used as an ingredient.|Alcohol is a known carcinogen. A lot cooks off, never all of it.
+Alcohol (ethanol)|known|3|Alcohol, for cooking or to carry a flavour.|Drinking alcohol causes cancer, no debate there. A splash in a recipe is a small amount and some of it cooks off, so it loses a few points. If it's the main ingredient, it's high risk.
+Alcohol-based flavour extracts||3|Vanilla and friends, soaked in alcohol.|The bottle is about a third alcohol, but a serving of cake gets next to none of it. Not worth taking points off.
+Wine, beer and spirits in food|known|3|Booze used as an ingredient.|Drinking alcohol causes cancer. In a sauce or a cake it's a small amount and some of it cooks off, so it loses a few points. If it's the main ingredient, it's high risk.
 Carrageenan|gut,link|2|Seaweed goo that keeps drinks and deli meat smooth.|It inflames the gut in animal studies, and a French study linked it to more breast cancer. Europe keeps it out of infant formula.
 Processed Eucheuma seaweed|gut,link|2|A rougher version of carrageenan.|Same worries: gut irritation, and a breakdown product that's a possible carcinogen.
 Olestra|gut|3|Fake fat for chips. Your body can't absorb it.|It goes straight through you, which can mean cramps and loose stools. It drags vitamins A, D, E and K out too, so the law makes snack makers add them back.
@@ -86,9 +86,9 @@ Ethoxylated mono- and diglycerides|link,eu|1|A bread softener treated with ethyl
 Talc (in food)|probable|2|Yes, like baby powder. Stops things sticking.|The WHO's cancer agency called talc a probable carcinogen in 2024. That's mostly about breathing it in, but there's no reason to eat it.
 Benzoyl peroxide|link,eu|2|Flour bleach. Also acne cream.|It can break down into benzene, a known carcinogen. Europe doesn't allow it in flour.
 Bleached flour|link,refined,eu|1|White flour, whitened again with chemicals.|The bleach can be benzoyl peroxide or chlorine, and both can leave traces of cancer-linked by-products. Unbleached flour bakes just fine.
-Palm oil|link,fat|2|The cheap solid fat in most packaged snacks.|Refining it creates glycidyl esters, which your body turns into a probable carcinogen. It's also half saturated fat.
+Palm oil|link,fat|2|The cheap solid fat in most packaged snacks.|It's half saturated fat, and refining it creates glycidyl esters, which your body turns into a probable carcinogen. It costs real points, but it won't sink a food by itself.
 Processed meat|known,heart,salt|3|Bacon, ham, hot dogs, deli meat.|A known carcinogen, no "maybe" about it. Eating 50 g a day raises bowel cancer risk by about 18%.
-Red meat|probable,heart|2|Beef, pork and lamb.|The WHO's cancer agency calls it a probable carcinogen, mostly when you eat a lot. Under a no-risk rule it still gets flagged.
+Red meat|probable,fat|2|Beef, pork and lamb.|Great protein, iron and B12, so it only loses a few points. It's also high in saturated fat and cholesterol, and eating a lot is linked to bowel cancer. The usual advice is about three portions a week.
 Formaldehyde|known,allergy|3|The stuff that preserves lab specimens.|A known carcinogen. It has no business in food.
 Parabens (long-chain)|hormone|2|Preservatives used mostly in lotions, sometimes in tortillas and cakes.|They act like oestrogen in the body. Europe kicked propylparaben out of food in 2006, and California follows in 2027.
 Parabens (short-chain)|hormone2|1|Mild preservatives from the paraben family.|Weaker than their long-chain cousins, but they still nudge oestrogen in lab tests.
@@ -97,10 +97,10 @@ Safrole|possible,us,eu|3|The old root beer flavour, from sassafras.|It caused li
 Estragole|link,dna|2|What makes tarragon and basil smell sweet.|Large amounts damaged DNA and caused liver tumours in rodents. A pinch of herbs is a very different dose.
 Coumarin|link,liver|2|The sweet smell in cheap cinnamon.|Too much is rough on the liver, and high doses gave rodents tumours. Ceylon cinnamon has far less.
 Mineral oil hydrocarbons (paraffin, petrolatum)|link,build|2|Petroleum oil and wax that makes candy shiny.|Some of it builds up in your body, and part of it may damage DNA.
-Smoked foods|link|2|Food that's been smoked.|Smoke leaves behind some of the same compounds as cigarette tar. A dash of smoked paprika is tiny, but it isn't zero.
+Smoked foods|link|2|Food that's been smoked.|Smoke leaves behind some of the same compounds as cigarette tar. A pinch of smoked paprika hardly matters. Smoked food every day adds up.
 Chinese-style salted fish|known|3|Fish that's salted and slowly dried.|A known carcinogen, linked to cancer behind the nose.
-Traditional Asian pickled vegetables|possible,salt|2|Kimchi-style and other traditional salted pickles.|Eating a lot for years was linked to stomach and throat cancer in Asia. It's also good fermented food, so this one's about playing it safe.
-Aloe vera|possible,gut|2|Juice or gel from the aloe plant.|Whole-leaf extract gave rats bowel tumours. The clear inner gel is a different thing, but labels rarely say which one it is.
+Traditional Asian pickled vegetables|possible,salt|2|Kimchi-style and other traditional salted pickles.|Good fermented food, just salty. Eating a lot of it for years was linked to stomach and throat cancer in Asia, so it loses a few points and no more.
+Aloe vera|possible,gut|2|Juice or gel from the aloe plant.|Whole-leaf extract gave rats bowel tumours. The clear inner gel most drinks use is a different thing. If the label says whole leaf, skip it.
 Kava|possible,liver|3|A calming root drink.|It's been tied to serious liver damage and caused liver tumours in mice.
 Ginkgo biloba|possible|2|A memory supplement made from leaves.|The extract caused liver and thyroid tumours in lab animals, and there isn't much proof it helps memory.
 Goldenseal|possible|2|A yellow herbal root.|The root powder caused liver tumours in rats.
@@ -120,7 +120,7 @@ Industrial processing chemical|mystery|1|Factory stuff: a resin, solvent or clea
 Prohibited in US food|us|3|Something the FDA has banned from food.|It's on the FDA's do-not-use list. It shouldn't be here at all.
 Heavy metals (lead, cadmium, arsenic, chromium VI, nickel)|known,brain,metals|3|Toxic metals from soil, water and pipes.|There's no safe amount of lead, and arsenic and cadmium are known carcinogens.
 Taurine|link,stim|1|The energy drink amino acid. Your body makes some too.|In mice, leukaemia cells that were already there grew faster on taurine. Nobody has shown it starts cancer, so this is us playing it safe.
-Acetate preservatives|link|1|Vinegar's cousins, added so food keeps longer.|A big 2026 French study linked them to about 15% more cancer. Germany's food safety agency thinks the study is shaky, so this one's a caution.
+Acetate preservatives|link|1|Vinegar's cousins, added so food keeps longer.|A big 2026 French study linked them to about 15% more cancer. Germany's food safety agency thinks the study is shaky, and it's basically vinegar, so it only loses a few points.
 Erythorbates|link|1|A vitamin C lookalike that keeps cured meat pink.|A 2026 French study linked it to about 12% more cancer. It also turns up mostly in processed meat, which is a problem by itself.
 Artificial colour (not named)|kids,link,mystery|2|A synthetic dye, and the label won't say which.|Most of the common ones are linked to hyperactivity in kids and can carry traces of cancer-causing leftovers.
 Pearlescent pigment (mica)|possible,dna,eu|1|Edible glitter.|The sparkle usually comes from titanium dioxide, which Europe banned from food.
@@ -331,10 +331,11 @@ Quaternary ammonium disinfectants and conditioners|allergy,skin|2|Germ killers i
 Methanol|brain|3|Wood alcohol.|Drinking it can blind you. Keep it far away from kids.
 Banned in EU cosmetics|eucos|3|On Europe's list of things that can't go in cosmetics.|We don't have the details on this one yet. Being on that list is enough for a red.
 Restricted hair dye|allergy|2|A hair-dye color.|Europe limits it, and a lot of these cause skin allergies. Do the patch test.
+skin:Alcohol (ethanol)|skin|2|The alcohol in hand gel, toner and perfume.|It's drinking alcohol that causes cancer. On your skin it dries off in seconds, but it can leave you dry or stinging.
 skin:Vitamin A (retinol and retinyl esters)|link,skin|1|The wrinkle cream vitamin.|Mice got skin tumors faster when it was mixed with UV light. Use it at night, and wear sunscreen.
 `;
 
 export const PLAIN = new Map<string, Plain>(LINES.trim().split('\n').map((l) => {
   const [name, tags, sure, is, deal] = l.split('|');
-  return [name, { tags: tags.split(',') as HazardId[], sure: Number(sure) as 1 | 2 | 3, is, deal }];
+  return [name, { tags: tags.split(',').filter(Boolean) as HazardId[], sure: Number(sure) as 1 | 2 | 3, is, deal }];
 }));

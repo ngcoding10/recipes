@@ -36,7 +36,7 @@ export const FAMILIES: Record<string, Family> = {
   seaweed: { label: 'Seaweed', cat: 'algae', score: 86, why: 'Edible algae; rich in iodine, so very large amounts are not advised.' },
   sweetnat: { label: 'Unrefined sweeteners', cat: 'added sugar', score: 46, why: 'Less refined than table sugar, but it still counts as added sugar.' },
   insect: { label: 'Insect protein', cat: 'protein', score: 84, why: 'Edible insect; can trigger reactions in people allergic to shellfish.' },
-  alcohol: { label: 'Wine, beer and spirits in food', cat: 'alcohol', score: 45, why: 'Alcoholic drinks are IARC Group 1. As a cooking ingredient most of the alcohol evaporates.', carc: { level: 'classified', why: 'Alcoholic drinks are IARC Group 1' } },
+  alcohol: { label: 'Wine, beer and spirits in food', cat: 'alcohol', score: 55, why: 'Alcoholic drinks are IARC Group 1. As a cooking ingredient most of the alcohol evaporates.', carc: { level: 'classified', why: 'Alcoholic drinks are IARC Group 1' } },
   acidother: { label: 'Food acids and salts', cat: 'acidity regulator', score: 88, why: 'Simple food acid or mineral salt; no safety concern identified at food levels.', additive: true },
   gumother: { label: 'Plant gums and fibres', cat: 'thickener', score: 84, why: 'Plant-based thickener or fibre; large amounts can cause bloating.', additive: true },
   proteinother: { label: 'Protein ingredients', cat: 'protein', score: 82, why: 'Isolated or concentrated protein; a processed ingredient without an identified safety concern.' },
@@ -78,7 +78,7 @@ export const RULES: Array<[RegExp, string]> = ([
   ['butterfly pea', 'natcolor'], ['tea tree oil', 'flavoil'], ['^oil,? (?:of )?olive|^olive,? oil', '=Olive oil'], ['pretzel', 'prepared'], ['artificial(?!ly)(?!.*(?:sweeten|colo|preserv|smoke|casing)).*\\b(?:pomegranate|strawberry|raspberry|cherry|grape|lemon|lime|orange|apple|peach|mango|banana|blueberry|watermelon|vanilla|butter)$', '=Artificial flavour'],
   ['(?:cherry|fruit|strawberry) colou?red (?:with )?(?:red|yellow|green)', 'color'], ['(?:wheat|barley) ?grass', '=Vegetables'], ['full[- ]?cream (?:\\w+ )*milk|full[- ]?cream milk', '=Milk'], ['(?:chicken|beef|turkey) (?:\\w+ )*soup|soup (?:powder|mix|base)', '=Broth and stock'],
   ['sodium molyb|chromium (?:citrate|picolinate|nicotinate|poly)', '=Added vitamins and minerals'], ['(?:caramel|hard|cotton|rock|fruit|jelly|gummy|chewy|mint|peppermint) cand(?!.*grape)|^candy(?: piece)?$|^toffee(?! flavor)', '=Sugar'], ['apo-? ?caroten', '=Apocarotenal'],
-  ['ferr(?:ous|ic) sulfite', '=Added vitamins and minerals'], ['hydroly\\w* (?:\\w+ )*yeast|yeast hydrolysate', '=Yeast extract'],
+  ['(?<!cane )sugar alcohol|^polyols?\\b', '=Erythritol'], ['^(?!.*(?:flavor|extract)).*(?:\\b(?:root|ginger|birch) beer|ginger ale)', '=Sugar'], ['whole[- ]?leaf (?:\\w+ )*aloe|aloe (?:\\w+ )*whole[- ]?leaf', 'iarc2b'], ['ferr(?:ous|ic) sulfite', '=Added vitamins and minerals'], ['hydroly\\w* (?:\\w+ )*yeast|yeast hydrolysate', '=Yeast extract'],
   ['colostrum', '=Whey / milk proteins'], ['bison ?grass', '=Herbs and spices'], ['(?:bovine|porcine|beef|pork) (?:\\w+ )*(?:collagen|cartilage|gelatin)', 'collagen'],
   // the same thing with an ordinary word added must get the same rating
   ['amaranth (?:\\w+ )*(?:dye|color|lake)|(?:dye|color) amaranth|red 2g|acid red 27', '=Red 2 (amaranth dye)'], ['yellow 2g', '=Withdrawn synthetic food dyes'], ['\\bgreen s\\b|44090', '=Green S'], ['^polyoxyethylene(?: stearate)?$|polyoxyethylene.*stearate', '=Ethoxylated mono- and diglycerides'],

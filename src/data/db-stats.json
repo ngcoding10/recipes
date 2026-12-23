@@ -1,28 +1,28 @@
 {
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "words": 45349,
  "languages": 17,
- "food": 52321,
+ "food": 52323,
  "cosmetics": 24145,
- "names": 72706,
- "wholeFoods": 4861,
+ "names": 72708,
+ "wholeFoods": 4862,
  "reviewed": 344,
  "explained": 258,
  "foodTiers": [
-  24146,
-  17706,
-  5160,
-  5309
+  24201,
+  19163,
+  5698,
+  3261
  ],
  "cosmeticTiers": [
-  14553,
-  4264,
-  470,
-  4858
+  14554,
+  4273,
+  472,
+  4846
  ],
  "foodBasis": [
   3120,
-  3609,
+  3611,
   45592
  ],
  "cosmeticBasis": [

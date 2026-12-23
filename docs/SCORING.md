@@ -16,7 +16,7 @@ There are two ways to grade, and people can switch on the result:
 
 | | No-risk (default) | Yuka-style |
 |---|---|---|
-| A cancer link of any strength | High risk | Follows Yuka's published tiers |
+| An additive with a cancer link of any strength | High risk | Follows Yuka's published tiers |
 | Highest score with one high-risk ingredient | 24, and 4 less for each extra one | 49 |
 | Highest score with a moderate-risk ingredient | 74 | No limit |
 
@@ -27,16 +27,23 @@ On brands the model had never seen it was off by 12.6 points out of 100 on avera
 
 | Score | Tier | Meaning |
 |---|---|---|
-| 1–24 | High risk | Any cancer link, or strong evidence of another harm |
+| 1–24 | High risk | An additive with any cancer link, or strong evidence of another harm |
 | 25–49 | Moderate | Real evidence of a problem, short of the above |
 | 50–74 | Limited | Minor, or only for some people |
 | 75–100 | No known risk | Nothing found worth flagging |
 
-**The cancer rule.** An ingredient is high risk when IARC, the US NTP or the EU lists it as a known, probable or
+**The cancer rule.** An additive is high risk when IARC, the US NTP or the EU lists it as a known, probable or
 possible carcinogen, when a study of the ingredient itself links it to cancer, or when making it can leave a
-cancer-causing substance behind. The site owner chose this on purpose. It has no hidden exceptions, so red meat, palm oil,
-vanilla extract and smoked paprika are red too. What counts and what doesn't is spelled out in
+cancer-causing substance behind. The site owner chose this on purpose. What counts and what doesn't is spelled out in
 [section 1 of the older rulebook](SCORING-ARCHIVED-SCANNER.md#1-the-zero-rule).
+
+**Everyday foods.** Real food is judged with common sense (the owner's call, December 2026). The short list in `EVERYDAY`,
+`src/config/grading.ts`, loses points by its band instead of capping the product: 6 points for red meat, cooking alcohol,
+smoked foods, kimchi, aloe, acetates and strong herb oils; 15 points for palm oil and bleached flour, which also can't be
+Excellent; nothing for vanilla and other extracts. The About page prints the same list. Cured meat, salted fish and
+every other additive stay high risk. Alcohol as the main ingredient is still high risk, and celery powder counts as a
+cure only when there is meat on the label. Red meat or poultry with 1,000 mg of sodium or more per 100 g on its nutrition
+facts is rated as cured meat, which catches prosciutto labelled just "pork, sea salt".
 
 **How sure.** Every card shows one to three bars: early signs, some evidence, well established. A red rating with one bar
 is a precaution, and the card says so.

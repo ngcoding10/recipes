@@ -5,8 +5,9 @@
  * DEFAULT_PROFILE to it. Nothing else has to change; the label checker and Products read from here.
  * (Then run `npm run build:products` so the stored product scores follow.)
  *
- * `norisk` (default): Yuka's 60 / 30 / 10 split, but any cancer link, even a "possible" one, is
- * high risk, and one high-risk ingredient is enough to make a product Bad.
+ * `norisk` (default): Yuka's 60 / 30 / 10 split, but an additive with any cancer link, even a
+ * "possible" one, is high risk, and one high-risk ingredient is enough to make a product Bad.
+ * Real food is judged with common sense: see EVERYDAY below.
  *
  * `yuka` follows what Yuka publishes (help.yuka.io, read December 2026; see docs/YUKA.md):
  *   60 points nutrition + 30 points additives + 10 points organic, max 49 with a high-risk additive.
@@ -31,7 +32,7 @@ export interface Profile {
 
 export const PROFILES: Record<ProfileId, Profile> = {
   norisk: {
-    id: 'norisk', label: 'No-risk', blurb: 'Even a possible cancer link counts as high risk',
+    id: 'norisk', label: 'No-risk', blurb: 'Strict on additives, fair to real food',
     weights: { nutrition: 60, additives: 30, organic: 10 }, penalty: [0, 6, 15, 30], cap: [100, 100, 74, 24], extraRed: 4,
   },
   yuka: {
@@ -40,6 +41,27 @@ export const PROFILES: Record<ProfileId, Profile> = {
   },
 };
 export const DEFAULT_PROFILE: ProfileId = 'norisk';
+
+/**
+ * EVERYDAY FOODS: the only exceptions to "any cancer link is high risk". Each has a cancer link on paper, but it
+ * depends on eating a lot, on a trace, or on a form that is rarely in food. They keep the tag and the explanation and
+ * lose points by their band (50–74: 6 points, 25–49: 15 points and never Excellent) instead of sinking the product.
+ * 75 and up means it is not worth a deduction at all. Additives, cured meat and salted fish are left out on purpose.
+ * The About page prints this list; an empty label is covered by the line above it. `say` finishes the sentence "Go easy on the …".
+ */
+export const EVERYDAY: Record<string, { label: string; score: number; say: string; because: string }> = {
+  'Red meat': { label: 'Red meat', score: 58, say: 'red meat', because: 'Good protein, iron and B12. High in saturated fat and cholesterol, and the cancer link is about eating a lot.' },
+  'Alcohol-based flavour extracts': { label: 'Vanilla and other extracts', score: 80, say: 'extracts', because: 'A teaspoon of vanilla in a whole cake leaves next to no alcohol in a slice. No deduction.' },
+  'Alcohol (ethanol)': { label: 'Wine, beer and alcohol in cooking', score: 55, say: 'alcohol', because: 'A splash in a sauce is not a glass of wine. When it is the main ingredient, it is still high risk.' },
+  'Wine, beer and spirits in food': { label: '', score: 55, say: 'alcohol', because: 'Same as above.' },
+  'Smoked foods': { label: 'Smoked foods', score: 55, say: 'smoked food', because: 'Smoke leaves a little of what cigarette tar has. A pinch of smoked paprika is not much of it.' },
+  'Traditional Asian pickled vegetables': { label: 'Kimchi and other Asian pickles', score: 62, say: 'salty pickles', because: 'Good fermented food. The cancer link is from eating a lot of it for years.' },
+  'Aloe vera': { label: 'Aloe vera', score: 58, say: 'aloe', because: 'The rat tumors came from whole-leaf extract, not the clear gel most drinks use.' },
+  'Essential oils rich in estragole, methyleugenol or safrole': { label: 'Nutmeg, basil and anise oil', score: 55, say: 'strong herb oils', because: 'Used by the drop. A whole bottle would be another story.' },
+  'Acetate preservatives': { label: 'Acetic acid and acetates', score: 60, say: 'acetates', because: 'Vinegar in another form, and one shaky study.' },
+  'Palm oil': { label: 'Palm oil', score: 35, say: 'palm oil', because: 'Half saturated fat, and refining it creates something your body turns into a probable carcinogen. Costs real points.' },
+  'Bleached flour': { label: 'Bleached flour', score: 45, say: 'bleached flour', because: 'White flour treated with chemicals the EU does not allow. Costs real points.' },
+};
 
 /** Cosmetics (Yuka's published penalties). Order: serious effect (cancer, hormones), other effect. */
 export const COSMETIC = {
