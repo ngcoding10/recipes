@@ -1,0 +1,39 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Ing from '../../components/Ing.astro';
+import { PROFILES } from '../../config/grading';
+import { INSIGHTS } from '../../lib/insights';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pct = Math.round(INSIGHTS.all.highRisk); const cap = PROFILES.norisk.cap[3];
+---
+
+<Guide slug="what-possible-carcinogen-means" sources={['iarc', ['IARC', 'Agents classified by the IARC Monographs', 'https://monographs.iarc.who.int/agents-classified-by-the-iarc/'], 'who_meat', 'who_asp', 'ntp_roc']}>
+  <p>"Listed as a possible carcinogen by the WHO" sounds like a verdict. It's closer to a note in a file. Since our scores lean on that list, you should know what it says and what it doesn't.</p>
+
+  <h2>Four boxes</h2>
+  <p>The list comes from IARC, the cancer research agency of the World Health Organization. Its experts read all the studies on something and put it in one of these groups:</p>
+  <table>
+    <thead><tr><th scope="col">Group</th><th scope="col">Means</th><th scope="col">For example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Causes cancer in people</td><td>Tobacco, alcohol, processed meat</td></tr>
+      <tr><th scope="row">2A</th><td>Probably does</td><td>Red meat, acrylamide, very hot drinks</td></tr>
+      <tr><th scope="row">2B</th><td>Possibly does: limited evidence</td><td>Aspartame, whole-leaf aloe extract</td></tr>
+      <tr><th scope="row">3</th><td>Can't say either way</td><td>Coffee, caffeine</td></tr>
+    </tbody>
+  </table>
+
+  <h2>It measures how sure, not how much</h2>
+  <p>This is what most headlines get wrong. The groups say how strong the evidence is. They don't say how big the risk is. Tobacco and bacon are both in Group 1, because scientists are sure about both. That doesn't make them equally dangerous. Smoking causes far more cancer than bacon ever will.</p>
+  <p>Take processed meat. The WHO says eating 50 g of it every day, about two slices of ham, is linked to about 18% more bowel cancer. In the US roughly 4 people in 100 get bowel cancer at some point. 18% more than 4 is a bit under 5. That's real, and worth knowing if you eat it daily. One hot dog in summer is something else.</p>
+
+  <h2>What about aspartame?</h2>
+  <p>In 2023 IARC put <Ing id="aspartame">aspartame</Ing> in Group 2B. On the same day another WHO committee, the one that sets safe amounts, looked at the same studies and kept its limit where it was. For a 70 kg adult that's about 9 to 14 cans of diet soda a day. Both can be right. One asked "could it?", and the other asked "at these amounts?".</p>
+
+  <h2>So why do we mark it red?</h2>
+  <p>Because that's the choice this site makes, and we'd rather say so than hide it. If an additive has any cancer link, we rate it high risk, and a product with one in it can't score above {cap}. An additive is usually there for color, sweetness or shelf life. If there's doubt about it, we think you should be able to see that and skip it.</p>
+  <p>It's a cautious rule, not a scientific finding. {pct}% of the labels we graded have at least one additive we rate high risk. Regulators in the US and Europe allow most of these additives because they judge them safe in the amounts used. Every card on this site shows how sure anyone is, from "early signs" to "well established". Read that line before you worry.</p>
+  <p>Real food gets more slack. Red meat is in Group 2A and only loses a few points here, because it also gives you protein and iron. The full list of exceptions is on <a href={`${base}/about/`}>How it works</a>.</p>
+
+  <h2>What actually lowers your risk</h2>
+  <p>Not smoking comes first by a long way. Then drinking less alcohol, keeping a healthy weight, moving, and eating plenty of fiber. Cutting out a dye is fine, but it isn't on the same scale. If cancer runs in your family or you're worried about a symptom, a doctor can help you and a food score can't.</p>
+</Guide>

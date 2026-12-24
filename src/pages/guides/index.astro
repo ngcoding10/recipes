@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GUIDES } from '../../config/guides';
+import { BEST_FIRST } from '../../lib/insights';
+import { gradeOf } from '../../config/grading';
+import '../../styles/guides.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const show = [...BEST_FIRST.slice(0, 3), ...BEST_FIRST.slice(-3)];
+---
+
+<Base title="Guides to food labels and additives | The Pantry" description="Short guides to reading food labels: ingredient lists, nutrition facts, sugar's other names, dyes, E-numbers, and what a cancer listing really means.">
+  <section class="page-head container container--narrow">
+    <h1 class="page-head__title">Guides</h1>
+    <p class="page-head__lede">Food labels are full of small rules nobody explains. These are short, and most of them come with figures from the 416,000 US labels we graded.</p>
+  </section>
+  <div class="container container--narrow gd" style="padding-top:8px">
+    <ul class="gd-list">{GUIDES.map((g) => <li><a href={`${base}/guides/${g.slug}/`}>{g.title}</a><p>{g.desc}</p></li>)}</ul>
+    <h2>Aisle by aisle</h2>
+    <p style="color:var(--ink-soft);max-width:60ch;margin-bottom:16px">Every aisle has its own problem. In bread it's salt, in candy it's dye, and pasta sauce is mostly fine. The number is the average score of the labels we graded.</p>
+    <ul class="ai ai--two">{show.map((a) => <li><a href={`${base}/aisles/${a.id}/`}><span data-g={gradeOf(a.s.average).id}>{a.s.average}</span><span><b>{a.name}</b><small>{a.s.n.toLocaleString('en-US')} labels</small></span></a></li>)}</ul>
+    <p style="margin-top:16px"><a href={`${base}/aisles/`}>All {BEST_FIRST.length} aisles, best to worst</a></p>
+  </div>
+</Base>

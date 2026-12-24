@@ -1,0 +1,8 @@
+---
+/** How a group of products spreads over the four grades, as a bar with the figures under it. */
+interface Props { grades: number[] }
+const { grades } = Astro.props;
+const NAMES = [['Excellent', 'excellent'], ['Good', 'good'], ['Poor', 'poor'], ['Bad', 'bad']];
+---
+<div class="gr" aria-hidden="true">{grades.map((g) => <i style={`width:${g}%`} />)}</div>
+<ul class="gr-key">{NAMES.map(([n, id], i) => <li><i style={`background:var(--grade-${id})`} aria-hidden="true" />{n} <b>{Math.round(grades[i])}%</b></li>)}</ul>

@@ -2,20 +2,34 @@
 import Base from '../layouts/Base.astro';
 import Products from '../components/Products.tsx';
 import stats from '../data/product-stats.json';
+import { BEST_FIRST } from '../lib/insights';
+import { gradeOf } from '../config/grading';
 import '../styles/tools.css';
 import '../styles/data.css';
 import '../styles/analyzer.css';
+import '../styles/guides.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Base title="Products — The Pantry" description={`Look up ${stats.products.toLocaleString('en-US')} US packaged foods by brand, name or barcode and see why each one scored what it did.`}>
+<Base title="Food products and brands, scored | The Pantry" description={`Look up ${stats.products.toLocaleString('en-US')} US packaged foods by brand, name or barcode and see why each one scored what it did.`}>
   <section class="page-head container container--narrow">
     <h1 class="page-head__title">Look up a product</h1>
     <p class="page-head__lede">{stats.products.toLocaleString('en-US')} US foods and drinks from {stats.brands.toLocaleString('en-US')} brands, all graded the same way as the <a href={`${base}/`}>label checker</a>.</p>
   </section>
   <div class="container container--narrow">
     <Products client:load base={base} />
-    <p class="az-note">Most labels come from USDA FoodData Central and date from 2017 to 2025, so a recipe may have changed since. {Math.round((100 * stats.withNutrition) / stats.products)}% have real nutrition facts; for the rest, sugar, calories and salt are guessed from the ingredients. General information, not medical advice.</p>
+    <div class="gd" style="padding-bottom:0">
+      <div class="gd__body">
+        <h2>How to use it</h2>
+        <p>Type a brand and pick it from the list to see everything we have from it, best score first. Or type the food itself, like “granola”, or the number under the barcode. Tap a product to see which ingredients cost it points.</p>
+        <p>Can't find yours? New products and small local brands are often missing. Copy the list from the pack into the <a href={`${base}/`}>label checker</a>, or take a photo of it. You'll get the same score.</p>
+        <p>Two packs with the same name can score differently. Brands change recipes, sell several sizes and make versions for different stores, and each one has its own label. If the list on your pack is different from ours, trust the pack.</p>
+        <h2>Or start with an aisle</h2>
+        <p>What's usually in it, what to look for, and the average score of its labels.</p>
+      </div>
+      <ul class="ai ai--two">{[...BEST_FIRST].sort((a, b) => a.name.localeCompare(b.name)).map((a) => <li><a href={`${base}/aisles/${a.id}/`}><span data-g={gradeOf(a.s.average).id}>{a.s.average}</span><span><b>{a.name}</b><small>{a.s.n.toLocaleString('en-US')} labels</small></span></a></li>)}</ul>
+    </div>
+    <p class="az-note" style="margin-top:32px">Most labels come from USDA FoodData Central and date from 2017 to 2025, so a recipe may have changed since. {Math.round((100 * stats.withNutrition) / stats.products)}% have real nutrition facts; for the rest, sugar, calories and salt are guessed from the ingredients. General information, not medical advice.</p>
   </div>
 </Base>

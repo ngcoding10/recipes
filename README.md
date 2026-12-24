@@ -16,6 +16,8 @@ are never uploaded.
 | **Check a label** (`/`) | Paste, photograph or type a label. Score, what's in it, sugar, calories, fat, salt, and a plain-words card for every risky ingredient. Recognizes cosmetics by itself. |
 | **Ingredients** (`/ingredients/`) | Search 52,321 food ingredient names, plus 552 pages with what the FDA, the EU and the WHO say. |
 | **Products** (`/products/`) | 416,454 US foods by brand, name or barcode, graded the same way ([where the data comes from](data-pipeline/README.md)). |
+| **Guides** (`/guides/`) | Nine short guides to reading labels. List and descriptions: `src/config/guides.ts`; one file each in `src/pages/guides/`. |
+| **Aisle by aisle** (`/aisles/`) | Twenty supermarket aisles, ranked and explained. Categories: `src/config/aisles.mjs`; words: `src/data/aisle-text.ts`; figures: `src/data/insights.json`. |
 | **How it works** (`/about/`) | The method and its limits, for visitors. |
 | **Settings and data** (`/account/`) | Light or dark, and data saved by the old recipe tools. |
 
@@ -36,6 +38,7 @@ npm run build:data
 npm run build:db
 npm test
 npm run build:products
+npm run build:insights
 ```
 
 ## Where things are
@@ -58,6 +61,8 @@ npm run build:products
 | `npm test` | Grader, old label scanner and search tests |
 | `npm run build:db` | Rebuild the ingredient database (about 7 seconds) |
 | `npm run build:products` | Grade all products again (about a minute) |
+| `npm run build:insights` | Count the figures on the guide, aisle and ingredient pages again (about a minute). Run it after `build:products` |
+| `npm run check:pages` | After a build: dead links, titles, descriptions, thin pages and the sitemap |
 | `npm run check:sources` | Open every source link and check it still works |
 
 ## Publish

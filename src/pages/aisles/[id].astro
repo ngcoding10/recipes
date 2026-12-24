@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import GradeBar from '../../components/GradeBar.astro';
+import { AISLE_TEXT } from '../../data/aisle-text';
+import { AISLE_LIST, BEST_FIRST, INSIGHTS, pageOf, type Aisle } from '../../lib/insights';
+import { TIER_LABEL, gradeOf } from '../../config/grading';
+import '../../styles/analyzer.css';
+import '../../styles/guides.css';
+
+export function getStaticPaths() { return AISLE_LIST.map((a) => ({ params: { id: a.id }, props: { a } })); }
+const { a } = Astro.props as { a: Aisle };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { s } = a; const t = AISLE_TEXT[a.id]; if (!t) throw new Error(`No text for the aisle ${a.id} in src/data/aisle-text.ts`);
+const n = (x: number) => x.toLocaleString('en-US'); const r = Math.round; const all = INSIGHTS.all;
+const lower = a.name[0].toLowerCase() + a.name.slice(1); const drink = ['soda', 'juice', 'plant-milk'].includes(a.id); const per = drink ? '100 ml' : '100 g';
+const rank = BEST_FIRST.findIndex((x) => x.id === a.id) + 1;
+// The nutrition rows: the middle product, and what the FDA counts as a full day (21 CFR 101.9).
+const DAY: Record<string, [string, number, string]> = { sugar: ['Sugar, all kinds', 0, 'g'], satFat: ['Saturated fat', 20, 'g'], sodium: ['Sodium', 2300, 'mg'], fiber: ['Fiber', 28, 'g'], protein: ['Protein', 50, 'g'] };
+const rows = (Object.keys(DAY) as Array<keyof typeof s.per100>).map((k) => ({ name: DAY[k][0], v: s.per100[k], unit: DAY[k][2], dv: DAY[k][1] ? r((100 * s.per100[k]) / DAY[k][1]) : null }));
+const organicLine = s.organic >= 2 && s.organicAverage !== null && s.otherAverage !== null ? `${r(s.organic)}% of these labels are organic. They average ${s.organicAverage}, against ${s.otherAverage} for the rest. A few of those points are the organic bonus itself, but most of the gap is shorter lists, because organic rules leave out most synthetic additives.` : '';
+const near = [BEST_FIRST[rank - 2], BEST_FIRST[rank], ...BEST_FIRST].filter((x, i, l) => x && x.id !== a.id && l.indexOf(x) === i).slice(0, 4);
+---
+
+<Base title={`${a.name}: what's in it and how to pick | The Pantry`} description={t.lede} crumbs={[['Aisles', '/aisles/'], [a.name, `/aisles/${a.id}/`]]}>
+  <article class="container container--narrow gd">
+    <a class="btn-link" href={`${base}/aisles/`}>All aisles</a>
+    <header class="gd__head"><h1>{a.name}</h1><p>{t.lede}</p></header>
+    <GradeBar grades={s.grades} />
+    <div class="gd__body">
+      <p style="margin-top:16px">We graded {n(s.n)} labels. The average is <b>{s.average} out of 100</b>, number {rank} of the {BEST_FIRST.length} aisles we looked at. {r(s.highRisk)}% have at least one additive we rate high risk, and {r(s.noAdditives)}% have no additive worth flagging.</p>
+
+      <h2>What to know</h2>
+      {t.about(s).map((p) => <p>{p}</p>)}
+
+      <h2>How to pick one</h2>
+      <ul>{t.pick(s).map((p) => <li>{p}</li>)}</ul>
+
+      <h2>The additives you'll meet</h2>
+      <table>
+        <thead><tr><th scope="col">Additive</th><th scope="col">Our rating</th><th scope="col" class="num">On labels</th></tr></thead>
+        <tbody>{s.additives.filter((x) => !/not named|type not stated/.test(x.name)).slice(0, 8).map((x) => { const id = pageOf(x.name); return <tr data-tone={x.tier}><th scope="row">{id ? <a href={`${base}/ingredients/${id}/`}>{x.name}</a> : x.name}</th><td>{TIER_LABEL[x.tier]}</td><td class="num">{x.share < 1 ? 'under 1' : r(x.share)}%</td></tr>; })}</tbody>
+      </table>
+      <p>A rating is about the ingredient, not the amount in the food. Tap a name to see what it is and how sure the evidence is.</p>
+
+      <h2>The middle product, in {per}</h2>
+      <table>
+        <thead><tr><th scope="col">Per {per}</th><th scope="col" class="num">Amount</th><th scope="col" class="num">Of a day</th></tr></thead>
+        <tbody>{rows.map((x) => <tr><th scope="row">{x.name}</th><td class="num">{x.unit === 'mg' ? r(x.v) : x.v} {x.unit}</td><td class="num">{x.dv === null ? '–' : `${x.dv}%`}</td></tr>)}</tbody>
+      </table>
+      <p>Half of the labels are above these numbers and half are below. It has about {r(s.per100.kcal)} calories. "Of a day" uses the daily values on US labels.{a.id === 'energy-drinks' ? ' This aisle mixes powders and ready-made drinks, so treat its numbers with care.' : ''}</p>
+      {organicLine && <><h2>Is organic better here?</h2><p>{organicLine}</p></>}
+    </div>
+    <p style="margin-top:24px"><a class="btn btn--primary" href={`${base}/`}>Check a label</a></p>
+    <aside class="ad-slot" data-ad-slot="guide" aria-label="Advertisement"></aside>
+    <section class="gd-next" aria-labelledby="more-title">
+      <h2 id="more-title">Other aisles</h2>
+      <ul class="ai ai--two">{near.map((x) => <li><a href={`${base}/aisles/${x.id}/`}><span data-g={gradeOf(x.s.average).id}>{x.s.average}</span><span><b>{x.name}</b><small>{Math.round(x.s.highRisk)}% have a high-risk additive</small></span></a></li>)}</ul>
+    </section>
+    <p class="gd__date">From {n(s.n)} US labels dated 2017 to 2025, graded in December 2026; {n(all.n)} in all. General information, not medical advice. <a href={`${base}/about/`}>How the score works</a>.</p>
+  </article>
+</Base>

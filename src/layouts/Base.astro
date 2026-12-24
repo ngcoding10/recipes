@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/recursive/casl.css';
+import fontUrl from '@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2?url';
 import '../styles/global.css';
 import HeaderAccount from '../components/HeaderAccount.tsx';
 import { ANALYTICS } from '../config/analytics';
@@ -13,8 +14,10 @@ interface Props {
   /** Share image (absolute or site-relative path); defaults to the site card. */
   image?: string;
   noindex?: boolean;
+  /** Path to this page below the home page, for search results: [name, '/path/'] per step. */
+  crumbs?: Array<[string, string]>;
 }
-const { title, description = 'Paste or photograph a food label and get a score from 1 to 100, with every risky additive explained in plain words.', image, noindex = false } = Astro.props;
+const { title, description = 'Paste or photograph a food label and get a score from 1 to 100, with every risky additive explained in plain words.', image, noindex = false, crumbs = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const site = Astro.site!.origin; // from SITE_URL in site.config.mjs
@@ -22,15 +25,16 @@ const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), site).href;
 const shareImage = image ? (image.startsWith('http') ? image : new URL(image, site).href) : `${site}${base}/og.jpg`;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const rel = path.startsWith(base) ? path.slice(base.length) : path;
-const current = (href: string) => (rel === href || (href === '' && rel === '') || (href === '/ingredients' && rel.startsWith('/ingredients/')) ? 'page' : undefined);
+const current = (href: string) => (rel === href || (href === '' && rel === '') || (href === '/ingredients' && rel.startsWith('/ingredients/')) || (href === '/guides' && /^\/(guides|aisles)(\/|$)/.test(rel)) ? 'page' : undefined);
 
 // The header on desktop, the tab bar on phones.
 const NAV = [
   { href: '', label: 'Check a label', short: 'Check', icon: 'scan' },
   { href: '/ingredients', label: 'Ingredients', short: 'Ingredients', icon: 'flask' },
   { href: '/products', label: 'Products', short: 'Products', icon: 'barcode' },
+  { href: '/guides', label: 'Guides', short: 'Guides', icon: 'book' },
   { href: '/about', label: 'How it works', short: 'How', icon: 'how' },
-  ...(RECIPES ? [{ href: '/cook', label: 'Recipes', short: 'Recipes', icon: 'book' }] : []),
+  ...(RECIPES ? [{ href: '/cook', label: 'Recipes', short: 'Recipes', icon: 'basket' }] : []),
 ];
 // Footer links to the info pages only when those pages exist in this build (no broken links).
 const pageFiles = Object.keys(import.meta.glob('../pages/*.astro'));
@@ -101,6 +105,7 @@ const INFO = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
@@ -157,6 +162,7 @@ const INFO = [
         })();
       </script>
     )}
+    {crumbs.length > 0 && !noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['The Pantry', '/'], ...crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site}${base}${p}` })) }).replace(/</g, '\\u003c')} />}
     <slot name="head" />
   </head>
   <body>
@@ -177,7 +183,7 @@ const INFO = [
 
     <header class="app-header">
       <div class="container app-header__inner">
-        <a class="brand" href={`${base}/`} aria-label="The Pantry — home">
+        <a class="brand" href={`${base}/`} aria-label="The Pantry, home">
           <span class="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 3v7a3 3 0 0 0 6 0V3" /><path d="M9 10v11" />
@@ -215,6 +221,8 @@ const INFO = [
           <a href={`${base}/`}>Check a label</a>
           <a href={`${base}/ingredients/`}>Ingredients</a>
           <a href={`${base}/products/`}>Products</a>
+          <a href={`${base}/guides/`}>Guides</a>
+          <a href={`${base}/aisles/`}>Aisle by aisle</a>
           {RECIPES && <a href={`${base}/cook/`}>Recipes</a>}
         </nav>
         <nav class="app-footer__col" aria-label="About the site">

@@ -34,7 +34,7 @@ deploy to Pages, and mirror to ASCoding (skipped while `ASCODING_DEPLOY_KEY` is 
 - `public/data/brands.json`, `flags.json`, `p/*.json` (416k products, about 165 MB) and `upc/*.json`.
 - `src/data/ingredient-db.json` and `product-stats.json`.
 
-Rebuild them with `npm run build:data`, `npm run build:synonyms` and `npm run build:products`.
+Rebuild them with `npm run build:data`, `npm run build:synonyms`, `npm run build:products` and `npm run build:insights`.
 
 **Half done / not deployed**
 - Firebase project `the-pantry-8e315` (Spark plan):

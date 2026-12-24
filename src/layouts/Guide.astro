@@ -1,0 +1,36 @@
+---
+/** One guide: heading, text, sources, three more guides. The text goes in the slot; `sources` are ids from src/lib/sources.ts or [org, title, url]. */
+import Base from './Base.astro';
+import { GUIDES, guide } from '../config/guides';
+import { REGISTRY } from '../lib/sources';
+import '../styles/analyzer.css';
+import '../styles/guides.css';
+
+interface Props { slug: string; sources?: Array<string | [string, string, string]> }
+const { slug, sources = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const g = guide(slug);
+const refs = sources.map((s) => { const x = typeof s === 'string' ? REGISTRY[s] : s; if (!x) throw new Error(`${slug}: no source called ${s}`); return x; });
+const at = GUIDES.findIndex((x) => x.slug === slug); const next = [1, 2, 3].map((k) => GUIDES[(at + k) % GUIDES.length]);
+const date = new Date(`${g.date}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const url = new URL(`${base}/guides/${slug}/`, Astro.site).href;
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: 'The Pantry', url: new URL(`${base}/`, Astro.site).href } };
+---
+
+<Base title={`${g.title} | The Pantry`} description={g.desc} crumbs={[['Guides', '/guides/'], [g.title, `/guides/${slug}/`]]}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  <article class="container container--narrow gd">
+    <a class="btn-link" href={`${base}/guides/`}>All guides</a>
+    <header class="gd__head"><h1>{g.title}</h1></header>
+    <div class="gd__body">
+      <slot />
+      {refs.length > 0 && <><h2>Sources</h2><ul class="gd__src">{refs.map(([org, title, href]) => <li><a href={href} rel="noopener">{org}: {title}</a></li>)}</ul></>}
+    </div>
+    <p class="gd__date">{date}. General information, not medical advice. Spotted a mistake? <a href={`${base}/contact/`}>Tell us</a>.</p>
+    <aside class="ad-slot" data-ad-slot="guide" aria-label="Advertisement"></aside>
+    <section class="gd-next" aria-labelledby="next-title">
+      <h2 id="next-title">Read next</h2>
+      <ul class="gd-list">{next.map((x) => <li><a href={`${base}/guides/${x.slug}/`}>{x.title}</a><p>{x.desc}</p></li>)}</ul>
+    </section>
+  </article>
+</Base>

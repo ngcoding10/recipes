@@ -15,7 +15,8 @@ Builds the data behind the Products and Ingredients pages. The site does not run
 ## Grading everything again
 
 `npm run build:products` (`rescore.mjs`, about a minute) grades every stored label with the site's own grader and rewrites
-`s/`, `brands.json` and `product-stats.json`. Run it after changing a rating, a rule or `src/config/grading.ts`.
+`s/`, `brands.json` and `product-stats.json`. Run it after changing a rating, a rule or `src/config/grading.ts`,
+and then `npm run build:insights` so the figures on the guide and aisle pages follow.
 `nutrition.py` made `n/` from USDA FoodData Central.
 
 ## How the labels were collected (November 2026)

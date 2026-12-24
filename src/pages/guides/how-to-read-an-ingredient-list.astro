@@ -1,0 +1,36 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Ing from '../../components/Ing.astro';
+import { SAMPLES } from '../../data/samples';
+import { INSIGHTS } from '../../lib/insights';
+const y = SAMPLES.find((s) => s.id === 'yogurt')!; const cup = Math.round((y.row[2] * y.row[6]) / 100);
+---
+
+<Guide slug="how-to-read-an-ingredient-list" sources={[['FDA', '21 CFR 101.4: how ingredients are listed', 'https://www.ecfr.gov/current/title-21/section-101.4'], 'cfr_flav', 'fda_allergy']}>
+  <p>An ingredient list looks like a wall of chemistry, but it follows rules. Once you know five of them, you can judge most foods in the time it takes to put them in the cart.</p>
+
+  <h2>1. The order is the recipe</h2>
+  <p>Ingredients are listed by weight, heaviest first. So the first three usually make up most of the food. If sugar is number two in a cereal, the box is largely grain and sugar, whatever the picture on the front shows.</p>
+  <p>Water counts too. "Water, tomato paste" is tomato sauce made from concentrate. It isn't a trick, just how it works.</p>
+
+  <h2>2. Salt is a useful marker</h2>
+  <p>In most foods salt is around 1 or 2% of the weight. So whatever comes after salt is there in small amounts. If a bread puts "honey" on the front and honey comes after salt on the back, you're paying for the word.</p>
+
+  <h2>3. The 2% line</h2>
+  <p>Many lists end with "contains 2% or less of". Everything after that phrase can be in any order. This is where the preservatives, colors and vitamins sit. A small amount can still matter for a preservative or a dye, since those are only ever used in small amounts.</p>
+
+  <h2>4. Brackets are a recipe inside the recipe</h2>
+  <p>When an ingredient is made of other ingredients, they go in brackets after it: "chocolate chips (sugar, cocoa butter, milk)". That's why a pizza or a frozen dinner can have 45 ingredients. It also means sugar can show up three times in one list, each time in a different bracket.</p>
+
+  <h2>5. Some names cover many things</h2>
+  <p>"Natural flavor", "artificial flavor" and "spices" are allowed as they are. The company doesn't have to say what's in them. The allergens are the exception. Milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame must always be named, either in the list or in a "Contains" line under it.</p>
+
+  <h2>Try it on a real one</h2>
+  <p>This is a vanilla yogurt sold in the US, with the brand left off:</p>
+  <p class="gd__label">{y.text}</p>
+  <p>Milk first, then sugar. The panel says {y.row[2]} g of sugar in 100 g, so a {y.row[6]} g cup has about {cup} g, and milk's own sugar explains less than a third of it. Starch and pectin thicken it. The calcium phosphate and the two vitamins are nutrients. Turmeric and annatto are the yellow you'd expect from vanilla, except there's no vanilla in the list, only "natural flavor".</p>
+  <p>Two things cost it the most points here: <Ing id="carrageenan">carrageenan</Ing>, a seaweed thickener, and <Ing id="potassium-sorbate">potassium sorbate</Ing>, which stops mold. A plain yogurt with fruit would have none of it.</p>
+
+  <h2>Is a long list a bad list?</h2>
+  <p>Not by itself. The middle US label has {INSIGHTS.all.ingredients} ingredients. A bean soup can have 25 and all of them are vegetables and spices. A bag of candy can have six and all of them are sugar and dye. Read what they are, not how many.</p>
+</Guide>

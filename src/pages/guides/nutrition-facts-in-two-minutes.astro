@@ -1,0 +1,43 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { INSIGHTS } from '../../lib/insights';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const a = INSIGHTS.aisles;
+---
+
+<Guide slug="nutrition-facts-in-two-minutes" sources={[['FDA', 'How to understand and use the Nutrition Facts label', 'https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label'], ['FDA', 'Daily values on food labels', 'https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels'], ['FDA', 'Added sugars on the Nutrition Facts label', 'https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label'], 'who_tfa']}>
+  <p>The ingredient list tells you what's in a food. The nutrition panel tells you how much. You don't need most of it. Here is the short version.</p>
+
+  <h2>Start with the serving</h2>
+  <p>Every number on the panel is for one serving, and the serving is at the top. A small bag of chips can be two servings. If you eat the whole bag, double everything. Many packs now have a second column for the whole pack, which saves you the math.</p>
+
+  <h2>Then use 5 and 20</h2>
+  <p>The % on the right is how much of a day's worth one serving gives you. The FDA's rule of thumb is simple: 5% or less is low, 20% or more is high. You want the low end for salt, added sugar and saturated fat, and the high end for fiber, calcium and iron.</p>
+  <table>
+    <thead><tr><th scope="col">Look at</th><th scope="col">A full day is</th><th scope="col">You want it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sodium (salt)</th><td>under 2,300 mg</td><td>low</td></tr>
+      <tr><th scope="row">Added sugars</th><td>under 50 g</td><td>low</td></tr>
+      <tr><th scope="row">Saturated fat</th><td>under 20 g</td><td>low</td></tr>
+      <tr><th scope="row">Fiber</th><td>at least 28 g</td><td>high</td></tr>
+    </tbody>
+  </table>
+  <p>Those are for someone who eats 2,000 calories a day. Children need less of everything.</p>
+
+  <h2>Total sugars or added sugars?</h2>
+  <p>Look at added. Total includes the sugar that's naturally in milk and fruit. The line under it, "Includes 12g Added Sugars", is what the factory put in. Four grams is about one teaspoon.</p>
+
+  <h2>To compare two products, use 100 g</h2>
+  <p>One cereal calls 30 g a serving, the next one 60 g, so you can't compare the panels directly. Divide the sugar by the serving weight and multiply by 100. For 12 g in a 40 g serving that's 30 g in 100 g: almost a third sugar.</p>
+  <p>To give you a feel for it, this is the middle product in a few aisles:</p>
+  <table>
+    <thead><tr><th scope="col">In 100 g or ml</th><th scope="col" class="num">Sugar</th><th scope="col" class="num">Sodium</th></tr></thead>
+    <tbody>{[['cereal', 'Cereal'], ['bread', 'Bread'], ['yogurt', 'Yogurt'], ['soda', 'Soda'], ['pasta-sauce', 'Pasta sauce'], ['chips', 'Chips'], ['deli-meat', 'Deli meat'], ['cookies', 'Cookies']].map(([id, name]) => <tr><th scope="row"><a href={`${base}/aisles/${id}/`}>{name}</a></th><td class="num">{a[id].per100.sugar} g</td><td class="num">{Math.round(a[id].per100.sodium)} mg</td></tr>)}</tbody>
+  </table>
+
+  <h2>Zero isn't always zero</h2>
+  <p>US labels can round down. Less than 0.5 g of trans fat in a serving may be printed as 0 g. If the ingredient list says "partially hydrogenated", there's some in there. It has mostly disappeared since the FDA acted against it, but older products can still have it.</p>
+
+  <h2>What to skip</h2>
+  <p>You can skip most of the vitamins unless a doctor told you to watch one. Vitamins are cheap to add, so a long vitamin list says little about how good the food is.</p>
+</Guide>

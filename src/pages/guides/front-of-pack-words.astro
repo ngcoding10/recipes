@@ -1,0 +1,47 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Ing from '../../components/Ing.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Guide slug="front-of-pack-words" sources={[['FDA', '21 CFR 101, subpart D: nutrient content claims', 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-D'], ['FDA', 'Use of the term natural on food labeling', 'https://www.fda.gov/food/food-labeling-nutrition/use-term-natural-food-labeling'], ['USDA', 'Labeling organic products', 'https://www.ams.usda.gov/rules-regulations/organic/labeling'], 'who_salt']}>
+  <p>The front of a package is an ad. The back is a form the company has to fill in truthfully. Some of the words on the front do have a legal meaning, though, and it helps to know which.</p>
+
+  <h2>Words with a rule behind them</h2>
+  <table>
+    <thead><tr><th scope="col">It says</th><th scope="col">In the US it means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">100% organic</th><td>Everything in it is organic, apart from salt and water.</td></tr>
+      <tr><th scope="row">Organic</th><td>At least 95% is. The rest has to come from an approved list.</td></tr>
+      <tr><th scope="row">Made with organic …</th><td>At least 70% is.</td></tr>
+      <tr><th scope="row">Low sodium</th><td>140 mg or less in a serving.</td></tr>
+      <tr><th scope="row">Reduced, less, fewer</th><td>At least 25% less than the normal version. The normal version may be very salty.</td></tr>
+      <tr><th scope="row">Light</th><td>Usually a third fewer calories or half the fat. It can also just describe the color, if the label says so.</td></tr>
+      <tr><th scope="row">Sugar free</th><td>Under 0.5 g of sugar in a serving. It can still have sweeteners and plenty of calories.</td></tr>
+      <tr><th scope="row">No added sugar</th><td>None was added. Juice and dried fruit have a lot of their own.</td></tr>
+      <tr><th scope="row">Good source of …</th><td>10 to 19% of a day's worth in a serving.</td></tr>
+      <tr><th scope="row">High in, rich in …</th><td>20% or more.</td></tr>
+      <tr><th scope="row">Gluten-free</th><td>Under 20 parts per million. This one matters if you have celiac disease.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Words that mean less than you think</h2>
+  <h3>Natural</h3>
+  <p>The FDA has never written a full definition. Its policy is that nothing artificial, colors included, was added that you wouldn't expect in that food. It says nothing about pesticides, processing or whether the food is good for you.</p>
+  <h3>Multigrain, made with whole grain</h3>
+  <p>Multigrain means more than one kind of grain. All of them can be refined. "Made with whole grain" has no minimum, so a spoonful is enough. Check that the first ingredient has the word "whole" in it.</p>
+  <h3>Uncured</h3>
+  <p>On bacon and ham it usually means the nitrite came from <Ing id="celery-powder-juice-extract">celery powder</Ing> instead of a packet of <Ing id="sodium-nitrite">sodium nitrite</Ing>. The small print next to it says "except those naturally occurring in celery". The meat is cured all the same. More in <a href={`${base}/aisles/deli-meat/`}>deli meat</a>.</p>
+  <h3>Supports immunity, boosts energy</h3>
+  <p>Companies can say a nutrient supports a normal function of the body without asking the FDA first. "Energy" often just means calories or caffeine.</p>
+  <h3>No high fructose corn syrup</h3>
+  <p>True, and it may have just as much sugar from cane. See <a href={`${base}/guides/names-for-sugar/`}>the many names for sugar</a>.</p>
+  <h3>Farm fresh, artisan, homestyle, simple</h3>
+  <p>Decoration. Nobody checks them.</p>
+
+  <h2>The word "healthy"</h2>
+  <p>This one is regulated, and the rule is changing. In December 2024 the FDA finished a new definition: a "healthy" food needs a real amount of fruit, vegetables, grains, dairy or protein, with limits on added sugar, salt and saturated fat. It gives companies until February 2028 to follow it, so for now you can see both the old and the new kind.</p>
+
+  <h2>A ten-second habit</h2>
+  <p>Read the front to find out what the company wants you to think. Then turn it over and read the first three ingredients and the added sugars line. If the two sides tell the same story, it's probably an honest product.</p>
+</Guide>

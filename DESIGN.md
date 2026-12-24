@@ -50,7 +50,7 @@ numeral at 120. Phones step down to 34 and 44 for the two largest headings. Line
 - **Highlight:** ingredient in wash and ink of its tier. It is a button and opens its reason and source.
 - **Score:** the numeral, the word (Excellent, Good, Poor, Bad), then the three parts as bars with figures.
 - **Row:** name, reason, number at the right. Used by results, search and the database.
-- **Navigation:** header on desktop, four-item tab bar on phones.
+- **Navigation:** header on desktop, five-item tab bar on phones. No sixth: "Ingredients" only just fits on a 320 px screen.
 
 ## Icons, images, motion
 

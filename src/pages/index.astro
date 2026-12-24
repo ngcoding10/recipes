@@ -5,16 +5,21 @@ import Lookup from '../components/analyzer/Lookup.tsx';
 import { sampleView } from '../lib/analyzer/server';
 import db from '../data/db-stats.json';
 import products from '../data/product-stats.json';
+import { GUIDES } from '../config/guides';
+import { BEST_FIRST } from '../lib/insights';
+import { gradeOf } from '../config/grading';
 import '../styles/analyzer.css';
 import '../styles/home.css';
+import '../styles/guides.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const n = (x: number) => x.toLocaleString('en-US');
 const graded = products.products - products.unreadable;
+const aisles = ['pasta-sauce', 'yogurt', 'cereal', 'bread', 'deli-meat', 'candy'].map((id) => BEST_FIRST.find((a) => a.id === id)!);
 const bad = Math.round((100 * products.gradeCounts.bad) / graded);
 ---
 
-<Base title="The Pantry: paste the ingredients, get a score" description={`Paste or photograph a food label and get a score from 1 to 100, with every risky additive explained in plain words. ${n(db.food)} food ingredients rated.`}>
+<Base title="Food label checker: paste the ingredients, get a score | The Pantry" description={`Paste or photograph a food label and get a score from 1 to 100, with every risky additive explained in plain words. ${n(db.food)} food ingredients rated.`}>
   <section class="container hero" id="check" aria-labelledby="hero-title">
     <div class="hero__head">
       <h1 class="hero__title" id="hero-title">Paste the ingredients. Get a <span class="hl">score</span>.</h1>
@@ -49,7 +54,25 @@ const bad = Math.round((100 * products.gradeCounts.bad) / graded);
     <Lookup client:visible base={base} picks={['Red 40', 'Sucralose', 'Carrageenan', 'Taurine', 'Citric acid', 'E471']} />
   </section>
 
+  <section class="container look" aria-labelledby="aisle-title">
+    <div class="look__head">
+      <h2 id="aisle-title">Which aisles do best?</h2>
+      <p>Pasta sauce does well. Candy doesn't. The number is the average score of the labels in that aisle, and each page says what to look for.</p>
+      <a href={`${base}/aisles/`}>All {BEST_FIRST.length} aisles</a>
+    </div>
+    <ul class="ai ai--two">{aisles.map((a) => <li><a href={`${base}/aisles/${a.id}/`}><span data-g={gradeOf(a.s.average).id}>{a.s.average}</span><span><b>{a.name}</b><small>{Math.round(a.s.highRisk)}% have a high-risk additive</small></span></a></li>)}</ul>
+  </section>
+
   <aside class="ad-slot container" data-ad-slot="home" aria-label="Advertisement"></aside>
+
+  <section class="container look" aria-labelledby="guides-title">
+    <div class="look__head">
+      <h2 id="guides-title">Learn to read a label</h2>
+      <p>Short guides, so you don't need us every time.</p>
+      <a href={`${base}/guides/`}>All {GUIDES.length} guides</a>
+    </div>
+    <ul class="gd-list">{GUIDES.slice(0, 4).map((g) => <li><a href={`${base}/guides/${g.slug}/`}>{g.title}</a><p>{g.desc}</p></li>)}</ul>
+  </section>
 
   <section class="container limits" aria-labelledby="limits-title">
     <h2 id="limits-title">What a score can't tell you</h2>
@@ -65,7 +88,7 @@ const bad = Math.round((100 * products.gradeCounts.bad) / graded);
     <div>
       <details><summary>Is this Yuka?</summary><p>No, and it isn't connected to Yuka. The points follow the method Yuka publishes, and we were stricter about cancer. There's a Yuka-style switch under every result if you want to compare. It will be close to the app, not identical.</p></details>
       <details><summary>Where do the ratings come from?</summary><p>Mostly from the bodies that review food safety: the WHO's cancer agency (IARC), the European Food Safety Authority, the FDA and the US National Toxicology Program, plus published studies. Open any ingredient and tap “Where this comes from” to see its sources. <a href={`${base}/about/`}>How the scoring works</a>.</p></details>
-      <details><summary>Why is something as normal as vanilla extract red?</summary><p>Because the rule has no exceptions. Vanilla extract is made with alcohol, and alcohol is a known carcinogen. The amount in a cookie is tiny, and the card says so. A few everyday foods get caught like this, such as red meat, palm oil and smoked paprika.</p></details>
+      <details><summary>Why is bacon red when a steak isn't?</summary><p>Bacon is cured, and the WHO's cancer agency lists processed meat as a known cause of cancer. Red meat is only listed as a probable one, and it also gives you protein and iron. So a steak loses a few points and bacon is Bad. The other foods that get some slack, like vanilla extract and smoked paprika, are on <a href={`${base}/about/`}>How it works</a>.</p></details>
       <details><summary>What if I only have the ingredients?</summary><p>You still get a score. The sugar, calories and salt are guessed from the ingredients and their order, and marked as guesses. Add the nutrition facts and the guesses turn into real numbers.</p></details>
       <details><summary>Do you keep my photos?</summary><p>No. Your browser reads the text off the photo. It isn't uploaded.</p></details>
       <details><summary>Does it do cosmetics?</summary><p>Yes, with a separate list of {n(db.cosmetics)} cosmetic ingredients. Paste the list and it works out which kind it is.</p></details>

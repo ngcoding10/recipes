@@ -1,0 +1,47 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Ing from '../../components/Ing.astro';
+import { INSIGHTS, BEST_FIRST } from '../../lib/insights';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = INSIGHTS.all; const r = Math.round; const top = [...BEST_FIRST].sort((a, b) => b.s.dyes - a.s.dyes).slice(0, 8);
+const DYES: Array<[string, string, string, string]> = [
+  ['red-40-allura-red', 'Red 40', 'Allura red', 'E129'], ['yellow-5-tartrazine', 'Yellow 5', 'Tartrazine', 'E102'], ['yellow-6-sunset-yellow', 'Yellow 6', 'Sunset yellow', 'E110'],
+  ['blue-1-brilliant-blue', 'Blue 1', 'Brilliant blue', 'E133'], ['blue-2-indigotine', 'Blue 2', 'Indigotine', 'E132'], ['red-3-erythrosine', 'Red 3', 'Erythrosine', 'E127'],
+];
+---
+
+<Guide slug="food-dyes-on-labels" sources={['fda_red3', 'fda_cas', 'cfr_flav', 'eu_1333', 'eu_azo', 'eu_tio2']}>
+  <p>Synthetic food dyes do one job: they make food look the way you expect it to taste. They add no flavor and keep nothing fresh. {r(all.dyes)}% of the US labels we graded have at least one, and in candy it's {r(INSIGHTS.aisles.candy.dyes)}%.</p>
+
+  <h2>The names to know</h2>
+  <table>
+    <thead><tr><th scope="col">US label</th><th scope="col">Other name</th><th scope="col">In Europe</th></tr></thead>
+    <tbody>{DYES.map(([id, us, other, e]) => <tr><th scope="row"><Ing id={id}>{us}</Ing></th><td>{other}</td><td>{e}</td></tr>)}</tbody>
+  </table>
+  <p>US labels have to name these dyes one by one, so they're easy to spot. You'll find them near the end of the list, sometimes with "Lake" after the name. A lake is the same dye in a form that doesn't dissolve in water, used for coatings and sprinkles.</p>
+
+  <h2>Which aisles use them</h2>
+  <table>
+    <thead><tr><th scope="col">Aisle</th><th scope="col" class="num">Labels with a synthetic dye</th></tr></thead>
+    <tbody>{top.map((a) => <tr><th scope="row"><a href={`${base}/aisles/${a.id}/`}>{a.name}</a></th><td class="num">{r(a.s.dyes)}%</td></tr>)}</tbody>
+  </table>
+  <p>There are surprises outside this table too: pickles, salad dressing and white frosting can all have dye in them. A pickle is often yellow because of Yellow 5.</p>
+
+  <h2>What's the problem with them?</h2>
+  <p>The best-known question is about children. In a British study from 2007, some children became more restless after drinking mixes of dyes and a preservative. The effect was small and didn't show up in every child. Since then, foods in the EU with any of six dyes, including Red 40, Yellow 5 and Yellow 6, must say that the color "may have an adverse effect on activity and attention in children". The FDA looked at the same studies and didn't ask for a warning.</p>
+  <p>The second is cancer, and there the evidence is thin. Red 3 caused thyroid tumors in male rats at high doses. For the others there are old animal studies that regulators found unconvincing. We mark dyes red because they're purely for looks, so there's nothing to lose by skipping them. Each dye's own page shows how weak or strong the evidence is.</p>
+
+  <h2>What is changing</h2>
+  <p>The FDA took away its permission for <Ing id="red-3-erythrosine">Red 3</Ing> in January 2025. Food companies have until January 15, 2027 to stop using it. Food made before that date can still be on shelves, so keep reading labels for a while.</p>
+  <p>White has a story too. <Ing id="titanium-dioxide">Titanium dioxide</Ing>, a pigment in frosting and candy, was taken out of food in the EU in 2022. It's still allowed in the US.</p>
+
+  <h2>Colors from plants, and one from insects</h2>
+  <p>Brands that drop the dyes usually switch to these:</p>
+  <ul>
+    <li><b>Yellow and orange:</b> <Ing id="turmeric-curcumin">turmeric</Ing>, <Ing id="annatto">annatto</Ing>, <Ing id="paprika-paprika-extract">paprika</Ing>, beta carotene.</li>
+    <li><b>Red and pink:</b> <Ing id="beet-color">beet</Ing>, fruit and vegetable juice, and <Ing id="carmine-cochineal">carmine</Ing>. Carmine is made from insects, so it isn't vegetarian, and it can cause allergic reactions.</li>
+    <li><b>Blue and green:</b> <Ing id="spirulina-extract">spirulina</Ing>, an alga.</li>
+    <li><b>Brown:</b> <Ing id="caramel-color-class-not-stated">caramel color</Ing>, which has its own question marks.</li>
+  </ul>
+  <p>"No artificial colors" on the front usually means one of these is on the back.</p>
+</Guide>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BEST_FIRST, INSIGHTS } from '../../lib/insights';
+import { gradeOf } from '../../config/grading';
+import '../../styles/guides.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const n = (x: number) => x.toLocaleString('en-US'); const all = INSIGHTS.all;
+const total = BEST_FIRST.reduce((s, a) => s + a.s.n, 0);
+---
+
+<Base title="Supermarket aisles, best to worst | The Pantry" description={`${BEST_FIRST.length} supermarket aisles ranked by the average score of their labels, from pasta sauce to candy, with what to look for in each one.`}>
+  <section class="page-head container container--narrow">
+    <h1 class="page-head__title">Aisle by aisle</h1>
+    <p class="page-head__lede">{BEST_FIRST.length} aisles, ranked by the average score of {n(total)} real US labels. Open one to see what's in it and how to pick a better one.</p>
+  </section>
+  <div class="container container--narrow gd" style="padding-top:8px">
+    <ul class="ai ai--two">{BEST_FIRST.map((a) => <li><a href={`${base}/aisles/${a.id}/`}><span data-g={gradeOf(a.s.average).id}>{a.s.average}</span><span><b>{a.name}</b><small>{Math.round(a.s.highRisk)}% have a high-risk additive</small></span></a></li>)}</ul>
+    <div class="gd__body">
+      <h2>How to use the ranking</h2>
+      <p>An average hides a lot. Bread averages {INSIGHTS.aisles.bread.average}, but {Math.round(INSIGHTS.aisles.bread.grades[0])}% of loaves come out Excellent. So the ranking tells you where to be careful, and the label in your hand tells you what to buy.</p>
+      <p>It also isn't a list of what to stop eating. Cheese sits low because it's salty and rich, and it's still a good food in a normal amount. Cookies sit low because they're cookies.</p>
+      <h2>Where the numbers come from</h2>
+      <p>The labels are from USDA FoodData Central, which collects them from food companies. They date from 2017 to 2025, so some recipes have changed since. Every label counts once, however many packs it sells, and store brands make up a big share. Across all {n(all.n)} labels we could grade, the average is {all.average} out of 100. <a href={`${base}/about/`}>How the score works</a>.</p>
+    </div>
+    <aside class="ad-slot" data-ad-slot="guide" aria-label="Advertisement"></aside>
+  </div>
+</Base>

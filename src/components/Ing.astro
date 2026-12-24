@@ -1,0 +1,8 @@
+---
+/** A link to an ingredient page. Fails the build when the page does not exist, so a guide can't ship a dead link. */
+import { INGREDIENTS } from '../lib/ingredient-db';
+interface Props { id: string }
+const { id } = Astro.props;
+if (!INGREDIENTS.some((x) => x.id === id)) throw new Error(`No ingredient page called ${id}`);
+---
+<a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/ingredients/${id}/`}><slot /></a>

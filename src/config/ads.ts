@@ -3,7 +3,7 @@
  *
  *   ADSENSE_CLIENT  your publisher ID, e.g. 'ca-pub-1234567890123456' (AdSense > Account > Settings)
  *   AD_SLOTS        ad space name -> ad unit ID (AdSense > Ads > By ad unit > Display ads). 'default' is used
- *                   for every space without its own. The spaces: home, ingredient (and recipe-top, recipe-bottom if the recipes come back).
+ *                   for every space without its own. The spaces: home, ingredient, guide (and recipe-top, recipe-bottom if the recipes come back).
  *                   With no unit IDs at all, the spaces stay empty and Auto ads (switched on in AdSense) place the ads.
  *
  * Setting the ID also publishes ads.txt and the <meta name="google-adsense-account"> tag. Steps: GO-LIVE.md.

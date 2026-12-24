@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import db from '../data/db-stats.json';
 import products from '../data/product-stats.json';
 import { EVERYDAY, PROFILES } from '../config/grading';
+import { ADS_ON } from '../config/ads';
 import '../styles/tools.css';
 import '../styles/analyzer.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -11,7 +12,7 @@ const TIERS = [[3, 'High risk', '1–24', 'An additive with any cancer link, or 
 const SLACK = Object.values(EVERYDAY).filter((v) => v.label).map((v) => [v.label, v.because, v.score >= 75 ? '0' : `−${PROFILES.norisk.penalty[v.score >= 50 ? 1 : 2]}`] as const);
 ---
 
-<Base title="How it works — The Pantry" description="How The Pantry turns an ingredient list into a score from 1 to 100, why additives with a cancer link count as high risk, and where the ratings come from.">
+<Base title="How it works and who makes it | The Pantry" description="How The Pantry turns an ingredient list into a score from 1 to 100, why additives with a cancer link count as high risk, and where the ratings come from.">
   <article class="container container--narrow idp">
     <header class="page-head" style="padding-inline:0">
       <h1 class="page-head__title">How it works</h1>
@@ -36,7 +37,7 @@ const SLACK = Object.values(EVERYDAY).filter((v) => v.label).map((v) => [v.label
     <section class="idp__sec">
       <h2>The cancer rule</h2>
       <p>If an official body lists an additive as a known, probable or possible carcinogen, it's high risk. The same goes when a study has linked it to cancer, or when it can carry a substance that causes cancer. One of those in a product caps the whole score at 24, which is Bad. Bacon, ham and other cured meats get the same treatment.</p>
-      <p>It's stricter than most apps, and it's strict on purpose: {pct(products.gradeCounts.bad)}% of the {n(graded)} US products we graded come out Bad. Every card says how solid the evidence is, so you can tell a well-proven risk from an early warning.</p>
+      <p>It's stricter than most apps, and it's strict on purpose: {pct(products.gradeCounts.bad)}% of the {n(graded)} US products we graded come out Bad. Every card says how solid the evidence is, so you can tell a well-proven risk from an early warning. <a href={`${base}/guides/what-possible-carcinogen-means/`}>What “possible carcinogen” really means</a>.</p>
     </section>
 
     <section class="idp__sec">
@@ -61,7 +62,9 @@ const SLACK = Object.values(EVERYDAY).filter((v) => v.label).map((v) => [v.label
 
     <section class="idp__sec">
       <h2>Who makes it</h2>
-      <p>The Pantry is a personal project by one developer. It isn't affiliated with any food brand, retailer or app. It's free, and it may show ads from Google AdSense; the <a href={`${base}/privacy/`}>privacy page</a> explains what that means.</p>
+      <p>The Pantry is a personal project by one developer. It isn't affiliated with any food brand, retailer or app. No company pays for a score, and none can change one.</p>
+      <p>It started as a recipe site and is a label checker now. The <a href={`${base}/guides/`}>guides</a> and the <a href={`${base}/aisles/`}>aisle pages</a> come from the same data: every figure in them is counted from the labels we graded.</p>
+      <p>{ADS_ON ? 'The site is free, and ads from Google AdSense pay for it.' : 'The site is free. It has no ads today, and it may show some from Google AdSense later.'} The <a href={`${base}/privacy/`}>privacy page</a> explains what that means for you.</p>
       <p>Nothing here is medical advice.</p>
     </section>
   </article>

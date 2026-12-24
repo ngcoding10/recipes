@@ -1,0 +1,43 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { INSIGHTS } from '../../lib/insights';
+import { PROFILES } from '../../config/grading';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = INSIGHTS.all; const p = PROFILES.norisk; const r = Math.round;
+---
+
+<Guide slug="my-food-scored-bad" sources={['fda_additives', 'dga', 'who_meat']}>
+  <p>First: {r(all.grades[3])}% of the US labels we graded are Bad, so you're in good company. A low score means there's something in there worth knowing about. It doesn't mean the food is poison, and it doesn't mean you did something wrong by liking it.</p>
+
+  <h2>Find out what did it</h2>
+  <p>There are only two ways to end up in the red, and the result page tells you which one it was.</p>
+  <ul>
+    <li><b>One high-risk additive.</b> A single one caps the score at {p.cap[3]}, however good the rest is. So a decent loaf of bread with one emulsifier we're strict about lands in the same band as candy. In that case, look at the additive and decide if it bothers you.</li>
+    <li><b>The nutrition.</b> A lot of sugar, salt or saturated fat with little fiber. No single ingredient is to blame, and it's about how much and how often you eat it.</li>
+  </ul>
+  <p>Then tap the ingredient and look at "How sure?". One bar means early signs, often from animals or a single study. Three bars means it's well established. Those are very different reasons to put something back on the shelf.</p>
+
+  <h2>Think about how often, not whether</h2>
+  <p>The food you eat every morning matters a lot more than the one you eat at a birthday party. Start with the things you have daily: bread, cereal, yogurt, drinks, lunch meat. If those are fine, there's plenty of room for the rest.</p>
+
+  <h2>Swap one thing</h2>
+  <p>You rarely need to give up a food. Another brand of the same thing can score 30 points higher. Use <a href={`${base}/products/`}>Products</a> to look up a brand, or the <a href={`${base}/aisles/`}>aisle pages</a> to see what to look for. A few swaps that usually work:</p>
+  <table>
+    <thead><tr><th scope="col">Instead of</th><th scope="col">Try</th></tr></thead>
+    <tbody>
+      <tr><td>Flavored yogurt</td><td>Plain yogurt with fruit or a little jam</td></tr>
+      <tr><td>Ham every day</td><td>Leftover chicken, eggs, tuna or hummus</td></tr>
+      <tr><td>Soda</td><td>Sparkling water with some juice in it</td></tr>
+      <tr><td>Bottled dressing</td><td>Olive oil, vinegar, mustard, salt</td></tr>
+      <tr><td>Flavored chips</td><td>Plain salted ones with a dip</td></tr>
+      <tr><td>Sweet cereal</td><td>Half of it, mixed with a plain one</td></tr>
+    </tbody>
+  </table>
+
+  <h2>If you don't agree with the score</h2>
+  <p>You may be right. We chose to be strict, and other systems aren't. Switch the result to Yuka-style and see if it moves. If the score had to guess the sugar and salt because you didn't add the nutrition facts, add them. And if you think we have a fact wrong, <a href={`${base}/contact/`}>tell us</a> and include a source.</p>
+
+  <h2>When to take it more seriously</h2>
+  <p>Some people do need to be careful with particular ingredients. If you have an allergy, PKU, kidney disease, high blood pressure or diabetes, if you're pregnant, or if the food is for a baby, go by what your doctor or dietitian says. They know you, and a score doesn't.</p>
+  <p>And if checking labels starts to make eating stressful, stop checking. Regular meals you enjoy are worth more than a perfect number.</p>
+</Guide>

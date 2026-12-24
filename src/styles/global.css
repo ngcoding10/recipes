@@ -7,6 +7,10 @@
 
 /* Light theme. Porcelain and cobalt, like enamel cookware on a tiled wall.
    A herb-green highlighter marks the one thing that matters on a screen. */
+/* Arial stretched to Recursive's width and height, shown while Recursive loads, so the text does not move when it arrives. */
+@font-face { font-family: 'Recursive Fallback'; src: local('Arial'), local('ArialMT'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans'); font-weight: 100 600; size-adjust: 114.6%; ascent-override: 83%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Recursive Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Liberation Sans Bold'); font-weight: 601 1000; size-adjust: 106.2%; ascent-override: 89.5%; descent-override: 23.5%; line-gap-override: 0%; }
+
 :root {
   color-scheme: light;
   /* surfaces */
@@ -78,8 +82,8 @@
 
   /* One type family, three voices. Recursive Casual for display (painted-sign warmth),
      Recursive Linear for reading, the system mono for kitchen-label data. */
-  --font: 'Recursive Variable', 'Recursive', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Recursive Variable', 'Recursive', system-ui, sans-serif;
+  --font: 'Recursive Variable', 'Recursive', 'Recursive Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Recursive Variable', 'Recursive', 'Recursive Fallback', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
 
   --r-sm: 8px;

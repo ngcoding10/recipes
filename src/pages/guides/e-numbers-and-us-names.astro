@@ -1,0 +1,37 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Ing from '../../components/Ing.astro';
+import { PAGES } from '../../lib/analyzer/pages';
+import { TIER_LABEL } from '../../config/grading';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ROWS: Array<[string, Array<[string, string, string?]>]> = [
+  ['Colors', [['E100', 'Turmeric, curcumin', 'turmeric-curcumin'], ['E102', 'Yellow 5', 'yellow-5-tartrazine'], ['E110', 'Yellow 6', 'yellow-6-sunset-yellow'], ['E120', 'Carmine, cochineal', 'carmine-cochineal'], ['E127', 'Red 3', 'red-3-erythrosine'], ['E129', 'Red 40', 'red-40-allura-red'], ['E132', 'Blue 2', 'blue-2-indigotine'], ['E133', 'Blue 1', 'blue-1-brilliant-blue'], ['E150a to E150d', 'Caramel color', 'caramel-color-class-not-stated'], ['E160b', 'Annatto', 'annatto'], ['E171', 'Titanium dioxide', 'titanium-dioxide']]],
+  ['Preservatives', [['E202', 'Potassium sorbate', 'potassium-sorbate'], ['E211', 'Sodium benzoate', 'sodium-benzoate'], ['E250', 'Sodium nitrite', 'sodium-nitrite'], ['E282', 'Calcium propionate', 'calcium-propionate']]],
+  ['Antioxidants and acids', [['E300', 'Ascorbic acid (vitamin C)', 'ascorbic-acid'], ['E319', 'TBHQ', 'tbhq'], ['E320', 'BHA', 'bha-butylated-hydroxyanisole'], ['E321', 'BHT', 'bht-butylated-hydroxytoluene'], ['E322', 'Lecithin', 'soy-lecithin'], ['E330', 'Citric acid', 'citric-acid'], ['E385', 'Calcium disodium EDTA', 'calcium-disodium-ethylenediaminetetraacetate']]],
+  ['Thickeners and emulsifiers', [['E407', 'Carrageenan', 'carrageenan'], ['E410', 'Locust bean gum', 'locust-bean-gum'], ['E412', 'Guar gum', 'guar-gum'], ['E415', 'Xanthan gum', 'xanthan-gum'], ['E433', 'Polysorbate 80', 'polysorbate-80'], ['E440', 'Pectin', 'pectin'], ['E466', 'Cellulose gum', 'carboxymethylcellulose-cellulose-gum'], ['E471', 'Mono- and diglycerides', 'mono-and-diglycerides']]],
+  ['Raising agents and flavor', [['E500', 'Baking soda', 'baking-soda-sodium-bicarbonate'], ['E621', 'MSG', 'monosodium-glutamate-msg']]],
+  ['Sweeteners', [['E950', 'Acesulfame potassium', 'acesulfame-potassium'], ['E951', 'Aspartame', 'aspartame'], ['E955', 'Sucralose', 'sucralose'], ['E960', 'Stevia', 'stevia-leaf-extract'], ['E965', 'Maltitol', 'maltitol'], ['E968', 'Erythritol', 'erythritol']]],
+];
+const row = (id?: string) => PAGES.find((p) => p.d.id === id)?.r;
+---
+
+<Guide slug="e-numbers-and-us-names" sources={['ec_db', 'eu_1333', 'fda_fas']}>
+  <p>If you buy food from Europe, or read about additives online, you run into numbers like E129. They look sinister and they're only an index. The number means the European Union has checked an additive and allows it in some foods. Many of them are ordinary: E300 is vitamin C and E330 is the acid in lemons.</p>
+  <p>US labels don't use the numbers. They print a name, and often a different one from Europe's. This table puts the two together for the ones you'll meet most, with our rating from 1 (worst) to 100.</p>
+
+  {ROWS.map(([group, rows]) => <Fragment>
+    <h2>{group}</h2>
+    <table>
+      <thead><tr><th scope="col">Number</th><th scope="col">US label says</th><th scope="col" class="num">Our rating</th></tr></thead>
+      <tbody>{rows.map(([e, name, id]) => { const x = row(id); return <tr data-tone={x?.tier}><td>{e}</td><th scope="row">{id ? <Ing id={id}>{name}</Ing> : name}</th><td class="num">{x ? <><b>{x.score}</b><span class="visually-hidden"> {TIER_LABEL[x.tier]}</span></> : '–'}</td></tr>; })}</tbody>
+    </table>
+  </Fragment>)}
+
+  <h2>What the first digit tells you</h2>
+  <p>The numbers are grouped by job. E1.. are colors, E2.. are preservatives, E3.. are antioxidants and acids, E4.. thicken or mix, E5.. adjust acidity or stop clumping, E6.. boost flavor, and E9.. are mostly sweeteners and glazes. So even if you've never seen E418, you can guess that it thickens something. It's gellan gum.</p>
+
+  <h2>A number isn't a warning, and no number isn't a promise</h2>
+  <p>Having an E-number means an additive was reviewed. Some were reviewed again later and taken off: E171 lost its place in 2022. In the other direction, flavorings don't get E-numbers at all, so "natural flavor" never shows up as one.</p>
+  <p>And some additives allowed in US food aren't on the EU's list at all, such as <Ing id="potassium-bromate">potassium bromate</Ing> and <Ing id="azodicarbonamide">azodicarbonamide</Ing> in flour. A number you can't find may be one that was taken off.</p>
+  <p>You can type any E-number into the <a href={`${base}/ingredients/`}>ingredient search</a>, with or without the E.</p>
+</Guide>

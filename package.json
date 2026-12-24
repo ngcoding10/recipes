@@ -15,6 +15,8 @@
     "build:db": "node scripts/db/build.mjs",
     "test": "node scripts/test-engine.mjs && node scripts/test-label.mjs && node scripts/test-search.mjs",
     "build:products": "node data-pipeline/rescore.mjs",
+    "build:insights": "node scripts/build-insights.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "export:zero-list": "node scripts/export-zero-list.mjs",
     "test:e2e": "node scripts/e2e-emulator.mjs",
     "check:sources": "node scripts/check-sources.mjs",

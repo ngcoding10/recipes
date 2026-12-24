@@ -4,8 +4,11 @@ The code is ready. Ads are off and nothing loads until a publisher ID is set. Th
 
 ## 0. Before you apply: content
 AdSense most often turns sites down for "low value content", and this is the real risk here, more than anything technical.
-- **About 550 ingredient pages are short** (roughly 120 to 240 words) and follow one template. If AdSense or Search Console
-  calls them thin, set `noindex` on the shortest ones.
+- **The guides and the aisle pages are the strongest content**: original text with figures counted from the labels. Read them, and put
+  them in your own words where you can. Google cares about who is behind health pages.
+- **The ingredient pages follow one template.** The ones that are neither reviewed nor explained in plain words carry `noindex`, stay out
+  of the sitemap and get no ads (`src/lib/analyzer/thin.ts`). Review one or add a line to `src/data/plain.ts` and it comes back by itself.
+- Before you apply, run `npm run build && npm run check:pages`.
 - **Ingredient ratings are health claims**, and now the heart of the site. Keep the sources, how sure each finding is, and the
   "not medical advice" notes; Google's publisher policies forbid harmful or misleading health claims.
 - **If the recipes come back** (`RECIPES` in `site.config.mjs`): they come from other people's Instagram reels and their pictures
@@ -47,7 +50,8 @@ blocked. Search Console makes that faster and shows which searches bring people.
 2. Put the publisher ID in `src/config/ads.ts` (`ADSENSE_CLIENT`) and push. This also publishes `ads.txt` and the
    verification tag.
 3. In AdSense → Sites, add the domain and request review. Usually a few days; sometimes 2 to 4 weeks.
-4. In AdSense → Privacy & messaging, create the **European regulations** message (required for personalised ads in the EEA,
+4. In AdSense → Privacy & messaging, create the **European regulations** message (required for personalized ads in the EEA,
    the UK and Switzerland) and the **US state regulations** message.
 5. After approval, either switch on **Auto ads**, or make Display ad units and add their IDs to `AD_SLOTS` in
    `src/config/ads.ts`. A space with no unit stays empty and takes no room.
+   The spaces are `home`, `ingredient` and `guide` (guides and aisle pages).

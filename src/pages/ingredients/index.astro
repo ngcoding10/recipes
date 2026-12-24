@@ -12,7 +12,7 @@ const GROUPS = [[3, 'High risk'], [2, 'Moderate risk'], [1, 'Limited risk'], [0,
 const groups = GROUPS.map(([t, label]) => ({ t, label, rows: PAGES.filter((x) => (x.r ? x.r.tier : -1) === t).sort((a, b) => a.d.name.localeCompare(b.d.name)) })).filter((g) => g.rows.length);
 ---
 
-<Base title="Ingredients — The Pantry" description={`Look up ${db.food.toLocaleString('en-US')} food ingredients and additives: what each one is, what's wrong with it, and how sure anyone is.`}>
+<Base title="Food additives and ingredients, rated | The Pantry" description={`Look up ${db.food.toLocaleString('en-US')} food ingredients and additives: what each one is, what's wrong with it, and how sure anyone is.`}>
   <section class="page-head container container--narrow">
     <h1 class="page-head__title">Look up an ingredient</h1>
     <p class="page-head__lede">{db.food.toLocaleString('en-US')} names from real labels. Type one to see what it is, what it does to you, and how sure anyone is.</p>
@@ -20,8 +20,9 @@ const groups = GROUPS.map(([t, label]) => ({ t, label, rows: PAGES.filter((x) =>
   <div class="container container--narrow">
     <Lookup client:load base={base} picks={['Red 40', 'Aspartame', 'Carrageenan', 'E471', 'Taurine', 'Erythritol']} />
     <section class="ix" aria-labelledby="ix-title">
-      <h2 id="ix-title">Pages with the legal status</h2>
-      <p>{PAGES.length} additives and other ingredients people ask about, with what the FDA, the EU and the WHO say about each one.</p>
+      <h2 id="ix-title">Additives from A to Z</h2>
+      <p>{PAGES.length} additives and other ingredients people ask about. Each page says what it is, which foods have it, and what the FDA, the EU and the WHO have said about it.</p>
+      <p>New to this? Start with <a href={`${base}/guides/how-to-read-an-ingredient-list/`}>how to read an ingredient list</a>, or see what <a href={`${base}/guides/what-possible-carcinogen-means/`}>“possible carcinogen”</a> really means before you worry about a red one.</p>
       {groups.map((g) => (
         <details class="ix__g" data-tone={g.t < 0 ? undefined : g.t} open={g.t === 3}>
           <summary><i class="az-dot" aria-hidden="true" /><b>{g.label}</b><span>{g.rows.length}</span></summary>

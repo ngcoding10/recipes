@@ -1,0 +1,46 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import GradeBar from '../../components/GradeBar.astro';
+import { INSIGHTS, BEST_FIRST, pageOf } from '../../lib/insights';
+import { TIER_LABEL, gradeOf } from '../../config/grading';
+import products from '../../data/product-stats.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const s = INSIGHTS.all; const n = (x: number) => x.toLocaleString('en-US'); const r = Math.round; const best = BEST_FIRST[0]; const worst = BEST_FIRST[BEST_FIRST.length - 1];
+const cookies = INSIGHTS.aisles.cookies; const candy = INSIGHTS.aisles.candy;
+---
+
+<Guide slug="what-416000-labels-say" sources={[['USDA', 'FoodData Central, branded foods', 'https://fdc.nal.usda.gov/'], 'fda_red3', 'eu_tio2']}>
+  <p>The USDA keeps a public file of food labels sent in by the companies that make them. We ran {n(products.products)} of them, from {n(products.brands)} brands, through the same grader you use on the home page. This is what came out.</p>
+
+  <h2>Half of it is Bad</h2>
+  <GradeBar grades={s.grades} />
+  <p style="margin-top:14px">The average label scores {s.average} out of 100. That says something about the food, and something about us. Our rule is strict: one additive with any cancer link caps a product at 24. {r(s.highRisk)}% of labels have at least one additive we rate high risk. If you think that's too harsh, there's a Yuka-style switch under every result.</p>
+  <p>It also says something about what gets a label at all. Apples and dry beans in a sack often don't have one. Candy always does.</p>
+
+  <h2>The best and worst aisles</h2>
+  <table>
+    <thead><tr><th scope="col">Aisle</th><th scope="col" class="num">Average</th><th scope="col" class="num">With a high-risk additive</th></tr></thead>
+    <tbody>{BEST_FIRST.map((a) => <tr><th scope="row"><a href={`${base}/aisles/${a.id}/`}>{a.name}</a></th><td class="num">{a.s.average}</td><td class="num">{r(a.s.highRisk)}%</td></tr>)}</tbody>
+  </table>
+  <p>{best.name} wins because tomatoes, herbs and a hot jar don't need much help. Cheese is the odd one. It has few additives and still scores low, because it's salty and rich. {worst.name} and cookies are where you'd expect.</p>
+
+  <h2>The additives you eat most</h2>
+  <table>
+    <thead><tr><th scope="col">Additive</th><th scope="col">Our rating</th><th scope="col" class="num">On labels</th></tr></thead>
+    <tbody>{s.additives.slice(0, 15).map((x) => { const id = pageOf(x.name); return <tr data-tone={x.tier}><th scope="row">{id ? <a href={`${base}/ingredients/${id}/`}>{x.name}</a> : x.name}</th><td>{TIER_LABEL[x.tier]}</td><td class="num">{x.share}%</td></tr>; })}</tbody>
+  </table>
+  <p>Most of the top of the list is about texture: things that thicken, hold water or make dough rise. The colors come next. {r(s.dyes)}% of all labels have a synthetic dye. In candy it's {r(candy.dyes)}%, and in cookies {r(cookies.dyes)}%.</p>
+
+  <h2>"Natural flavor" is nearly everywhere</h2>
+  <p>It's on {r(s.naturalFlavor)}% of labels. The words mean the flavor started from a plant or an animal. They don't say which one, or what was done to it. We don't mark it as a risk, but it's the least informative line on the pack.</p>
+
+  <h2>Does organic help?</h2>
+  <p>In the scores, yes. {r(s.organic)}% of the labels are organic, and they average {s.organicAverage} against {s.otherAverage} for the rest. Up to 10 of those points are a bonus we give for the word itself. The rest comes from shorter lists, and from the fact that there's more organic soup than organic candy. An organic cookie is still a cookie: the organic ones average {cookies.organicAverage}.</p>
+
+  <h2>What these numbers can't tell you</h2>
+  <ul>
+    <li><b>What people buy.</b> Every label counts once. A store brand sold in one state weighs as much as Coca-Cola.</li>
+    <li><b>What's on the shelf today.</b> The labels date from 2017 to 2025. Some recipes have changed, and a few products are gone.</li>
+    <li><b>How much of an additive there is.</b> Labels don't say, so neither can we.</li>
+  </ul>
+</Guide>

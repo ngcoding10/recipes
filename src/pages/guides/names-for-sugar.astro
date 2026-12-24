@@ -1,0 +1,55 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Ing from '../../components/Ing.astro';
+import { INSIGHTS } from '../../lib/insights';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = INSIGHTS.all; const c = INSIGHTS.aisles; const n = (x: number) => x.toLocaleString('en-US'); const r = Math.round;
+const count = new Map(INSIGHTS.sugarNames); const sum = (...k: string[]) => k.reduce((s, x) => s + (count.get(x) ?? 0), 0);
+const ROWS: Array<[string, number, string]> = [
+  ['Sugar', sum('SUGAR'), 'White sugar from cane or beet'],
+  ['Corn syrup', sum('CORN SYRUP'), 'Starch from corn, broken down into glucose'],
+  ['Dextrose', sum('DEXTROSE'), 'Glucose, usually from corn'],
+  ['Cane sugar', sum('CANE SUGAR', 'ORGANIC CANE SUGAR', 'PURE CANE SUGAR'), 'The same as white sugar, with a nicer name'],
+  ['High fructose corn syrup', sum('HIGH FRUCTOSE CORN SYRUP'), 'Corn syrup with part of the glucose turned into fructose'],
+  ['Honey', sum('HONEY', 'ORGANIC HONEY'), 'About four fifths sugar, the rest is mostly water'],
+  ['Brown sugar', sum('BROWN SUGAR'), 'White sugar with some molasses in it'],
+  ['Molasses', sum('MOLASSES', 'ORGANIC MOLASSES'), 'What is left after sugar is made. Often there for color'],
+  ['Corn syrup solids', sum('CORN SYRUP SOLIDS'), 'Dried corn syrup'],
+  ['Invert sugar', sum('INVERT SUGAR'), 'Sugar split in two, so it stays soft'],
+  ['Fruit juice concentrate', sum('APPLE JUICE CONCENTRATE', 'GRAPE JUICE CONCENTRATE', 'PEAR JUICE CONCENTRATE', 'WHITE GRAPE JUICE CONCENTRATE', 'ORGANIC APPLE JUICE CONCENTRATE'), 'Juice boiled down until it is mostly sugar'],
+  ['Glucose syrup', sum('GLUCOSE SYRUP'), 'The general name for syrup made from starch'],
+  ['Maple syrup', sum('MAPLE SYRUP'), 'Boiled tree sap, about two thirds sugar'],
+  ['Fructose', sum('FRUCTOSE'), 'The sweetest of the simple sugars'],
+  ['Tapioca syrup', sum('TAPIOCA SYRUP', 'ORGANIC TAPIOCA SYRUP'), 'Like corn syrup, from cassava'],
+  ['Brown rice syrup', sum('BROWN RICE SYRUP', 'ORGANIC BROWN RICE SYRUP', 'RICE SYRUP'), 'Like corn syrup, from rice'],
+  ['Barley malt', sum('BARLEY MALT', 'BARLEY MALT EXTRACT', 'MALT SYRUP'), 'Sprouted grain, cooked to a syrup'],
+  ['Evaporated cane juice', sum('EVAPORATED CANE JUICE'), 'Sugar. The FDA told companies to stop calling it juice'],
+];
+---
+
+<Guide slug="names-for-sugar" sources={[['FDA', 'Added sugars on the Nutrition Facts label', 'https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label'], 'who_sugar', ['FDA', '21 CFR 101.4: how ingredients are listed', 'https://www.ecfr.gov/current/title-21/section-101.4']]}>
+  <p>Sugar has more names than any other ingredient. Some are really different products, and some are the same white crystals with better manners. We counted them on {n(all.n)} US labels. {r(all.sugarsAny)}% had at least one.</p>
+
+  <table>
+    <thead><tr><th scope="col">On the label</th><th scope="col">What it is</th><th scope="col" class="num">Labels</th></tr></thead>
+    <tbody>{ROWS.sort((a, b) => b[1] - a[1]).map(([name, k, what]) => <tr><th scope="row">{name}</th><td>{what}</td><td class="num">{n(k)}</td></tr>)}</tbody>
+  </table>
+
+  <h2>Why one food lists four of them</h2>
+  <p>Ingredients are in order of weight. A bar that is 30% sugar would have to print sugar first. If the 30% is split into brown rice syrup, honey and cane sugar, each one is only 10%, and oats can go first.</p>
+  <p>It isn't always a trick. Syrups hold a bar together, and dextrose helps bread brown. But the effect on you is the same. {r(c['snack-bars'].sugars3)}% of <a href={`${base}/aisles/snack-bars/`}>snack bars</a> and {r(c.cereal.sugars3)}% of <a href={`${base}/aisles/cereal/`}>cereals</a> list three or more sugars. In <a href={`${base}/aisles/ice-cream/`}>ice cream</a> it's {r(c['ice-cream'].sugars3)}%.</p>
+
+  <h2>Is honey better than corn syrup?</h2>
+  <p>A little, in taste. For your body the difference is small. Honey, agave, maple syrup and coconut sugar all count as added sugar, and the traces of minerals in them are too small to matter at the amounts you'd use. The FDA puts them all on the same "added sugars" line.</p>
+  <p>High fructose corn syrup has a worse reputation than it deserves. It's about half glucose and half fructose, and so is table sugar. The problem is how much of either one people drink.</p>
+
+  <h2>Names that sound like sugar but aren't</h2>
+  <ul>
+    <li><b>Sugar alcohols</b> end in -ol: <Ing id="maltitol">maltitol</Ing>, <Ing id="erythritol">erythritol</Ing>, xylitol. Fewer calories, and too much can upset your stomach.</li>
+    <li><b><Ing id="maltodextrin">Maltodextrin</Ing></b> doesn't taste sweet and isn't counted as sugar, but your body turns it into glucose very fast.</li>
+    <li><b><Ing id="sucralose">Sucralose</Ing>, <Ing id="aspartame">aspartame</Ing> and <Ing id="acesulfame-potassium">acesulfame potassium</Ing></b> are sweeteners with almost no calories.</li>
+  </ul>
+
+  <h2>The quick way</h2>
+  <p>Don't hunt for names. Find "Includes … g Added Sugars" on the nutrition panel. It adds them all up for you. A full day's limit is 50 g, and four grams is about a teaspoon. More on that in <a href={`${base}/guides/nutrition-facts-in-two-minutes/`}>nutrition facts in two minutes</a>.</p>
+</Guide>

@@ -1,0 +1,52 @@
+/* Guides and aisle pages: long text, small tables and bars. Uses the same tokens and rules as the ingredient pages. */
+.gd { padding-block: 24px 48px; }
+.gd > .btn-link { min-height: 44px; display: inline-flex; align-items: center; }
+.gd__head { padding-bottom: 16px; border-bottom: 3px solid var(--ink); margin-bottom: 24px; }
+.gd__head h1 { font-size: 34px; line-height: 38px; text-wrap: balance; }
+.gd__head p { margin-top: 12px; color: var(--ink-soft); font-size: 18px; line-height: 28px; max-width: 60ch; }
+.gd h2 { font-family: var(--font); font-variation-settings: 'CASL' 0; font-size: 26px; line-height: 31px; font-weight: 800; margin: 40px 0 10px; }
+.gd h3 { font-family: var(--font); font-variation-settings: 'CASL' 0; font-size: 18px; line-height: 25px; font-weight: 750; margin: 24px 0 4px; }
+.gd__body > :is(p, ul, ol) { color: var(--ink-soft); font-size: 17px; line-height: 28px; max-width: 64ch; margin: 0 0 14px; }
+.gd__body > :is(ul, ol) { padding-left: 1.25rem; }
+.gd__body > :is(ul, ol) li { margin-bottom: 8px; }
+.gd__body > :is(p, ul, ol) b { color: var(--ink); }
+.gd__label { font-size: 16px !important; line-height: 25px !important; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--card); color: var(--ink) !important; }
+.gd table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 21px; margin: 8px 0 16px; }
+.gd :is(th, td) { padding: 9px 12px 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.gd :is(th, td):last-child { padding-right: 0; }
+.gd thead th { border-top: 0; border-bottom: 2px solid var(--ink); font-size: 13px; line-height: 18px; color: var(--ink-faint); font-weight: 700; vertical-align: bottom; }
+.gd tbody th { font-weight: 650; }
+.gd td.num, .gd th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gd td.num b { color: var(--ti, inherit); }
+.gd__src { font-size: 14px !important; line-height: 22px !important; }
+.gd__src li { margin-bottom: 4px !important; }
+.gd__date { font-size: 13px; line-height: 18px; color: var(--ink-faint); margin-top: 32px; }
+
+.gd-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.gd-list li { border-top: 1px solid var(--line); padding: 14px 0; }
+.gd-list a { font-weight: 750; font-size: 18px; line-height: 25px; display: inline-block; padding: 4px 0; }
+.gd-list p { color: var(--ink-soft); font-size: 15px; line-height: 23px; max-width: 64ch; }
+.gd-next { margin-top: 48px; }
+
+.gr { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: var(--bg); }
+.gr i { display: block; min-width: 0; }
+.gr i:nth-child(1) { background: var(--grade-excellent); } .gr i:nth-child(2) { background: var(--grade-good); }
+.gr i:nth-child(3) { background: var(--grade-poor); } .gr i:nth-child(4) { background: var(--grade-bad); }
+.gr-key.gr-key { list-style: none; margin: 10px 0 0; padding: 0; max-width: none; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; line-height: 22px; color: var(--ink-soft); }
+.gr-key.gr-key li { margin: 0; }
+.gr-key b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.gr-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+.ai { list-style: none; margin: 0; padding: 0; display: grid; border-bottom: 1px solid var(--line); }
+.ai a { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 2px 16px; align-items: center; padding: 12px 0; min-height: 64px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.ai a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.ai a > span:first-child { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ai b { display: block; font-size: 17px; line-height: 23px; }
+.ai small { display: block; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+.ai [data-g="excellent"] { color: var(--grade-excellent-ink); } .ai [data-g="good"] { color: var(--grade-good-ink); }
+.ai [data-g="poor"] { color: var(--grade-poor-ink); } .ai [data-g="bad"] { color: var(--grade-bad-ink); }
+@media (min-width: 760px) {
+  .gd__head h1 { font-size: 46px; line-height: 50px; }
+  .ai--two { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+}
+@media (forced-colors: active) { .gr i, .gr-key i { forced-color-adjust: none; } }

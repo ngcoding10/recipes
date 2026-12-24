@@ -1,16 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL, HAS_CONTACT_EMAIL } from '../config/site';
+import { ADS_ON } from '../config/ads';
+import { ANALYTICS } from '../config/analytics';
 import { RECIPES } from '../../site.config.mjs';
 import '../styles/tools.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// The wording follows the settings: this page never says a service is running when it is not.
+const STATS = Boolean(ANALYTICS.GA_ID || ANALYTICS.SENTRY_DSN);
 ---
 
-<Base title="Privacy — The Pantry" description="What The Pantry stores, which cookies ads and analytics use, where data is kept, and how to delete it.">
+<Base title="Privacy, cookies and ads | The Pantry" description="What The Pantry stores and where, how advertising cookies from Google AdSense work, how to opt out of personalized ads, and how to delete your data.">
   <section class="page-head container container--narrow">
     <p class="page-head__eyebrow">Privacy</p>
     <h1 class="page-head__title">What we keep, and <em>where</em>.</h1>
-    <p class="page-head__lede">Short version: the site is free and paid for by ads from Google AdSense, which use cookies. Labels you check are read in your browser and never sent to us. Last updated: 22 December 2026.</p>
+    <p class="page-head__lede">{ADS_ON ? 'Short version: the site is free and paid for by ads from Google AdSense, which use cookies.' : 'Short version: the site is free. It has no ads today, and when it does they will come from Google AdSense, which uses cookies.'} Labels you check are read in your browser and never sent to us. Last updated: December 24, 2026.</p>
   </section>
 
   <div class="container container--narrow tools prose">
@@ -18,8 +22,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <h2 class="section-title">On your device only</h2>
       <ul class="tools__list">
         <li><strong>Labels and photos.</strong> The label checker works in your browser. The code that reads photos loads from jsDelivr. Neither the photo nor the text is uploaded.</li>
-        <li><strong>Pantry list and saved recipes</strong>, if you used the recipe tools while signed out, in your browser's local storage.</li>
-        <li><strong>Your light or dark theme choice.</strong></li>
+        <li><strong>Your light or dark choice</strong>, and a note that you signed in before, if you did. They sit in your browser's local storage, which is a small notebook only this site can read. It isn't a cookie, and clearing your browser data removes it.</li>
+        <li><strong>A pantry list and saved recipes</strong>, if you used the recipe tools while signed out. Same place.</li>
       </ul>
       {RECIPES && <p class="tools__muted">Recipe checkboxes and scaled amounts are not stored at all.</p>}
     </div>
@@ -27,16 +31,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="card-surface tools__card">
       <h2 class="section-title">Advertising and cookies</h2>
       <ul class="tools__list">
-        <li>The Pantry uses <strong>Google AdSense</strong> to show ads. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this site and other websites.</li>
+        <li>{ADS_ON ? <>The Pantry uses <strong>Google AdSense</strong> to show ads.</> : <>There are <strong>no ads on The Pantry yet</strong>, so no advertising cookies are set. When ads start, they will come from <strong>Google AdSense</strong>, and the rest of this section applies.</>}</li>
+        <li>Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this site and other websites.</li>
         <li>Google's use of advertising cookies, including the <strong>DoubleClick</strong> cookie, enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</li>
-        <li>You can opt out of personalised advertising in Google's <a href="https://www.google.com/settings/ads">Ads Settings</a>, or opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</li>
+        <li>You can opt out of personalized advertising in Google's <a href="https://adssettings.google.com/">Ads Settings</a>, or opt out of some third-party vendors' cookies at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</li>
         <li>How Google uses information from sites that use its services: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</li>
-        <li><strong>EEA, UK and Switzerland:</strong> ads and analytics cookies are off by default. A consent message asks for your choice first, and the site uses Google Consent Mode to respect it. You can change your choice at any time from the message's settings link.</li>
+        <li>Opting out doesn't remove ads. It means they're picked by the page you're reading and not by what you did before.</li>
+        <li><strong>EEA, UK and Switzerland:</strong> ad and analytics cookies stay off until you say yes. {ADS_ON ? 'A consent message asks for your choice first' : 'A consent message will ask for your choice first'}, and the site passes it to Google through Google Consent Mode. You can change your mind at any time from the message's settings link.</li>
+        <li>You can also block or delete cookies in your browser's settings. The label checker works without them.</li>
       </ul>
     </div>
 
     <div class="card-surface tools__card">
       <h2 class="section-title">Analytics and error monitoring</h2>
+      {!STATS && <p class="tools__muted" style="margin-top:0">Neither is switched on today. If that changes, this is what they do:</p>}
       <ul class="tools__list">
         <li><strong>Google Analytics</strong> may be used to count visits and see which pages are used, with cookies, subject to the consent choice above. It does not receive your pantry, saved recipes or label photos.</li>
         <li><strong>Sentry</strong> may be used to report errors in the site's code: the page address, browser type and the technical error, so bugs can be fixed.</li>
@@ -64,7 +72,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ul class="tools__list">
         <li><strong>Google Firebase</strong> (United States) provides sign-in, the Firestore database and Cloud Functions.</li>
         <li><strong>Firebase App Check with Google reCAPTCHA Enterprise</strong> looks at device and browser signals to tell real visitors from bots. It loads only when you sign in, or once you have signed in on this device.</li>
-        <li><strong>Google AdSense</strong>, <strong>Google Analytics</strong> and <strong>Sentry</strong>, as described above.</li>
+        {(ADS_ON || STATS) && <li>{[ADS_ON && 'Google AdSense', ANALYTICS.GA_ID && 'Google Analytics', ANALYTICS.SENTRY_DSN && 'Sentry'].filter(Boolean).join(', ')}, as described above.</li>}
         {RECIPES && <li><strong>Anthropic</strong> receives AI requests, as described above.</li>}
         <li><strong>jsDelivr</strong> serves the label reader's code.</li>
         <li><strong>GitHub Pages</strong> hosts the site. GitHub may log IP addresses, as any web host does.</li>
@@ -79,7 +87,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <div class="card-surface tools__card">
       <h2 class="section-title">Questions or removal requests</h2>
-      <p class="tools__muted" style="margin-top:0">{HAS_CONTACT_EMAIL ? <>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or see</> : 'See'} the <a href={`${base}/contact/`}>contact page</a>. Creators who want a recipe taken down can ask there too.</p>
+      <p class="tools__muted" style="margin-top:0">{HAS_CONTACT_EMAIL ? <>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or see</> : 'See'} the <a href={`${base}/contact/`}>contact page</a>.{RECIPES && ' Creators who want a recipe taken down can ask there too.'}</p>
     </div>
   </div>
 </Base>
